@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  경성스튜디오(운영: 경성테크) — 유튜브 채널 개설 의뢰서 (intake.html)
+  ---------------------------------------------------------------------
+  · https://ksstudio.kr/intake.html 로 배포되며, index.html 의 '의뢰서 작성' 링크로 연결됩니다.
+  · FormSubmit(https://formsubmit.co/khck14@gmail.com) 실제 전송
+      _subject : [경성스튜디오] 유튜브 채널 개설 의뢰서 도착
+      _next    : https://ksstudio.kr/intake.html?sent=1 (감사 배너 표시)
+      _captcha : false · _template : table
+  · 버튼: 의뢰서 제출하기 / 내용 복사하기(카톡·문자용) / 인쇄·PDF 저장(window.print)
+  · ★ 구글 계정 비밀번호는 절대 받지 않습니다 — 안내 문구를 폼 안에 굵게 표시했습니다.
+  =====================================================================
+-->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>유튜브 채널 개설 의뢰서 | 경성스튜디오</title>
+  <meta name="description" content="유튜브 채널 개설 의뢰서 — 상호·연락처·희망 패키지만 적어 주시면 2분이면 끝. 영업일 기준 1일 안에 연락드립니다. 경성스튜디오(운영: 경성테크).">
+  <meta name="theme-color" content="#0F172A">
+  <link rel="canonical" href="https://ksstudio.kr/intake.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="경성스튜디오">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="유튜브 채널 개설 의뢰서 | 경성스튜디오">
+  <meta property="og:description" content="상호·연락처·희망 패키지만 적어 주시면 2분이면 끝 — 유튜브 채널 개설·초기 세팅·운영 의뢰서를 작성해 주세요.">
+  <meta property="og:url" content="https://ksstudio.kr/intake.html">
+  <meta property="og:image" content="https://i.ytimg.com/vi/w9cKHxSlkMQ/maxresdefault.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="유튜브 채널 개설 의뢰서 | 경성스튜디오">
+  <meta name="twitter:description" content="상호·연락처·희망 패키지만 적어 주시면 2분이면 끝 — 유튜브 채널 개설·초기 세팅·운영 의뢰서를 작성해 주세요.">
+  <meta name="twitter:image" content="https://i.ytimg.com/vi/w9cKHxSlkMQ/maxresdefault.jpg">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230EA5E9'/%3E%3Crect x='12' y='16' width='40' height='30' rx='9' fill='%2304121F'/%3E%3Cpath d='M28 23v16l13-8-13-8z' fill='%2322D3EE'/%3E%3C/svg%3E">
+
+  <style>
+    /* =================================================================
+       0. 색상·간격 등을 한곳에서 관리하는 "CSS 변수"
+          (--이름 형태로 만들어 두면 나중에 색을 한 번에 바꿀 수 있어요)
+       ================================================================= */
+    :root {
+      --navy: #0F172A;          /* 기본 배경: 다크 네이비 */
+      --navy-soft: #111D35;     /* 섹션 배경용 살짝 밝은 네이비 */
+      --navy-card: #16233F;     /* 어두운 카드 배경 */
+      --white: #FFFFFF;         /* 흰색 카드 */
+      --accent: #0EA5E9;        /* 포인트 블루(하늘색) */
+      --accent-cyan: #22D3EE;   /* 포인트 시안 */
+      --text: #0F172A;          /* 흰 카드 위 글자색 */
+      --text-on-dark: #F8FAFC;  /* 어두운 배경 위 글자색 */
+      --muted: #94A3B8;         /* 어두운 배경 위 보조 글자색 */
+      --muted-dark: #64748B;    /* 흰 카드 위 보조 글자색 */
+      --line: #E2E8F0;          /* 흰 카드 테두리선 */
+      --line-dark: rgba(148, 163, 184, 0.22); /* 어두운 배경 테두리선 */
+      --radius: 18px;           /* 모서리 둥글기 */
+      --maxw: 1160px;           /* 본문 최대 너비 */
+    }
+
+    /* =================================================================
+       1. 기본 초기화 (reset)
+          브라우저마다 다른 기본 여백을 없애고 계산을 편하게 맞춥니다.
+       ================================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; } /* 메뉴를 누르면 부드럽게 스크롤 */
+    body {
+      margin: 0;
+      background: var(--navy);
+      color: var(--text-on-dark);
+      /* 별도 폰트 파일 없이 기기 기본 한글 폰트를 사용합니다. */
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all; /* 한글 단어가 단어 중간에서 줄바꿈되지 않게 */
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    /* 스크롤했을 때 고정 헤더에 제목이 가리지 않도록 위쪽 여백을 줍니다. */
+    section[id] { scroll-margin-top: 84px; }
+
+    /* 공통 가운데 정렬 통(container) */
+    .container {
+      width: 100%;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =================================================================
+       2. 버튼 공통 스타일
+       ================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 999px;   /* 알약 모양 */
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    /* 대표 버튼: 블루→시안 그라데이션 */
+    .btn-primary {
+      color: #04121F;
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      box-shadow: 0 10px 30px rgba(14, 165, 233, 0.35);
+    }
+    .btn-primary:hover { box-shadow: 0 14px 36px rgba(14, 165, 233, 0.5); }
+    /* 보조 버튼: 테두리만 있는 "고스트" 스타일 */
+    .btn-ghost {
+      color: var(--text-on-dark);
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .btn-ghost:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+
+    /* =================================================================
+       3. 헤더 / 내비게이션 (화면 위에 붙어 따라오는 메뉴)
+       ================================================================= */
+    .site-header {
+      position: sticky;  /* 스크롤해도 맨 위에 붙어 있음 */
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.86); /* 살짝 비치는 네이비 */
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line-dark);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 72px;
+    }
+    /* 로고: 아이콘 + 글자 */
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+      color: var(--text-on-dark);
+      white-space: nowrap;
+    }
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      display: grid;
+      place-items: center;
+      flex: none;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.45);
+    }
+    .logo-mark svg { width: 20px; height: 20px; }
+    .logo small {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      letter-spacing: 0.14em;
+      line-height: 1;
+      margin-top: 2px;
+    }
+
+    /* 데스크톱 메뉴 */
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav a {
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #CBD5E1;
+      transition: color .15s ease, background .15s ease;
+    }
+    .nav a:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.07); }
+    /* 메뉴 맨 끝의 강조 버튼 */
+    .nav a.nav-cta {
+      margin-left: 8px;
+      color: #04121F;
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      padding: 10px 20px;
+      border-radius: 999px;
+    }
+    .nav a.nav-cta:hover { background: linear-gradient(135deg, var(--accent), var(--accent-cyan)); }
+
+    /* 모바일용 햄버거 버튼 (데스크톱에서는 숨김) */
+    .nav-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--line-dark);
+      background: rgba(255, 255, 255, 0.05);
+      color: #FFFFFF;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+    .nav-toggle svg { width: 22px; height: 22px; }
+
+    /* =================================================================
+       4. 히어로 섹션 (첫 화면에서 한 줄 카피로 눈길을 잡는 곳)
+       ================================================================= */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 76px 0 84px;
+    }
+    /* 배경의 은은한 블루 빛(장식용 동그라미 2개) */
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .hero::before {
+      width: 520px; height: 520px;
+      background: #0EA5E9;
+      top: -220px; right: -120px;
+    }
+    .hero::after {
+      width: 380px; height: 380px;
+      background: #22D3EE;
+      bottom: -240px; left: -140px;
+      opacity: 0.25;
+    }
+    .hero-grid {
+      position: relative; /* 장식 빛 위에 글자가 오도록 */
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      background: rgba(14, 165, 233, 0.12);
+      color: var(--accent-cyan);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin: 0 0 22px;
+    }
+    .eyebrow .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.2);
+    }
+    /* 히어로 한 줄 카피 */
+    .hero h1 {
+      margin: 0 0 20px;
+      /* 화면 폭에 따라 30px~43px 사이에서 자동으로 커지고 작아집니다. */
+      font-size: clamp(30px, 3.35vw, 43px);
+      line-height: 1.26;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    /* 카피의 핵심 문구에 그라데이션 색 입히기 */
+    .hero h1 .grad {
+      background: linear-gradient(135deg, #38BDF8 0%, #22D3EE 55%, #A5F3FC 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-desc {
+      margin: 0 0 32px;
+      max-width: 560px;
+      font-size: 18px;
+      color: #CBD5E1;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* 히어로 오른쪽: 실제 납품 규격을 보여 주는 휴대폰 목업(전부 CSS로 그림) */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+    }
+    .phone {
+      width: 270px;
+      border-radius: 34px;
+      padding: 10px;
+      background: linear-gradient(160deg, #1E293B, #0B1222);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: 0 30px 70px rgba(2, 6, 23, 0.7), 0 0 0 6px rgba(15, 23, 42, 0.6);
+    }
+    .phone-screen {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      border-radius: 26px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 30% 18%, rgba(34, 211, 238, 0.45), transparent 46%),
+        linear-gradient(165deg, #0C4A6E 0%, #0F172A 55%, #111827 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px 14px;
+    }
+    .phone-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.78);
+      letter-spacing: 0.06em;
+    }
+    .phone-top .pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .phone-cover {
+      text-align: center;
+      padding: 4px 0;
+    }
+    .phone-cover .rank {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #0B1222;
+      background: linear-gradient(135deg, #FDE047, #FACC15);
+      border-radius: 6px;
+      padding: 2px 8px;
+      margin-bottom: 10px;
+    }
+    .phone-cover h3 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.45);
+    }
+    .phone-cover p {
+      margin: 8px 0 0;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .phone-bottom { display: flex; flex-direction: column; gap: 10px; }
+    .phone-cta {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 7px 0;
+    }
+    /* 0~1.5초 표지 / 1.5~40초 본편을 나타내는 재생 바 */
+    .phone-bar {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+    }
+    .phone-bar span {
+      display: block;
+      width: 38%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent));
+      border-radius: 999px;
+    }
+    .phone-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.65);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 히어로 아래 숫자 4개 */
+    .stats {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 58px;
+    }
+    .stat {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line-dark);
+      border-radius: 16px;
+      padding: 20px 18px;
+    }
+    .stat strong {
+      display: block;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--accent-cyan);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .stat span { font-size: 13.5px; color: #CBD5E1; }
+
+    /* =================================================================
+       5. 공통 섹션 머리말
+       ================================================================= */
+    .section { padding: 92px 0; }
+    .section-soft { background: var(--navy-soft); border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); }
+    .section-head { max-width: 680px; margin: 0 0 44px; }
+    .section-tag {
+      display: inline-block;
+      margin: 0 0 12px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--accent-cyan);
+    }
+    .section-head h2 {
+      margin: 0 0 14px;
+      font-size: clamp(26px, 3.2vw, 40px);
+      line-height: 1.28;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .section-head p {
+      margin: 0;
+      font-size: 17px;
+      color: #CBD5E1;
+    }
+
+    /* =================================================================
+       6. 핵심 서비스 4카드 (2 × 2)
+          · ① 채널 개설·초기 세팅·1:1 교육 ② 40초 쇼츠 ③ 롱폼·사례 영상 ④ 채널 운영 대행
+       ================================================================= */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+    /* 흰색 카드 공통 모양 */
+    .card {
+      background: var(--white);
+      color: var(--text);
+      border-radius: var(--radius);
+      padding: 30px 26px 28px;
+      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.35);
+      display: flex;
+      flex-direction: column;
+      min-width: 0; /* 그리드 안에서 내용이 넘칠 때 카드가 밀려나지 않게 */
+    }
+    .service-card { transition: transform .2s ease, box-shadow .2s ease; }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 26px 50px rgba(2, 6, 23, 0.5); }
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(34, 211, 238, 0.22));
+      color: #0284C7;
+      margin-bottom: 20px;
+    }
+    .service-icon svg { width: 28px; height: 28px; }
+    .service-no {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 21px;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .card p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted-dark);
+      line-height: 1.7;
+    }
+    .card-list {
+      list-style: none;
+      margin: 18px 0 0;
+      padding: 18px 0 0;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 8px;
+    }
+    .card-list li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 14px;
+      color: #334155;
+      line-height: 1.55;
+    }
+    .card-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      box-shadow: inset 0 0 0 3px #FFFFFF;
+      border: 1px solid rgba(14, 165, 233, 0.35);
+    }
+
+    /* =================================================================
+       7. 포트폴리오 4카드 (실제 운영 중인 유튜브 채널)
+       ================================================================= */
+    .cards-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .pf-card {
+      padding: 0;
+      overflow: hidden;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .pf-card:hover { transform: translateY(-6px); box-shadow: 0 26px 50px rgba(2, 6, 23, 0.55); }
+    /* 카드 위쪽 채널 대표 이미지(외부 사진 없이 CSS 그라데이션으로 표현) */
+    .pf-thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #FFFFFF;
+      overflow: hidden;
+    }
+    .pf-thumb::after {
+      /* 오른쪽 아래에 은은한 원 장식 */
+      content: "";
+      position: absolute;
+      width: 150px; height: 150px;
+      border-radius: 50%;
+      right: -50px; bottom: -60px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .pf-thumb .pf-tag {
+      position: relative;
+      z-index: 1;
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .pf-thumb .pf-name {
+      position: relative;
+      z-index: 1;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.35);
+    }
+    /* 채널별로 다른 네 가지 색 */
+    .pf-thumb.t-top5   { background: linear-gradient(140deg, #0369A1 0%, #0EA5E9 55%, #22D3EE 100%); }
+    .pf-thumb.t-wood   { background: linear-gradient(140deg, #92400E 0%, #D97706 52%, #FBBF24 100%); }
+    .pf-thumb.t-cut    { background: linear-gradient(140deg, #4C1D95 0%, #7C3AED 55%, #C084FC 100%); }
+    .pf-thumb.t-song   { background: linear-gradient(140deg, #831843 0%, #DB2777 55%, #FB7185 100%); }
+    .pf-body { padding: 20px 20px 22px; }
+    .pf-body .handle {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .pf-body p {
+      font-size: 14px;
+      color: var(--muted-dark);
+      line-height: 1.65;
+      margin: 0 0 16px;
+      min-height: 4.95em; /* 설명이 3줄일 때 높이(14px×1.65×3) — 카드마다 링크 위치를 맞춥니다 */
+    }
+    .pf-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0369A1;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 1px;
+      transition: gap .15s ease, border-color .15s ease;
+    }
+    .pf-link:hover { gap: 10px; border-color: #0369A1; }
+    .pf-link svg { width: 15px; height: 15px; flex: none; }
+
+    /* =================================================================
+       8. 요금제 — 1회성 '개설·세팅·교육' 패키지 + 월간 운영 3종
+          · 모든 금액 오픈 특가 · VAT 별도
+          · 월간 3종(라이트·스탠다드·프리미엄) 모두 채널 개설·초기 세팅 무료 포함(추가비 0원)
+       ================================================================= */
+    /* ① 1회성 — 채널 개설 · 초기 세팅 · 콘텐츠 생성 및 등록 교육 */
+    .edu-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 236px;
+      gap: 22px 32px;
+      align-items: center;
+      margin: 0 0 34px;
+      padding: 26px 28px;
+      border-radius: 18px;
+      background: rgba(14, 165, 233, 0.13);
+      border: 1px solid rgba(34, 211, 238, 0.65);
+      box-shadow: 0 18px 46px rgba(2, 6, 23, 0.32);
+    }
+    .edu-body { min-width: 0; }
+    .edu-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .edu-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      color: #04121F;
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+    }
+    .edu-tag-ghost {
+      color: var(--accent-cyan);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+    .edu-title {
+      margin: 0 0 8px;
+      font-size: 22px;
+      line-height: 1.35;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+    .edu-desc { margin: 0; font-size: 14px; line-height: 1.65; color: #CBD5E1; }
+    .edu-list {
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid rgba(148, 163, 184, 0.26);
+      display: grid;
+      gap: 7px;
+    }
+    .edu-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #E2E8F0;
+    }
+    .edu-list li::before {
+      content: "";
+      position: absolute;
+      left: 1px;
+      top: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+    }
+    .edu-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      min-width: 0;
+      text-align: right;
+    }
+    .edu-price-note { font-size: 12px; line-height: 1.4; color: var(--muted); }
+    .edu-price-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: flex-end;
+      gap: 2px 10px;
+    }
+    .edu-list-price { font-size: 13px; color: var(--muted); }
+    .edu-price {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--accent-cyan);
+      white-space: nowrap;
+    }
+    .edu-side .price-cta {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      color: #04121F;
+      border-color: transparent;
+    }
+    .edu-side .price-cta:hover {
+      filter: brightness(1.06);
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      color: #04121F;
+    }
+
+    /* ② 월간 운영 3종 — 머리말 + 무료 포함 표시 */
+    .monthly-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      margin: 0 0 22px;
+    }
+    .monthly-head h3 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+    .free-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      color: var(--accent-cyan);
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .free-chip strong { color: #A5F3FC; }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+    .price-card {
+      padding: 30px 26px 28px;
+      position: relative;
+    }
+    .price-card h3 {
+      font-size: 19px;
+      line-height: 1.35;
+      margin: 0 0 6px;
+    }
+    .price-card .for-who {
+      margin: 0 0 20px;
+      font-size: 13.5px;
+      color: var(--muted-dark);
+    }
+    .price {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 6px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .price .num {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      line-height: 1.1;
+    }
+    .price .unit { font-size: 15px; font-weight: 700; color: #334155; }
+    .price .vat { font-size: 12px; color: #94A3B8; width: 100%; }
+    .price-card .card-list { margin-top: 0; padding-top: 0; border-top: 0; gap: 10px; }
+    .price-card .card-list li strong { font-weight: 800; color: #0F172A; }
+    .price-card .btn { margin-top: auto; width: 100%; }
+    /* margin-top:auto 로 카드 맨 아래에 버튼을 붙여 세 카드의 버튼 높이를 맞춥니다. */
+    .price-cta-wrap { margin-top: auto; padding-top: 26px; }
+    .price-cta {
+      width: 100%;
+      padding: 12px 18px;
+      font-size: 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      background: #F1F5F9;
+      color: #0F172A;
+      font-weight: 800;
+      display: block;
+      text-align: center;
+      transition: background .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .price-cta:hover { background: #0F172A; color: #FFFFFF; }
+
+    /* 가운데 "추천" 카드 강조 */
+    .price-card.featured {
+      border: 2px solid var(--accent);
+      box-shadow: 0 24px 60px rgba(14, 165, 233, 0.35);
+      transform: translateY(-8px);
+    }
+    .badge-recommend {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      color: #04121F;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.4);
+    }
+    .price-card.featured .price-cta {
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      color: #04121F;
+      border-color: transparent;
+    }
+    .price-card.featured .price-cta:hover { filter: brightness(1.06); }
+    .price-card.featured .btn { margin-top: 0; }
+
+    /* 요금제 아래 안내 문구 */
+    .pricing-note {
+      margin: 14px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .pricing-note strong { color: #E2E8F0; font-weight: 800; }
+    .pricing-note-exact { color: #CBD5E1; }
+
+    /* 요금제 하단 — 의뢰서 작성 배너 */
+    .pricing-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      margin-top: 24px;
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: rgba(14, 165, 233, 0.10);
+      border: 1px solid rgba(34, 211, 238, 0.38);
+    }
+    .pricing-cta-row p { margin: 0; flex: 1 1 280px; font-size: 14.5px; line-height: 1.6; color: #CBD5E1; }
+    .pricing-cta-row p strong { color: #FFFFFF; font-weight: 800; }
+    .pricing-cta-row .btn { padding: 12px 24px; font-size: 15px; }
+
+    /* 문의 섹션 — 의뢰서 배너 + 편의 버튼 */
+    .intake-banner {
+      display: block;
+      margin: 0 0 22px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.5);
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+    }
+    .intake-banner:hover { transform: translateY(-2px); border-color: var(--accent-cyan); background: rgba(14, 165, 233, 0.2); }
+    .intake-banner-kicker {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--accent-cyan);
+    }
+    .intake-banner strong { display: block; margin-bottom: 3px; font-size: 16px; font-weight: 800; color: #FFFFFF; }
+    .intake-banner span.intake-banner-desc { display: block; font-size: 13px; line-height: 1.55; color: #CBD5E1; }
+    .conv-intake { border-color: rgba(14, 165, 233, 0.45); background: #F0F9FF; color: #0369A1; }
+    .conv-intake:hover { border-color: var(--accent); background: #E0F2FE; }
+
+    /* =================================================================
+       9. 문의 폼 + 연락처
+       ================================================================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 44px;
+      align-items: start;
+    }
+    .contact-info h2 {
+      margin: 0 0 14px;
+      font-size: clamp(26px, 3.2vw, 38px);
+      line-height: 1.28;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .contact-info > p { margin: 0 0 28px; color: #CBD5E1; font-size: 16.5px; }
+    .info-list { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--line-dark);
+      border-radius: 14px;
+      padding: 14px 16px;
+      min-width: 0;
+    }
+    .info-item .ico {
+      width: 40px; height: 40px;
+      flex: none;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(14, 165, 233, 0.16);
+      color: var(--accent-cyan);
+    }
+    .info-item .ico svg { width: 20px; height: 20px; }
+    .info-item small { display: block; font-size: 12px; color: var(--muted); line-height: 1.3; }
+    .info-item a, .info-item strong {
+      display: block;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      overflow-wrap: anywhere; /* 이메일처럼 긴 글자가 넘치지 않게 줄바꿈 */
+      line-height: 1.4;
+    }
+    .info-item a:hover { color: var(--accent-cyan); }
+
+    /* 흰색 문의 카드 */
+    .contact-card { padding: 32px 30px 30px; }
+    .contact-card h3 { margin: 0 0 6px; font-size: 22px; }
+    .contact-card .form-lead { margin: 0 0 22px; font-size: 14px; color: var(--muted-dark); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; min-width: 0; }
+    .field label {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #334155;
+    }
+    .field label .req { color: #E11D48; margin-left: 2px; }
+    .field input, .field textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 15px;
+      color: var(--text);
+      background: #F8FAFC;
+      outline: none;
+      transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+    .field input::placeholder, .field textarea::placeholder { color: #94A3B8; }
+    .field input:focus, .field textarea:focus {
+      border-color: var(--accent);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.14);
+    }
+    .field textarea { min-height: 132px; resize: vertical; }
+    .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+    .form-actions .btn { padding: 14px 30px; }
+    .submit-note {
+      font-size: 12.5px;
+      color: var(--muted-dark);
+      line-height: 1.55;
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+    .submit-note strong { color: #334155; }
+    .form-actions .btn[disabled] { opacity: 0.7; cursor: progress; transform: none; }
+    /* 전송 완료(_next → ?sent=1) 후 자동으로 나타나는 감사 배너 */
+    .thanks-banner {
+      display: none;
+      margin: 0 0 20px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: #ECFDF5;
+      border: 1px solid #6EE7B7;
+      color: #065F46;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .thanks-banner.show { display: block; animation: thanksIn .35s ease both; }
+    .thanks-banner strong { display: block; margin-bottom: 2px; font-size: 15.5px; font-weight: 800; }
+    @keyframes thanksIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+    /* =================================================================
+       10. 푸터(맨 아래 연락처·저작권)
+       ================================================================= */
+    .site-footer {
+      background: #0A1224;
+      border-top: 1px solid var(--line-dark);
+      padding: 44px 0 34px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 26px 40px;
+    }
+    .footer-brand { max-width: 360px; }
+    .footer-brand p { margin: 12px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+    .footer-contact { display: grid; gap: 8px; font-size: 14px; color: #CBD5E1; }
+    .footer-contact a { color: #FFFFFF; font-weight: 700; }
+    .footer-contact a:hover { color: var(--accent-cyan); }
+    .footer-bottom {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line-dark);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 20px;
+      font-size: 12.5px;
+      color: #64748B;
+    }
+
+
+    /* =================================================================
+       10-A. 문의 폼 확장 (관심 상품 셀렉트 · 편의 버튼)
+       ================================================================= */
+    .field select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 42px 12px 14px;
+      font-size: 15px;
+      color: var(--text);
+      background-color: #F8FAFC;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 16px 16px;
+      appearance: none;
+      -webkit-appearance: none;
+      outline: none;
+      cursor: pointer;
+      transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+    }
+    .field select option { color: var(--text); }
+    /* 아직 고르지 않았을 때는 placeholder처럼 연한 회색 글씨로 */
+    .field select.is-empty { color: #94A3B8; }
+    .field select:focus {
+      border-color: var(--accent);
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.14);
+    }
+    /* 필수 칸을 잘못 적었을 때 살짝 붉은 테두리 */
+    .field input:invalid:not(:placeholder-shown),
+    .field textarea:invalid:not(:placeholder-shown) { border-color: #FDA4AF; }
+
+    .form-convenience {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--line);
+    }
+    .form-convenience .conv-label {
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #64748B;
+      letter-spacing: 0.01em;
+    }
+    .conv-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+    .conv-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #0F172A;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.3;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background .15s ease, border-color .15s ease, color .15s ease, transform .15s ease, box-shadow .15s ease;
+    }
+    .conv-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(15, 23, 42, 0.10); }
+    .conv-tel, .conv-mail { border-color: rgba(14, 165, 233, 0.45); background: #F0F9FF; color: #0369A1; }
+    .conv-tel:hover, .conv-mail:hover { border-color: var(--accent); background: #E0F2FE; }
+    .conv-copy { background: #F8FAFC; color: #334155; }
+    .conv-copy:hover { border-color: var(--accent); color: #0369A1; background: #F0F9FF; }
+    .conv-status {
+      margin: 10px 0 0;
+      min-height: 1.2em;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: #0369A1;
+    }
+
+    /* =================================================================
+       10-B. 대표 제작 샘플 (바로 재생) — 클릭형 라이트 임베드 갤러리
+          · 평소에는 썸네일 이미지 + 재생 버튼만 두어 가볍게 유지하고,
+            재생 버튼을 누른 카드만 유튜브(nocookie) iframe으로 바뀌어 재생됩니다.
+          · 왼쪽 세로형 카드(40초 쇼츠, 9:16)가 두 줄을 차지하고,
+            오른쪽 2×2 칸에 16:9 샘플 3종 + 무료 상담 안내 카드가 놓입니다.
+       ================================================================= */
+    .samples-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+    .sample-card {
+      background: var(--white);
+      color: var(--text);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.35);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .sample-card:hover { transform: translateY(-4px); box-shadow: 0 24px 50px rgba(2, 6, 23, 0.5); }
+    /* 세로형(9:16) 쇼츠 카드는 왼쪽 칸에서 두 줄을 차지합니다. */
+    .sample-card--shorts { grid-column: 1; grid-row: 1 / span 2; }
+    .sample-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #0B1222;
+    }
+    .sample-card--shorts .sample-media { aspect-ratio: 9 / 16; }
+    /* 썸네일을 불러오지 못하는 환경(차단·오프라인)에서도 깨져 보이지 않는 그라데이션 폴백 */
+    .sample-media.tone-blue   { background: linear-gradient(140deg, #0369A1 0%, #0EA5E9 55%, #22D3EE 100%); }
+    .sample-media.tone-wood   { background: linear-gradient(140deg, #92400E 0%, #D97706 52%, #FBBF24 100%); }
+    .sample-media.tone-purple { background: linear-gradient(140deg, #4C1D95 0%, #7C3AED 55%, #C084FC 100%); }
+    .sample-media.tone-pink   { background: linear-gradient(140deg, #831843 0%, #DB2777 55%, #FB7185 100%); }
+    .sample-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      padding: 18px 16px 20px;
+      text-align: center;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      background: linear-gradient(180deg, rgba(2, 6, 23, 0) 55%, rgba(2, 6, 23, 0.45) 100%);
+      pointer-events: none;
+    }
+    .sample-fallback strong { font-size: 15px; font-weight: 800; }
+    /* 썸네일을 못 불러온 카드에서는 재생 캡션을 숨겨 폴백 문구와 겹치지 않게 합니다. */
+    .sample-media.thumb-failed .play-caption { display: none; }
+    .sample-thumb {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    /* 재생 버튼(썸네일 위를 덮는 투명 버튼 — 카드 아무 곳이나 눌러도 재생) */
+    .sample-play {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: linear-gradient(180deg, rgba(2, 6, 23, 0) 45%, rgba(2, 6, 23, 0.6) 100%);
+      color: #FFFFFF;
+      cursor: pointer;
+    }
+    .play-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.94);
+      color: #E11D48;
+      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.45), 0 0 0 8px rgba(255, 255, 255, 0.2);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .play-badge svg { width: 26px; height: 26px; margin-left: 3px; }
+    .sample-play:hover .play-badge,
+    .sample-play:focus-visible .play-badge {
+      transform: scale(1.08);
+      box-shadow: 0 16px 36px rgba(2, 6, 23, 0.55), 0 0 0 12px rgba(255, 255, 255, 0.24);
+    }
+    .sample-play:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: -3px; }
+    .play-caption {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(2, 6, 23, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+    }
+    /* 클릭 후 열리는 유튜브(no-cookie) iframe */
+    .sample-frame {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #000;
+    }
+    .sample-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
+    .sample-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+    .sample-type {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #0369A1;
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(14, 165, 233, 0.28);
+      white-space: nowrap;
+    }
+    .sample-channel { font-size: 12.5px; font-weight: 700; color: var(--muted-dark); }
+    .sample-body h3 {
+      margin: 0 0 5px;
+      font-size: 17px;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .sample-body p { margin: 0 0 12px; font-size: 13.5px; color: var(--muted-dark); line-height: 1.6; }
+    .sample-ytlink {
+      margin-top: auto;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0369A1;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 1px;
+      transition: gap .15s ease, border-color .15s ease;
+    }
+    .sample-ytlink:hover { gap: 10px; border-color: #0369A1; }
+    .sample-ytlink svg { width: 14px; height: 14px; flex: none; }
+
+    /* 그리드 마지막 칸: 무료 상담 안내 카드 */
+    .sample-cta {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      color: #04121F;
+      box-shadow: 0 18px 40px rgba(14, 165, 233, 0.35);
+    }
+    .sample-cta .cta-kicker { font-size: 11.5px; font-weight: 800; letter-spacing: 0.14em; opacity: 0.78; }
+    .sample-cta h3 { margin: 0; font-size: 20px; line-height: 1.36; letter-spacing: -0.03em; font-weight: 800; color: #04121F; }
+    .sample-cta p { margin: 0; font-size: 13.5px; line-height: 1.6; color: rgba(4, 18, 31, 0.82); }
+    .sample-cta .cta-link {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: #04121F;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .sample-cta .cta-link svg { width: 15px; height: 15px; flex: none; }
+    .sample-cta .cta-link:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(4, 18, 31, 0.35); }
+    /* 카드 위 은은한 원 장식(장식이 글자 위를 덮지 않도록 z-index 정리) */
+    .sample-cta::before {
+      content: "";
+      position: absolute;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      right: -70px; top: -80px;
+      background: rgba(255, 255, 255, 0.18);
+      pointer-events: none;
+    }
+    .sample-cta::after {
+      content: "";
+      position: absolute;
+      width: 130px; height: 130px;
+      border-radius: 50%;
+      right: 30px; bottom: -80px;
+      background: rgba(4, 18, 31, 0.08);
+      pointer-events: none;
+    }
+    .sample-cta > * { position: relative; z-index: 1; }
+
+    /* =================================================================
+       11. 반응형(화면이 좁아질 때 배치를 바꾸는 규칙)
+          · 980px 이하 : 포트폴리오 2열, 요금제 1열, 문의 좌우 → 위아래
+          · 760px 이하 : 메뉴를 햄버거 버튼으로 접음, 서비스 1열
+          · 520px 이하 : 히어로 숫자 2열, 폼 입력칸 1열
+       ================================================================= */
+    @media (max-width: 980px) {
+      .hero { padding: 56px 0 64px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 44px; }
+      .hero-visual { order: 2; }
+      .stats { grid-template-columns: repeat(2, 1fr); margin-top: 44px; }
+      .cards-4 { grid-template-columns: repeat(2, 1fr); }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+      .price-card.featured { transform: none; }
+      .edu-card { grid-template-columns: 1fr; gap: 18px; align-items: start; }
+      .edu-side { align-items: flex-start; text-align: left; }
+      .edu-price-row { justify-content: flex-start; }
+      .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+      .section { padding: 72px 0; }
+      /* 샘플: 2열 — 세로형 쇼츠 카드는 가운데 정렬로 한 줄을 다 쓰고, 아래에 16:9 샘플들이 놓입니다 */
+      .samples-grid { grid-template-columns: repeat(2, 1fr); }
+      .sample-card--shorts { grid-column: 1 / -1; grid-row: auto; justify-self: center; width: 100%; max-width: 320px; }
+    }
+
+    @media (max-width: 760px) {
+      .container { padding: 0 18px; }
+      .header-inner { height: 64px; }
+      .nav-toggle { display: inline-flex; }
+      /* 모바일 메뉴: 헤더 아래에 펼쳐지는 패널 */
+      .nav {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 12px 18px 18px;
+        background: #0F172A; /* 펼친 메뉴 뒤로 본문이 비치지 않게 단색 */
+        border-bottom: 1px solid var(--line-dark);
+        box-shadow: 0 24px 40px rgba(2, 6, 23, 0.55);
+      }
+      .nav.open { display: flex; }
+      .nav a { padding: 13px 14px; font-size: 16px; }
+      .nav a.nav-cta { margin: 6px 0 0; text-align: center; padding: 13px 20px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .section { padding: 60px 0; }
+      .section-head { margin-bottom: 32px; }
+      .hero-desc { font-size: 16.5px; }
+      .phone { width: 240px; }
+      .contact-card { padding: 26px 20px 24px; }
+      .edu-card { padding: 20px 18px; }
+      .edu-title { font-size: 19px; }
+      .samples-grid { grid-template-columns: 1fr; }
+      .sample-card--shorts { max-width: 300px; }
+    }
+
+    @media (max-width: 520px) {
+      .cards-4 { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .conv-buttons { flex-direction: column; align-items: stretch; }
+      .conv-btn { width: 100%; }
+      .logo { font-size: 17px; }
+      .logo-mark { width: 30px; height: 30px; }
+      .hero-actions .btn { flex: 1 1 100%; }
+      .stat strong { font-size: 23px; }
+      .price .num { font-size: 31px; }
+      .edu-price { font-size: 30px; }
+      .monthly-head h3 { font-size: 20px; }
+      .footer-inner { flex-direction: column; }
+    }
+
+    /* 좁은 데스크톱(761~900px)에서도 메뉴가 한 줄에 들어가도록 여백을 살짝 줄입니다 */
+    @media (min-width: 761px) and (max-width: 900px) {
+      .nav a { padding: 9px 10px; font-size: 14px; }
+      .nav a.nav-cta { margin-left: 4px; padding: 9px 14px; }
+    }
+
+    /* 손가락 터치가 많은 모바일에서 버튼을 누르기 편하도록 최소 높이 확보 */
+    @media (hover: none) {
+      .btn:hover, .service-card:hover, .pf-card:hover, .sample-card:hover { transform: none; }
+    }
+
+    /* =================================================================
+       INTAKE PAGE — 유튜브 채널 개설 의뢰서 전용 스타일 (index.html 스타일 위에 추가)
+       ================================================================= */
+    .intake-hero { padding: 58px 0 46px; }
+    .intake-hero .container { position: relative; z-index: 1; }
+    .intake-hero h1 { margin: 0 0 14px; }
+    .intake-hero .hero-desc { margin: 0; max-width: 640px; }
+    .intake-progress {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 0;
+      padding: 0;
+    }
+    .intake-progress li {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      background: rgba(14, 165, 233, 0.10);
+      color: #E2E8F0;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .intake-progress b { color: var(--accent-cyan); font-weight: 800; }
+
+    .intake-wrap { max-width: 880px; margin: 0 auto; }
+    .intake-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 16px;
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .intake-back { color: var(--accent-cyan); font-weight: 700; }
+    .intake-back:hover { text-decoration: underline; }
+
+    .intake-card { padding: 34px 32px 30px; }
+    .intake-title {
+      margin: 0 0 6px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+    .intake-card .form-lead { margin: 0 0 24px; font-size: 14px; line-height: 1.65; color: var(--muted-dark); }
+
+    .intake-block { padding: 0 0 24px; margin: 0 0 24px; border-bottom: 1px dashed var(--line); }
+    .intake-block:last-of-type { margin-bottom: 14px; padding-bottom: 0; border-bottom: 0; }
+    .intake-block-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 8px; }
+    .intake-num {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      color: #04121F;
+      font-size: 13px;
+      font-weight: 800;
+      flex: none;
+    }
+    .intake-block-head h3 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .intake-badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; line-height: 1.4; }
+    .intake-badge-req { background: #E0F2FE; color: #0369A1; }
+    .intake-badge-opt { background: #F1F5F9; color: #64748B; }
+    .intake-lead { margin: 0 0 16px; font-size: 13.5px; line-height: 1.65; color: var(--muted-dark); }
+    .intake-sub { margin: 2px 0 8px; font-size: 13.5px; font-weight: 800; color: #334155; }
+    .intake-sub .opt, .field label .opt { margin-left: 4px; font-size: 12px; font-weight: 600; color: #94A3B8; }
+    .intake-sub .req { color: #E11D48; margin-left: 2px; }
+    .intake-block .field:last-child { margin-bottom: 0; }
+    .intake-block .field input, .intake-block .field textarea, .intake-block .field select { background: #FFFFFF; }
+    .intake-block .field textarea { min-height: 96px; }
+
+    /* 선택 카드(라디오·체크박스) */
+    .choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 14px; }
+    .choice-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .choice-card {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+      padding: 12px 14px;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      background: #F8FAFC;
+      cursor: pointer;
+      transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+    }
+    .choice-card:hover { border-color: #7DD3FC; }
+    .choice-card.is-checked { border-color: var(--accent); background: #F0F9FF; box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.14); }
+    .choice-card input[type="radio"], .choice-card input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      margin: 1px 0 0;
+      flex: none;
+      border: 2px solid #94A3B8;
+      border-radius: 50%;
+      background: #FFFFFF;
+      display: inline-grid;
+      place-content: center;
+      cursor: pointer;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .choice-card input[type="checkbox"] { border-radius: 6px; }
+    .choice-card input[type="radio"]::before {
+      content: "";
+      width: 8px; height: 8px; border-radius: 50%; background: #FFFFFF;
+      transform: scale(0); transition: transform .12s ease-in-out;
+    }
+    .choice-card input[type="radio"]:checked { border-color: var(--accent); background: var(--accent); }
+    .choice-card input[type="radio"]:checked::before { transform: scale(1); }
+    .choice-card input[type="checkbox"]::before {
+      content: "";
+      width: 5px; height: 9px; margin-top: -2px;
+      border: solid #FFFFFF; border-width: 0 2.4px 2.4px 0;
+      transform: rotate(45deg) scale(0); transition: transform .12s ease-in-out;
+    }
+    .choice-card input[type="checkbox"]:checked { border-color: var(--accent); background: var(--accent); }
+    .choice-card input[type="checkbox"]:checked::before { transform: rotate(45deg) scale(1); }
+    .choice-card input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choice-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .choice-body strong { font-size: 14.5px; font-weight: 800; line-height: 1.42; color: #0F172A; }
+    .choice-body small { font-size: 12.5px; line-height: 1.5; color: #64748B; }
+    .choice-body em { font-style: normal; color: #94A3B8; text-decoration: line-through; }
+    .choice-body .tag-rec {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #E0F2FE;
+      color: #0369A1;
+      font-size: 11px;
+      font-weight: 800;
+      vertical-align: 1px;
+    }
+    .choice-card--wide { grid-column: 1 / -1; }
+    .choice-note { margin: 0 0 16px; font-size: 12.5px; line-height: 1.6; color: #64748B; }
+    .choice-note strong { color: #0369A1; font-weight: 800; }
+
+    /* 구글 계정 비밀번호 주의 안내 */
+    .warn-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin: 2px 0 18px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1.5px solid #FDBA74;
+      background: #FFF7ED;
+      color: #7C2D12;
+    }
+    .warn-box .warn-ico { flex: none; font-size: 20px; line-height: 1.25; }
+    .warn-box strong { display: block; margin-bottom: 2px; font-size: 15.5px; font-weight: 800; color: #9A3412; }
+    .warn-box span.warn-desc { display: block; font-size: 13px; line-height: 1.65; }
+
+    .intake-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px; }
+    .intake-actions .btn { padding: 14px 28px; }
+    .intake-actions .conv-btn { padding: 13px 18px; font-size: 14px; }
+    .intake-actions .btn[disabled] { opacity: 0.7; cursor: progress; transform: none; }
+    .intake-submit-note { margin: 12px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--muted-dark); }
+    .intake-submit-note strong { color: #334155; }
+    .intake-submit-note a { color: #0369A1; font-weight: 700; }
+
+    /* 인쇄 전용 머리말 */
+    .print-only { display: none; }
+
+    @media (max-width: 760px) {
+      .intake-hero { padding: 44px 0 36px; }
+      .intake-card { padding: 24px 18px 22px; }
+      .intake-title { font-size: 22px; }
+      .choice-grid { grid-template-columns: 1fr; }
+      .intake-actions .btn { flex: 1 1 100%; }
+    }
+
+    @media print {
+      @page { margin: 14mm 12mm; }
+      .site-header, .site-footer, .intake-hero, .intake-topbar, .intake-actions,
+      .intake-submit-note, .conv-status, .thanks-banner { display: none !important; }
+      html, body { background: #FFFFFF !important; color: #111111 !important; }
+      body { font-size: 11pt; line-height: 1.5; }
+      main { display: block !important; }
+      .section, .section-soft { padding: 0 !important; background: #FFFFFF !important; border: 0 !important; }
+      .container { max-width: none !important; padding: 0 !important; }
+      .intake-wrap { max-width: none !important; margin: 0 !important; }
+      .intake-card.card {
+        display: block !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: #FFFFFF !important;
+        color: #111111 !important;
+      }
+      .print-only { display: block !important; }
+      .print-head { margin: 0 0 16px; padding-bottom: 10px; border-bottom: 2px solid #111111; }
+      .print-head h1 { margin: 0 0 4px; font-size: 20pt; font-weight: 800; color: #111111; letter-spacing: -0.02em; }
+      .print-head p { margin: 0; font-size: 9pt; color: #444444; }
+      .intake-title, .intake-card .form-lead { display: none !important; }
+      .intake-block {
+        padding: 0 0 10px !important;
+        margin: 0 0 10px !important;
+        border-bottom: 1px solid #BBBBBB !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .intake-block-head { margin-bottom: 4px !important; }
+      .intake-block-head h3 { font-size: 12.5pt !important; color: #111111 !important; }
+      .intake-num {
+        width: 22px !important; height: 22px !important; border-radius: 5px !important;
+        background: #111111 !important; color: #FFFFFF !important; font-size: 9pt !important;
+      }
+      .intake-badge { border: 1px solid #666666 !important; background: #FFFFFF !important; color: #333333 !important; }
+      .intake-lead, .choice-note, .intake-sub { font-size: 9.5pt !important; color: #333333 !important; margin-bottom: 6px !important; }
+      .intake-block .field { margin-bottom: 7px !important; gap: 3px !important; }
+      .field label { font-size: 9.5pt !important; color: #111111 !important; }
+      .intake-block .field input, .intake-block .field textarea, .intake-block .field select {
+        border: 1px solid #888888 !important;
+        border-radius: 4px !important;
+        background: #FFFFFF !important;
+        color: #111111 !important;
+        font-size: 10.5pt !important;
+        padding: 5px 8px !important;
+        box-shadow: none !important;
+        min-height: 0 !important;
+      }
+      .intake-block .field textarea { min-height: 54px !important; resize: none !important; }
+      .choice-grid { gap: 5px !important; margin-bottom: 6px !important; }
+      .choice-card {
+        padding: 5px 8px !important;
+        border: 1px solid #999999 !important;
+        background: #FFFFFF !important;
+        border-radius: 5px !important;
+        box-shadow: none !important;
+        gap: 6px !important;
+      }
+      .choice-card.is-checked { background: #EEEEEE !important; border-color: #111111 !important; }
+      .choice-card input[type="radio"], .choice-card input[type="checkbox"] { width: 13px !important; height: 13px !important; border-width: 1.5px !important; }
+      .choice-body strong { font-size: 9.5pt !important; color: #111111 !important; }
+      .choice-body small { font-size: 8.5pt !important; color: #444444 !important; }
+      .warn-box {
+        border: 1px solid #111111 !important;
+        background: #FFFFFF !important;
+        color: #111111 !important;
+        padding: 7px 10px !important;
+        margin: 4px 0 8px !important;
+      }
+      .warn-box strong { color: #111111 !important; font-size: 10pt !important; }
+      .warn-box span.warn-desc { font-size: 9pt !important; color: #222222 !important; }
+    }
+
+  </style>
+</head>
+
+<body id="top">
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="경성스튜디오 홈페이지로">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="#04121F"/><path d="M10 9.2v5.6l5-2.8-5-2.8z" fill="#22D3EE"/></svg>
+      </span>
+      <span>경성스튜디오<small>YOUTUBE STUDIO</small></span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mainNav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+
+    <nav class="nav" id="mainNav" aria-label="주요 메뉴">
+      <a href="index.html#services">서비스</a>
+      <a href="index.html#samples">샘플 영상</a>
+      <a href="index.html#portfolio">포트폴리오</a>
+      <a href="index.html#pricing">요금제</a>
+      <a href="index.html#contact">문의하기</a>
+      <a class="nav-cta" href="#intake" aria-current="page">의뢰서 작성</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- =====================================================================
+       1. 히어로 — 유튜브 채널 개설 의뢰서
+       ===================================================================== -->
+  <section class="hero intake-hero" aria-labelledby="intakeHeroTitle">
+    <div class="container">
+      <p class="eyebrow"><span class="dot"></span>YOUTUBE CHANNEL INTAKE · 개설 의뢰서</p>
+      <h1 id="intakeHeroTitle">유튜브 채널 <span class="grad">개설 의뢰서</span></h1>
+      <p class="hero-desc">
+        2분이면 충분합니다. 아래 항목만 적어 주시면 담당자가 확인 후 영업일 기준 1일 안에 연락드립니다.
+        적어 주신 내용은 채널 개설·브랜딩과 첫 편성안을 준비하는 데에만 사용합니다.
+      </p>
+      <ul class="intake-progress" aria-label="의뢰서 작성 순서">
+        <li><b>01</b> 기본 정보</li>
+        <li><b>02</b> 채널 개설 · 브랜딩</li>
+        <li><b>03</b> 콘텐츠 · 자료 준비</li>
+        <li><b>04</b> 일정 · 기타 요청</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       2. 의뢰서 양식 — FormSubmit 실제 전송 (khck14@gmail.com)
+       · _subject : [경성스튜디오] 유튜브 채널 개설 의뢰서 도착
+       · _next    : https://ksstudio.kr/intake.html?sent=1  → 감사 배너 표시
+       · _captcha : false  ·  _template : table
+       ===================================================================== -->
+  <section class="section section-soft" id="intake" aria-labelledby="intakeFormTitle">
+    <div class="container">
+      <div class="intake-wrap">
+        <div class="intake-topbar">
+          <a class="intake-back" href="index.html">← 경성스튜디오 홈페이지로</a>
+          <span>문의 010-3301-6920 · khck14@gmail.com</span>
+        </div>
+
+        <div class="card intake-card">
+          <!-- 인쇄(PDF 저장)했을 때만 보이는 머리말 -->
+          <div class="print-only print-head">
+            <h1>경성스튜디오 유튜브 채널 개설 의뢰서</h1>
+            <p>ksstudio.kr/intake.html · 010-3301-6920 · khck14@gmail.com · 운영: 경성테크 (사업자등록번호 108-10-83624)</p>
+          </div>
+
+          <div class="thanks-banner" id="thanksBanner" role="status" aria-live="polite">
+            <strong>✅ 의뢰서가 정상적으로 접수되었습니다!</strong>
+            보내 주신 내용을 확인한 뒤 영업일 기준 1일 안에 연락드리겠습니다. 급한 문의는 010-3301-6920으로 전화 주세요.
+          </div>
+
+          <h2 class="intake-title" id="intakeFormTitle">유튜브 채널 개설 의뢰서</h2>
+          <p class="form-lead">* 표시는 꼭 적어 주셔야 하는 항목입니다. 적어 주신 내용은 <strong>khck14@gmail.com</strong>으로 바로 전달됩니다.</p>
+
+          <form id="intakeForm" action="https://formsubmit.co/khck14@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="[경성스튜디오] 유튜브 채널 개설 의뢰서 도착">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="https://ksstudio.kr/intake.html?sent=1">
+
+            <!-- ---------------------------------------------------------- 01 기본 정보 -->
+            <div class="intake-block" id="sec-basic">
+              <div class="intake-block-head">
+                <span class="intake-num">01</span>
+                <h3>기본 정보</h3>
+                <span class="intake-badge intake-badge-req">필수</span>
+              </div>
+              <p class="intake-lead">연락 가능한 정보만 적어 주세요. 영업일 기준 1일 안에 담당자가 연락드립니다.</p>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="i-company">상호 · 업체명<span class="req">*</span></label>
+                  <input id="i-company" name="상호·업체명" type="text" placeholder="예) 우드레일 · 경성테크" autocomplete="organization" maxlength="80" required>
+                </div>
+                <div class="field">
+                  <label for="i-name">담당자명<span class="req">*</span></label>
+                  <input id="i-name" name="담당자명" type="text" placeholder="홍길동" autocomplete="name" maxlength="60" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="i-phone">연락처(휴대폰)<span class="req">*</span></label>
+                  <input id="i-phone" name="연락처" type="tel" placeholder="010-0000-0000" autocomplete="tel" maxlength="20" required>
+                </div>
+                <div class="field">
+                  <label for="i-email">이메일<span class="req">*</span></label>
+                  <input id="i-email" name="이메일" type="email" placeholder="name@company.com" autocomplete="email" maxlength="80" required>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="i-industry">업종 · 주요 상품·서비스<span class="req">*</span></label>
+                <input id="i-industry" name="업종·주요 상품·서비스" type="text" placeholder="예) 원목 장난감 기차 제작·판매" maxlength="120" required>
+              </div>
+
+              <p class="intake-sub" id="pkgLabel">희망 패키지<span class="req">*</span></p>
+              <div class="choice-grid" role="radiogroup" aria-labelledby="pkgLabel">
+                <label class="choice-card">
+                  <input type="radio" name="희망 패키지" value="① 유튜브 채널 개설·초기 세팅·콘텐츠 생성 및 등록 교육 (1회 · 29만 원)" data-pkg="edu" required>
+                  <span class="choice-body">
+                    <strong>① 채널 개설 · 초기 세팅 · 콘텐츠 생성 및 등록 교육</strong>
+                    <small>1회 · 29만 원 <em>정가 39만 원</em> · 샘플 쇼츠 1편 포함</small>
+                  </span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="희망 패키지" value="② 유튜브 채널 개설 및 운영 라이트 (월 19만 원)" data-pkg="light">
+                  <span class="choice-body">
+                    <strong>② 개설 및 운영 라이트</strong>
+                    <small>월 19만 원 · 쇼츠 월 8편 (주 2회) · 업로드 대행</small>
+                  </span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="희망 패키지" value="③ 유튜브 채널 개설 및 운영 스탠다드 (월 39만 원 · 추천)" data-pkg="standard">
+                  <span class="choice-body">
+                    <strong>③ 개설 및 운영 스탠다드<span class="tag-rec">추천</span></strong>
+                    <small>월 39만 원 · 쇼츠 월 16편 (주 4회) + 롱폼 1편</small>
+                  </span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="희망 패키지" value="④ 유튜브 채널 개설 및 운영 프리미엄 (월 79만 원)" data-pkg="premium">
+                  <span class="choice-body">
+                    <strong>④ 개설 및 운영 프리미엄</strong>
+                    <small>월 79만 원 · 쇼츠 월 24~30편 (매일) + 롱폼 2편 · 영어 자막(.srt)</small>
+                  </span>
+                </label>
+                <label class="choice-card choice-card--wide">
+                  <input type="radio" name="희망 패키지" value="상담 후 결정" data-pkg="consult">
+                  <span class="choice-body">
+                    <strong>상담 후 결정</strong>
+                    <small>어떤 패키지가 맞을지 잘 모르겠다면 — 상담에서 함께 정해요.</small>
+                  </span>
+                </label>
+              </div>
+              <p class="choice-note">모든 금액은 부가세(VAT) 별도입니다. 월간 3종(라이트 · 스탠다드 · 프리미엄)은 <strong>채널 개설 · 초기 세팅이 무료 포함</strong>(추가비 0원)입니다.</p>
+            </div>
+
+            <!-- ---------------------------------------------------------- 02 채널 개설 · 브랜딩 정보 -->
+            <div class="intake-block" id="sec-channel">
+              <div class="intake-block-head">
+                <span class="intake-num">02</span>
+                <h3>채널 개설 · 브랜딩 정보</h3>
+                <span class="intake-badge intake-badge-opt">선택</span>
+              </div>
+              <p class="intake-lead">채널의 방향을 정하는 정보입니다. 아는 만큼만 편하게 적어 주세요.</p>
+
+              <p class="intake-sub" id="acctLabel">기존 유튜브 · 구글 계정 보유 여부</p>
+              <div class="choice-grid" role="radiogroup" aria-labelledby="acctLabel">
+                <label class="choice-card">
+                  <input type="radio" name="계정 보유 여부" value="없음 — 새로 개설 필요">
+                  <span class="choice-body">
+                    <strong>없어요 — 새로 개설이 필요해요</strong>
+                    <small>고객님 명의의 새 Google 계정·채널로 개설합니다.</small>
+                  </span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="계정 보유 여부" value="있음 — 기존 계정에 권한 초대">
+                  <span class="choice-body">
+                    <strong>있어요 — 기존 계정에 권한 초대로 진행해요</strong>
+                    <small>기존 채널에 관리자·편집자 권한으로 초대받아 운영합니다.</small>
+                  </span>
+                </label>
+              </div>
+
+              <div class="warn-box" role="note">
+                <span class="warn-ico" aria-hidden="true">🔒</span>
+                <div>
+                  <strong>구글 계정 비밀번호는 절대 적지 마세요!</strong>
+                  <span class="warn-desc">채널은 고객님 명의의 Google 계정으로 개설하고, 경성스튜디오는 관리자·편집자 권한으로 초대받아 운영합니다. 비밀번호를 알려 주실 필요가 전혀 없습니다.</span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="i-channel1">희망 채널명 1순위</label>
+                  <input id="i-channel1" name="희망 채널명 1순위" type="text" placeholder="예) 우드레일 공식채널" maxlength="80">
+                </div>
+                <div class="field">
+                  <label for="i-channel2">희망 채널명 2순위</label>
+                  <input id="i-channel2" name="희망 채널명 2순위" type="text" placeholder="예) 우드레일 원목기차" maxlength="80">
+                </div>
+              </div>
+
+              <p class="intake-sub" id="purposeLabel">채널 목적 <span class="opt">여러 개 선택 가능</span></p>
+              <div class="choice-grid choice-grid--3" role="group" aria-labelledby="purposeLabel">
+                <label class="choice-card">
+                  <input type="checkbox" name="채널 목적" value="홍보 · 매출">
+                  <span class="choice-body"><strong>홍보 · 매출</strong></span>
+                </label>
+                <label class="choice-card">
+                  <input type="checkbox" name="채널 목적" value="매장 방문">
+                  <span class="choice-body"><strong>매장 방문</strong></span>
+                </label>
+                <label class="choice-card">
+                  <input type="checkbox" name="채널 목적" value="문의 · 예약">
+                  <span class="choice-body"><strong>문의 · 예약</strong></span>
+                </label>
+                <label class="choice-card">
+                  <input type="checkbox" name="채널 목적" value="브랜드 신뢰">
+                  <span class="choice-body"><strong>브랜드 신뢰</strong></span>
+                </label>
+                <label class="choice-card">
+                  <input type="checkbox" name="채널 목적" value="기타">
+                  <span class="choice-body"><strong>기타</strong></span>
+                </label>
+              </div>
+
+              <div class="field">
+                <label for="i-target">주요 타깃 고객 <span class="opt">(연령 · 지역 · 관심사)</span></label>
+                <input id="i-target" name="주요 타깃 고객" type="text" placeholder="예) 30~40대 부모 · 수도권 · 원목 장난감에 관심" maxlength="160">
+              </div>
+            </div>
+
+            <!-- ---------------------------------------------------------- 03 콘텐츠 · 자료 준비 -->
+            <div class="intake-block" id="sec-contents">
+              <div class="intake-block-head">
+                <span class="intake-num">03</span>
+                <h3>콘텐츠 · 자료 준비</h3>
+                <span class="intake-badge intake-badge-opt">선택</span>
+              </div>
+              <p class="intake-lead">가지고 계신 자료를 체크해 주세요. 없어도 괜찮습니다 — 없는 부분은 저희가 함께 만들어 드립니다.</p>
+
+              <p class="intake-sub" id="assetsLabel">보유 자료 <span class="opt">여러 개 선택 가능</span></p>
+              <div class="choice-grid choice-grid--3" role="group" aria-labelledby="assetsLabel">
+                <label class="choice-card">
+                  <input type="checkbox" name="보유 자료" value="실물 사진">
+                  <span class="choice-body"><strong>실물 사진</strong></span>
+                </label>
+                <label class="choice-card">
+                  <input type="checkbox" name="보유 자료" value="영상 클립">
+                  <span class="choice-body"><strong>영상 클립</strong></span>
+                </label>
+                <label class="choice-card">
+                  <input type="checkbox" name="보유 자료" value="로고">
+                  <span class="choice-body"><strong>로고</strong></span>
+                </label>
+                <label class="choice-card">
+                  <input type="checkbox" name="보유 자료" value="상세페이지 · 홈페이지">
+                  <span class="choice-body"><strong>상세페이지 · 홈페이지</strong></span>
+                </label>
+                <label class="choice-card">
+                  <input type="checkbox" name="보유 자료" value="없음 — 제작 요청">
+                  <span class="choice-body"><strong>없음 — 제작 요청</strong></span>
+                </label>
+              </div>
+
+              <div class="field">
+                <label for="i-links">웹사이트 · 스마트스토어 · 인스타 · 블로그 주소 <span class="opt">(선택)</span></label>
+                <input id="i-links" name="웹사이트·SNS 주소" type="text" placeholder="예) woodrail.net / @woodrail_kr" maxlength="200">
+              </div>
+              <div class="field">
+                <label for="i-ref">참고하고 싶은 유튜브 채널 링크 <span class="opt">(선택)</span></label>
+                <input id="i-ref" name="참고 유튜브 채널" type="text" placeholder="예) https://www.youtube.com/@brand" maxlength="200">
+              </div>
+            </div>
+
+            <!-- ---------------------------------------------------------- 04 일정 · 기타 요청 -->
+            <div class="intake-block" id="sec-schedule">
+              <div class="intake-block-head">
+                <span class="intake-num">04</span>
+                <h3>일정 · 기타 요청</h3>
+                <span class="intake-badge intake-badge-opt">선택</span>
+              </div>
+
+              <div class="field">
+                <label for="i-start">희망 시작 시기</label>
+                <select id="i-start" name="희망 시작 시기">
+                  <option value="" selected>선택해 주세요 (선택)</option>
+                  <option value="가능한 빨리">가능한 빨리</option>
+                  <option value="2주 이내">2주 이내</option>
+                  <option value="1개월 이내">1개월 이내</option>
+                  <option value="2~3개월 이내">2~3개월 이내</option>
+                  <option value="미정 · 상담 후 결정">미정 · 상담 후 결정</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="i-extra">추가 요청 사항 <span class="opt">(선택)</span></label>
+                <textarea id="i-extra" name="추가 요청 사항" placeholder="예) 첫 달은 제품 소개 영상 위주로 하고 싶어요. 매장 방문으로 이어지는 영상을 만들고 싶어요." maxlength="2000"></textarea>
+              </div>
+            </div>
+
+            <!-- 제출 · 복사 · 인쇄 -->
+            <div class="intake-actions">
+              <button type="submit" class="btn btn-primary" id="intakeSubmit">의뢰서 제출하기</button>
+              <button type="button" class="conv-btn" id="copyIntake">📋 내용 복사하기</button>
+              <button type="button" class="conv-btn" id="printIntake">🖨️ 인쇄 / PDF 저장</button>
+            </div>
+            <p class="intake-submit-note">
+              ‘의뢰서 제출하기’를 누르면 <strong>khck14@gmail.com</strong>으로 바로 접수됩니다.
+              급한 문의는 <a href="tel:+821033016920">010-3301-6920</a>으로 전화 주세요.
+            </p>
+            <p class="conv-status" id="copyStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="logo" href="index.html">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="#04121F"/><path d="M10 9.2v5.6l5-2.8-5-2.8z" fill="#22D3EE"/></svg>
+          </span>
+          <span>경성스튜디오<small>YOUTUBE STUDIO</small></span>
+        </a>
+        <p>유튜브 채널 개설부터 40초 쇼츠, 롱폼 영상, 기업·브랜드 채널 운영 대행까지 — 결과로 보여주는 원스톱 스튜디오.</p>
+      </div>
+
+      <div class="footer-contact">
+        <span><a href="mailto:khck14@gmail.com">khck14@gmail.com</a></span>
+        <span><a href="tel:+821033016920">010-3301-6920</a></span>
+        <span>경성스튜디오 · 운영: 경성테크 · 사업자등록번호 108-10-83624 · <a href="https://ksstudio.kr">ksstudio.kr</a> · <a href="intake.html">의뢰서 작성</a></span>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2027 경성스튜디오. All rights reserved.</span>
+      <span>유튜브 채널 개설·운영·제작 원스톱 스튜디오</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ===================================================================
+     JavaScript — 의뢰서 페이지 전용 동작
+     =================================================================== */
+
+  /* 1) 모바일 햄버거 메뉴 열고 닫기 -------------------------------- */
+  (function () {
+    var toggle = document.getElementById('navToggle');
+    var nav = document.getElementById('mainNav');
+    if (!toggle || !nav) return;
+
+    toggle.addEventListener('click', function () {
+      var isOpen = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      toggle.setAttribute('aria-label', isOpen ? '메뉴 닫기' : '메뉴 열기');
+    });
+
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', '메뉴 열기');
+      });
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 760 && nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  })();
+
+  /* 2) 의뢰서 전용 동작 -------------------------------------------------- */
+  (function () {
+    var form = document.getElementById('intakeForm');
+    var submitBtn = document.getElementById('intakeSubmit');
+    var copyBtn = document.getElementById('copyIntake');
+    var printBtn = document.getElementById('printIntake');
+    var copyStatus = document.getElementById('copyStatus');
+    var startSelect = document.getElementById('i-start');
+
+    /* 2-1) 전송 완료 후 돌아온 주소(?sent=1)에서 감사 배너를 보여 줍니다. */
+    (function showThanksIfReturned() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('sent') !== '1') return;
+        var banner = document.getElementById('thanksBanner');
+        if (banner) banner.classList.add('show');
+        params.delete('sent');
+        var rest = params.toString();
+        var clean = window.location.pathname + (rest ? '?' + rest : '') + '#intake';
+        window.history.replaceState(null, '', clean);
+      } catch (e) { /* file:// 등 history를 못 쓰는 환경은 그냥 지나갑니다. */ }
+    })();
+
+    /* 2-2) 선택 카드(라디오·체크박스)의 선택 표시(.is-checked) 동기화 */
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.choice-card'));
+    function syncCards() {
+      cards.forEach(function (card) {
+        var inp = card.querySelector('input');
+        if (inp) card.classList.toggle('is-checked', inp.checked);
+      });
+    }
+    cards.forEach(function (card) {
+      var inp = card.querySelector('input');
+      if (inp) inp.addEventListener('change', syncCards);
+    });
+    syncCards();
+
+    /* 2-3) 희망 시작 시기 셀렉트: 아직 고르지 않았으면 연한 회색 글씨로 */
+    if (startSelect) {
+      var syncSelectColor = function () {
+        startSelect.classList.toggle('is-empty', !startSelect.value);
+      };
+      startSelect.addEventListener('change', syncSelectColor);
+      syncSelectColor();
+    }
+
+    /* 2-4) 주소의 ?pkg=edu|light|standard|premium|consult 로 희망 패키지 미리 선택
+           (요금제 카드의 '의뢰서 작성' 링크에서 넘어올 때 사용) */
+    (function preselectFromQuery() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var pkg = params.get('pkg');
+        if (!pkg) return;
+        var target = document.querySelector('input[name="희망 패키지"][data-pkg="' + pkg.replace(/[^a-z]/g, '') + '"]');
+        if (target) {
+          target.checked = true;
+          syncCards();
+        }
+      } catch (e) { /* 무시 */ }
+    })();
+
+    /* 2-5) 전송 중 중복 클릭 방지 (필수값 검사는 브라우저가 먼저 처리) */
+    if (form && submitBtn) {
+      form.addEventListener('submit', function () {
+        submitBtn.disabled = true;
+        submitBtn.textContent = '전송 중… 잠시만 기다려 주세요';
+      });
+      window.addEventListener('pageshow', function () {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '의뢰서 제출하기';
+      });
+    }
+
+    /* 2-6) 내용 복사하기 — 카카오톡·문자로 붙여넣어 보낼 수 있게 텍스트로 정리 */
+    function val(id) {
+      var el = document.getElementById(id);
+      return (el && el.value.trim()) ? el.value.trim() : '(미입력)';
+    }
+    function radioVal(name) {
+      var el = document.querySelector('input[name="' + name + '"]:checked');
+      return el ? el.value : '(미선택)';
+    }
+    function checkVals(name) {
+      var els = document.querySelectorAll('input[name="' + name + '"]:checked');
+      var vals = Array.prototype.map.call(els, function (el) { return el.value; });
+      return vals.length ? vals.join(', ') : '(미선택)';
+    }
+    function intakeText() {
+      var startEl = document.getElementById('i-start');
+      var startLabel = '(미선택)';
+      if (startEl && startEl.value) startLabel = startEl.value;
+      return [
+        '[경성스튜디오 유튜브 채널 개설 의뢰서]',
+        '',
+        '■ 기본 정보',
+        '· 상호·업체명: ' + val('i-company'),
+        '· 담당자명: ' + val('i-name'),
+        '· 연락처: ' + val('i-phone'),
+        '· 이메일: ' + val('i-email'),
+        '· 업종·주요 상품·서비스: ' + val('i-industry'),
+        '· 희망 패키지: ' + radioVal('희망 패키지'),
+        '',
+        '■ 채널 개설·브랜딩',
+        '· 기존 계정 보유 여부: ' + radioVal('계정 보유 여부'),
+        '· 희망 채널명 1순위: ' + val('i-channel1'),
+        '· 희망 채널명 2순위: ' + val('i-channel2'),
+        '· 채널 목적: ' + checkVals('채널 목적'),
+        '· 주요 타깃 고객: ' + val('i-target'),
+        '',
+        '■ 콘텐츠·자료 준비',
+        '· 보유 자료: ' + checkVals('보유 자료'),
+        '· 웹사이트·SNS 주소: ' + val('i-links'),
+        '· 참고 유튜브 채널: ' + val('i-ref'),
+        '',
+        '■ 일정·기타 요청',
+        '· 희망 시작 시기: ' + startLabel,
+        '· 추가 요청 사항: ' + val('i-extra'),
+        '',
+        '— 경성스튜디오 (운영: 경성테크) · 010-3301-6920 · khck14@gmail.com · ksstudio.kr/intake.html'
+      ].join('\n');
+    }
+    function fallbackCopy(text) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var text = intakeText();
+        function report(ok) {
+          if (!copyStatus) return;
+          copyStatus.textContent = ok
+            ? '✅ 의뢰서 내용을 복사했습니다. 카카오톡·문자에 붙여넣어 010-3301-6920으로 보내 주세요.'
+            : '⚠️ 자동 복사가 차단되었습니다. 입력하신 내용을 직접 선택해 복사해 주세요.';
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () { report(true); }, function () { report(fallbackCopy(text)); });
+        } else {
+          report(fallbackCopy(text));
+        }
+      });
+    }
+
+    /* 2-7) 인쇄 / PDF 저장 */
+    if (printBtn) {
+      printBtn.addEventListener('click', function () { window.print(); });
+    }
+  })();
+</script>
+
+</body>
+</html>
