@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  경성스튜디오(운영: 경성테크) 공식 원페이지 홈페이지 — ksstudio.kr 배포용
+  ---------------------------------------------------------------------
+  · 이 파일 하나만 있으면 브라우저에서 바로 열립니다. (외부 이미지·폰트 파일 없음)
+  · HTML(뼈대) + CSS(꾸미기, <style> 안) + JavaScript(동작, <script> 안)가
+    한 파일에 모두 들어 있는 "원페이지(One-page)" 홈페이지입니다.
+  · <!-- 이렇게 생긴 글은 "주석"이라 브라우저 화면에는 보이지 않습니다.
+    나중에 문구를 고칠 때 이 주석을 따라가며 찾으면 됩니다.
+  ---------------------------------------------------------------------
+  [실서비스 핵심 2가지]
+  1) 고객문의 폼(#contact) → FormSubmit(https://formsubmit.co/khck14@gmail.com) 실제 전송
+     · 첫 1회 문의 제출 시 khck14@gmail.com으로 오는 FormSubmit 확인 메일의
+       'Activate Form' 버튼을 누르셔야 이후 문의가 바로 들어옵니다.
+  2) 대표 제작 샘플(#samples) → 실제 공개된 유튜브 영상 4종 클릭형 라이트 임베드
+     · vkQuSTYHmLQ (40초 쇼츠 · 국내 TOP5) / w9cKHxSlkMQ (롱폼) / LHXCqJ18iRs (AI 드라마) / pLtxTbyF3OU (AI 음원)
+  =====================================================================
+-->
+<html lang="ko">
+<head>
+  <!-- 한글 문자가 깨지지 않도록 인코딩을 UTF-8로 지정합니다. -->
+  <meta charset="UTF-8">
+  <!-- 모바일 기기에서 화면 크기에 맞춰 확대/축소되도록 합니다. (모바일 반응형의 기본!) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 브라우저 탭에 보이는 제목 -->
+  <title>경성스튜디오 | 유튜브 채널 개설·운영 원스톱 스튜디오</title>
+  <!-- 검색 엔진에 보여 줄 페이지 설명 -->
+  <meta name="description" content="유튜브 채널 개설부터 40초 쇼츠, 롱폼 영상, B2B 채널 운영 대행까지 원스톱으로 맡기는 경성스튜디오.">
+  <meta name="theme-color" content="#0F172A">
+  <link rel="canonical" href="https://ksstudio.kr/">
+
+  <!-- 공유(카카오톡·문자·SNS) 미리보기용 OG 메타태그 -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="경성스튜디오">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="경성스튜디오 | 유튜브 채널 개설·운영 원스톱 스튜디오">
+  <meta property="og:description" content="유튜브 채널 개설부터 40초 쇼츠, 롱폼 영상, B2B 채널 운영 대행까지 원스톱으로 맡기는 경성스튜디오.">
+  <meta property="og:url" content="https://ksstudio.kr">
+  <meta property="og:image" content="https://i.ytimg.com/vi/w9cKHxSlkMQ/maxresdefault.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="경성스튜디오 | 유튜브 채널 개설·운영 원스톱 스튜디오">
+  <meta name="twitter:description" content="유튜브 채널 개설부터 40초 쇼츠, 롱폼 영상, B2B 채널 운영 대행까지 원스톱으로 맡기는 경성스튜디오.">
+  <meta name="twitter:image" content="https://i.ytimg.com/vi/w9cKHxSlkMQ/maxresdefault.jpg">
+
+  <!-- 파비콘(탭 아이콘): 로고와 같은 모양을 SVG로 직접 넣어 외부 파일 없이 표시 -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230EA5E9'/%3E%3Crect x='12' y='16' width='40' height='30' rx='9' fill='%2304121F'/%3E%3Cpath d='M28 23v16l13-8-13-8z' fill='%2322D3EE'/%3E%3C/svg%3E">
+
+  <!-- 유튜브 썸네일·임베드 서버 미리 연결(첫 로딩 속도 개선) -->
+  <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
+  <link rel="dns-prefetch" href="https://i.ytimg.com">
+  <link rel="preconnect" href="https://www.youtube-nocookie.com">
+
+  <style>
+    /* =================================================================
+       0. 색상·간격 등을 한곳에서 관리하는 "CSS 변수"
+          (--이름 형태로 만들어 두면 나중에 색을 한 번에 바꿀 수 있어요)
+       ================================================================= */
+    :root {
+      --navy: #0F172A;          /* 기본 배경: 다크 네이비 */
+      --navy-soft: #111D35;     /* 섹션 배경용 살짝 밝은 네이비 */
+      --navy-card: #16233F;     /* 어두운 카드 배경 */
+      --white: #FFFFFF;         /* 흰색 카드 */
+      --accent: #0EA5E9;        /* 포인트 블루(하늘색) */
+      --accent-cyan: #22D3EE;   /* 포인트 시안 */
+      --text: #0F172A;          /* 흰 카드 위 글자색 */
+      --text-on-dark: #F8FAFC;  /* 어두운 배경 위 글자색 */
+      --muted: #94A3B8;         /* 어두운 배경 위 보조 글자색 */
+      --muted-dark: #64748B;    /* 흰 카드 위 보조 글자색 */
+      --line: #E2E8F0;          /* 흰 카드 테두리선 */
+      --line-dark: rgba(148, 163, 184, 0.22); /* 어두운 배경 테두리선 */
+      --radius: 18px;           /* 모서리 둥글기 */
+      --maxw: 1160px;           /* 본문 최대 너비 */
+    }
+
+    /* =================================================================
+       1. 기본 초기화 (reset)
+          브라우저마다 다른 기본 여백을 없애고 계산을 편하게 맞춥니다.
+       ================================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; } /* 메뉴를 누르면 부드럽게 스크롤 */
+    body {
+      margin: 0;
+      background: var(--navy);
+      color: var(--text-on-dark);
+      /* 별도 폰트 파일 없이 기기 기본 한글 폰트를 사용합니다. */
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all; /* 한글 단어가 단어 중간에서 줄바꿈되지 않게 */
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    /* 스크롤했을 때 고정 헤더에 제목이 가리지 않도록 위쪽 여백을 줍니다. */
+    section[id] { scroll-margin-top: 84px; }
+
+    /* 공통 가운데 정렬 통(container) */
+    .container {
+      width: 100%;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =================================================================
+       2. 버튼 공통 스타일
+       ================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 999px;   /* 알약 모양 */
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    /* 대표 버튼: 블루→시안 그라데이션 */
+    .btn-primary {
+      color: #04121F;
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      box-shadow: 0 10px 30px rgba(14, 165, 233, 0.35);
+    }
+    .btn-primary:hover { box-shadow: 0 14px 36px rgba(14, 165, 233, 0.5); }
+    /* 보조 버튼: 테두리만 있는 "고스트" 스타일 */
+    .btn-ghost {
+      color: var(--text-on-dark);
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .btn-ghost:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+
+    /* =================================================================
+       3. 헤더 / 내비게이션 (화면 위에 붙어 따라오는 메뉴)
+       ================================================================= */
+    .site-header {
+      position: sticky;  /* 스크롤해도 맨 위에 붙어 있음 */
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.86); /* 살짝 비치는 네이비 */
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line-dark);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 72px;
+    }
+    /* 로고: 아이콘 + 글자 */
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+      color: var(--text-on-dark);
+      white-space: nowrap;
+    }
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      display: grid;
+      place-items: center;
+      flex: none;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.45);
+    }
+    .logo-mark svg { width: 20px; height: 20px; }
+    .logo small {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      letter-spacing: 0.14em;
+      line-height: 1;
+      margin-top: 2px;
+    }
+
+    /* 데스크톱 메뉴 */
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav a {
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #CBD5E1;
+      transition: color .15s ease, background .15s ease;
+    }
+    .nav a:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.07); }
+    /* 메뉴 맨 끝의 강조 버튼 */
+    .nav a.nav-cta {
+      margin-left: 8px;
+      color: #04121F;
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      padding: 10px 20px;
+      border-radius: 999px;
+    }
+    .nav a.nav-cta:hover { background: linear-gradient(135deg, var(--accent), var(--accent-cyan)); }
+
+    /* 모바일용 햄버거 버튼 (데스크톱에서는 숨김) */
+    .nav-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--line-dark);
+      background: rgba(255, 255, 255, 0.05);
+      color: #FFFFFF;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+    .nav-toggle svg { width: 22px; height: 22px; }
+
+    /* =================================================================
+       4. 히어로 섹션 (첫 화면에서 한 줄 카피로 눈길을 잡는 곳)
+       ================================================================= */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 76px 0 84px;
+    }
+    /* 배경의 은은한 블루 빛(장식용 동그라미 2개) */
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .hero::before {
+      width: 520px; height: 520px;
+      background: #0EA5E9;
+      top: -220px; right: -120px;
+    }
+    .hero::after {
+      width: 380px; height: 380px;
+      background: #22D3EE;
+      bottom: -240px; left: -140px;
+      opacity: 0.25;
+    }
+    .hero-grid {
+      position: relative; /* 장식 빛 위에 글자가 오도록 */
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      background: rgba(14, 165, 233, 0.12);
+      color: var(--accent-cyan);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin: 0 0 22px;
+    }
+    .eyebrow .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.2);
+    }
+    /* 히어로 한 줄 카피 */
+    .hero h1 {
+      margin: 0 0 20px;
+      /* 화면 폭에 따라 30px~43px 사이에서 자동으로 커지고 작아집니다. */
+      font-size: clamp(30px, 3.35vw, 43px);
+      line-height: 1.26;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    /* 카피의 핵심 문구에 그라데이션 색 입히기 */
+    .hero h1 .grad {
+      background: linear-gradient(135deg, #38BDF8 0%, #22D3EE 55%, #A5F3FC 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-desc {
+      margin: 0 0 32px;
+      max-width: 560px;
+      font-size: 18px;
+      color: #CBD5E1;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* 히어로 오른쪽: 실제 납품 규격을 보여 주는 휴대폰 목업(전부 CSS로 그림) */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+    }
+    .phone {
+      width: 270px;
+      border-radius: 34px;
+      padding: 10px;
+      background: linear-gradient(160deg, #1E293B, #0B1222);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: 0 30px 70px rgba(2, 6, 23, 0.7), 0 0 0 6px rgba(15, 23, 42, 0.6);
+    }
+    .phone-screen {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      border-radius: 26px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 30% 18%, rgba(34, 211, 238, 0.45), transparent 46%),
+        linear-gradient(165deg, #0C4A6E 0%, #0F172A 55%, #111827 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px 14px;
+    }
+    .phone-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.78);
+      letter-spacing: 0.06em;
+    }
+    .phone-top .pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .phone-cover {
+      text-align: center;
+      padding: 4px 0;
+    }
+    .phone-cover .rank {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #0B1222;
+      background: linear-gradient(135deg, #FDE047, #FACC15);
+      border-radius: 6px;
+      padding: 2px 8px;
+      margin-bottom: 10px;
+    }
+    .phone-cover h3 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.45);
+    }
+    .phone-cover p {
+      margin: 8px 0 0;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .phone-bottom { display: flex; flex-direction: column; gap: 10px; }
+    .phone-cta {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 7px 0;
+    }
+    /* 0~1.5초 표지 / 1.5~40초 본편을 나타내는 재생 바 */
+    .phone-bar {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+    }
+    .phone-bar span {
+      display: block;
+      width: 38%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent));
+      border-radius: 999px;
+    }
+    .phone-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.65);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 히어로 아래 숫자 4개 */
+    .stats {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 58px;
+    }
+    .stat {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line-dark);
+      border-radius: 16px;
+      padding: 20px 18px;
+    }
+    .stat strong {
+      display: block;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--accent-cyan);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .stat span { font-size: 13.5px; color: #CBD5E1; }
+
+    /* =================================================================
+       5. 공통 섹션 머리말
+       ================================================================= */
+    .section { padding: 92px 0; }
+    .section-soft { background: var(--navy-soft); border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); }
+    .section-head { max-width: 680px; margin: 0 0 44px; }
+    .section-tag {
+      display: inline-block;
+      margin: 0 0 12px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--accent-cyan);
+    }
+    .section-head h2 {
+      margin: 0 0 14px;
+      font-size: clamp(26px, 3.2vw, 40px);
+      line-height: 1.28;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .section-head p {
+      margin: 0;
+      font-size: 17px;
+      color: #CBD5E1;
+    }
+
+    /* =================================================================
+       6. 핵심 서비스 3카드
+       ================================================================= */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    /* 흰색 카드 공통 모양 */
+    .card {
+      background: var(--white);
+      color: var(--text);
+      border-radius: var(--radius);
+      padding: 30px 26px 28px;
+      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.35);
+      display: flex;
+      flex-direction: column;
+      min-width: 0; /* 그리드 안에서 내용이 넘칠 때 카드가 밀려나지 않게 */
+    }
+    .service-card { transition: transform .2s ease, box-shadow .2s ease; }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 26px 50px rgba(2, 6, 23, 0.5); }
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(34, 211, 238, 0.22));
+      color: #0284C7;
+      margin-bottom: 20px;
+    }
+    .service-icon svg { width: 28px; height: 28px; }
+    .service-no {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 21px;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .card p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted-dark);
+      line-height: 1.7;
+    }
+    .card-list {
+      list-style: none;
+      margin: 18px 0 0;
+      padding: 18px 0 0;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 8px;
+    }
+    .card-list li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 14px;
+      color: #334155;
+      line-height: 1.55;
+    }
+    .card-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      box-shadow: inset 0 0 0 3px #FFFFFF;
+      border: 1px solid rgba(14, 165, 233, 0.35);
+    }
+
+    /* =================================================================
+       7. 포트폴리오 4카드 (실제 운영 중인 유튜브 채널)
+       ================================================================= */
+    .cards-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .pf-card {
+      padding: 0;
+      overflow: hidden;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .pf-card:hover { transform: translateY(-6px); box-shadow: 0 26px 50px rgba(2, 6, 23, 0.55); }
+    /* 카드 위쪽 채널 대표 이미지(외부 사진 없이 CSS 그라데이션으로 표현) */
+    .pf-thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #FFFFFF;
+      overflow: hidden;
+    }
+    .pf-thumb::after {
+      /* 오른쪽 아래에 은은한 원 장식 */
+      content: "";
+      position: absolute;
+      width: 150px; height: 150px;
+      border-radius: 50%;
+      right: -50px; bottom: -60px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .pf-thumb .pf-tag {
+      position: relative;
+      z-index: 1;
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .pf-thumb .pf-name {
+      position: relative;
+      z-index: 1;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.35);
+    }
+    /* 채널별로 다른 네 가지 색 */
+    .pf-thumb.t-top5   { background: linear-gradient(140deg, #0369A1 0%, #0EA5E9 55%, #22D3EE 100%); }
+    .pf-thumb.t-wood   { background: linear-gradient(140deg, #92400E 0%, #D97706 52%, #FBBF24 100%); }
+    .pf-thumb.t-cut    { background: linear-gradient(140deg, #4C1D95 0%, #7C3AED 55%, #C084FC 100%); }
+    .pf-thumb.t-song   { background: linear-gradient(140deg, #831843 0%, #DB2777 55%, #FB7185 100%); }
+    .pf-body { padding: 20px 20px 22px; }
+    .pf-body .handle {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .pf-body p {
+      font-size: 14px;
+      color: var(--muted-dark);
+      line-height: 1.65;
+      margin: 0 0 16px;
+      min-height: 4.95em; /* 설명이 3줄일 때 높이(14px×1.65×3) — 카드마다 링크 위치를 맞춥니다 */
+    }
+    .pf-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0369A1;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 1px;
+      transition: gap .15s ease, border-color .15s ease;
+    }
+    .pf-link:hover { gap: 10px; border-color: #0369A1; }
+    .pf-link svg { width: 15px; height: 15px; flex: none; }
+
+    /* =================================================================
+       8. 요금제 3단 + 초기 세팅 옵션 2종(단독 스타터 · 월간 병행 옵션)
+       ================================================================= */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+    .price-card {
+      padding: 30px 26px 28px;
+      position: relative;
+    }
+    .price-card h3 {
+      font-size: 20px;
+      margin: 0 0 4px;
+    }
+    .price-card .for-who {
+      margin: 0 0 20px;
+      font-size: 13.5px;
+      color: var(--muted-dark);
+    }
+    .price {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 6px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .price .num {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      line-height: 1.1;
+    }
+    .price .unit { font-size: 15px; font-weight: 700; color: #334155; }
+    .price .vat { font-size: 12px; color: #94A3B8; width: 100%; }
+    .price-card .card-list { margin-top: 0; padding-top: 0; border-top: 0; gap: 10px; }
+    .price-card .btn { margin-top: auto; width: 100%; }
+    /* margin-top:auto 로 카드 맨 아래에 버튼을 붙여 세 카드의 버튼 높이를 맞춥니다. */
+    .price-cta-wrap { margin-top: auto; padding-top: 26px; }
+    .price-cta {
+      width: 100%;
+      padding: 12px 18px;
+      font-size: 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      background: #F1F5F9;
+      color: #0F172A;
+      font-weight: 800;
+      display: block;
+      text-align: center;
+      transition: background .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .price-cta:hover { background: #0F172A; color: #FFFFFF; }
+
+    /* 가운데 "추천" 카드 강조 */
+    .price-card.featured {
+      border: 2px solid var(--accent);
+      box-shadow: 0 24px 60px rgba(14, 165, 233, 0.35);
+      transform: translateY(-8px);
+    }
+    .badge-recommend {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      color: #04121F;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.4);
+    }
+    .price-card.featured .price-cta {
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      color: #04121F;
+      border-color: transparent;
+    }
+    .price-card.featured .price-cta:hover { filter: brightness(1.06); }
+    .price-card.featured .btn { margin-top: 0; }
+
+    /* 초기 세팅 옵션 2종(선택)
+       · 왼쪽: 단독 스타터(직접 운영용 · 1회 19만 원, 월 약정 없음)
+       · 오른쪽: 월간 계약 병행 시 옵션(1회 10만 원) */
+    .setup-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .setup-card {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      border-radius: 16px;
+      padding: 22px 24px;
+    }
+    /* ① 단독 스타터: 대표 옵션이라 실선 + 밝은 배경으로 강조 */
+    .setup-starter {
+      background: rgba(14, 165, 233, 0.13);
+      border: 1px solid rgba(34, 211, 238, 0.65);
+    }
+    /* ② 월간 병행 시 옵션: 보조 옵션이라 점선 + 낮은 배경 */
+    .setup-addon {
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px dashed rgba(148, 163, 184, 0.45);
+    }
+    .setup-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .setup-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      color: #04121F;
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+    }
+    .setup-tag-ghost {
+      color: var(--accent-cyan);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+    .setup-title {
+      margin: 0 0 8px;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+    .setup-price-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 10px;
+      margin-bottom: 14px;
+    }
+    .setup-price {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--accent-cyan);
+      white-space: nowrap;
+    }
+    .setup-price small {
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+    .setup-list-price { font-size: 13px; color: var(--muted); }
+    .setup-list {
+      list-style: none;
+      margin: 0;
+      padding: 14px 0 0;
+      border-top: 1px solid rgba(148, 163, 184, 0.22);
+      display: grid;
+      gap: 7px;
+    }
+    .setup-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #E2E8F0;
+    }
+    .setup-list li::before {
+      content: "";
+      position: absolute;
+      left: 1px;
+      top: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+    }
+    .setup-desc { margin: 0; font-size: 14px; line-height: 1.65; color: #CBD5E1; }
+    .setup-addon .setup-price { font-size: 24px; }
+    /* 월간 병행 옵션 카드 맨 아래 — 두 옵션의 구분 안내 */
+    .setup-keep {
+      margin: auto 0 0;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.22);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .setup-addon .setup-keep { margin-top: auto; }
+    .setup-addon .setup-desc { margin-bottom: 16px; }
+    .setup-keep strong { color: var(--accent-cyan); font-weight: 800; }
+    .setup-note { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+
+    /* 요금제 아래 안내 문구 */
+    .pricing-note {
+      margin: 18px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* =================================================================
+       9. 문의 폼 + 연락처
+       ================================================================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 44px;
+      align-items: start;
+    }
+    .contact-info h2 {
+      margin: 0 0 14px;
+      font-size: clamp(26px, 3.2vw, 38px);
+      line-height: 1.28;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .contact-info > p { margin: 0 0 28px; color: #CBD5E1; font-size: 16.5px; }
+    .info-list { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--line-dark);
+      border-radius: 14px;
+      padding: 14px 16px;
+      min-width: 0;
+    }
+    .info-item .ico {
+      width: 40px; height: 40px;
+      flex: none;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(14, 165, 233, 0.16);
+      color: var(--accent-cyan);
+    }
+    .info-item .ico svg { width: 20px; height: 20px; }
+    .info-item small { display: block; font-size: 12px; color: var(--muted); line-height: 1.3; }
+    .info-item a, .info-item strong {
+      display: block;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      overflow-wrap: anywhere; /* 이메일처럼 긴 글자가 넘치지 않게 줄바꿈 */
+      line-height: 1.4;
+    }
+    .info-item a:hover { color: var(--accent-cyan); }
+
+    /* 흰색 문의 카드 */
+    .contact-card { padding: 32px 30px 30px; }
+    .contact-card h3 { margin: 0 0 6px; font-size: 22px; }
+    .contact-card .form-lead { margin: 0 0 22px; font-size: 14px; color: var(--muted-dark); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; min-width: 0; }
+    .field label {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #334155;
+    }
+    .field label .req { color: #E11D48; margin-left: 2px; }
+    .field input, .field textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 15px;
+      color: var(--text);
+      background: #F8FAFC;
+      outline: none;
+      transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+    .field input::placeholder, .field textarea::placeholder { color: #94A3B8; }
+    .field input:focus, .field textarea:focus {
+      border-color: var(--accent);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.14);
+    }
+    .field textarea { min-height: 132px; resize: vertical; }
+    .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+    .form-actions .btn { padding: 14px 30px; }
+    .submit-note {
+      font-size: 12.5px;
+      color: var(--muted-dark);
+      line-height: 1.55;
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+    .submit-note strong { color: #334155; }
+    .form-actions .btn[disabled] { opacity: 0.7; cursor: progress; transform: none; }
+    /* 전송 완료(_next → ?sent=1) 후 자동으로 나타나는 감사 배너 */
+    .thanks-banner {
+      display: none;
+      margin: 0 0 20px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: #ECFDF5;
+      border: 1px solid #6EE7B7;
+      color: #065F46;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .thanks-banner.show { display: block; animation: thanksIn .35s ease both; }
+    .thanks-banner strong { display: block; margin-bottom: 2px; font-size: 15.5px; font-weight: 800; }
+    @keyframes thanksIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+    /* =================================================================
+       10. 푸터(맨 아래 연락처·저작권)
+       ================================================================= */
+    .site-footer {
+      background: #0A1224;
+      border-top: 1px solid var(--line-dark);
+      padding: 44px 0 34px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 26px 40px;
+    }
+    .footer-brand { max-width: 360px; }
+    .footer-brand p { margin: 12px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+    .footer-contact { display: grid; gap: 8px; font-size: 14px; color: #CBD5E1; }
+    .footer-contact a { color: #FFFFFF; font-weight: 700; }
+    .footer-contact a:hover { color: var(--accent-cyan); }
+    .footer-bottom {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line-dark);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 20px;
+      font-size: 12.5px;
+      color: #64748B;
+    }
+
+
+    /* =================================================================
+       10-A. 문의 폼 확장 (관심 상품 셀렉트 · 편의 버튼)
+       ================================================================= */
+    .field select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 42px 12px 14px;
+      font-size: 15px;
+      color: var(--text);
+      background-color: #F8FAFC;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 16px 16px;
+      appearance: none;
+      -webkit-appearance: none;
+      outline: none;
+      cursor: pointer;
+      transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+    }
+    .field select option { color: var(--text); }
+    /* 아직 고르지 않았을 때는 placeholder처럼 연한 회색 글씨로 */
+    .field select.is-empty { color: #94A3B8; }
+    .field select:focus {
+      border-color: var(--accent);
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.14);
+    }
+    /* 필수 칸을 잘못 적었을 때 살짝 붉은 테두리 */
+    .field input:invalid:not(:placeholder-shown),
+    .field textarea:invalid:not(:placeholder-shown) { border-color: #FDA4AF; }
+
+    .form-convenience {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--line);
+    }
+    .form-convenience .conv-label {
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #64748B;
+      letter-spacing: 0.01em;
+    }
+    .conv-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+    .conv-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #0F172A;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.3;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background .15s ease, border-color .15s ease, color .15s ease, transform .15s ease, box-shadow .15s ease;
+    }
+    .conv-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(15, 23, 42, 0.10); }
+    .conv-tel, .conv-mail { border-color: rgba(14, 165, 233, 0.45); background: #F0F9FF; color: #0369A1; }
+    .conv-tel:hover, .conv-mail:hover { border-color: var(--accent); background: #E0F2FE; }
+    .conv-copy { background: #F8FAFC; color: #334155; }
+    .conv-copy:hover { border-color: var(--accent); color: #0369A1; background: #F0F9FF; }
+    .conv-status {
+      margin: 10px 0 0;
+      min-height: 1.2em;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: #0369A1;
+    }
+
+    /* =================================================================
+       10-B. 대표 제작 샘플 (바로 재생) — 클릭형 라이트 임베드 갤러리
+          · 평소에는 썸네일 이미지 + 재생 버튼만 두어 가볍게 유지하고,
+            재생 버튼을 누른 카드만 유튜브(nocookie) iframe으로 바뀌어 재생됩니다.
+          · 왼쪽 세로형 카드(40초 쇼츠, 9:16)가 두 줄을 차지하고,
+            오른쪽 2×2 칸에 16:9 샘플 3종 + 무료 상담 안내 카드가 놓입니다.
+       ================================================================= */
+    .samples-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+    .sample-card {
+      background: var(--white);
+      color: var(--text);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.35);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .sample-card:hover { transform: translateY(-4px); box-shadow: 0 24px 50px rgba(2, 6, 23, 0.5); }
+    /* 세로형(9:16) 쇼츠 카드는 왼쪽 칸에서 두 줄을 차지합니다. */
+    .sample-card--shorts { grid-column: 1; grid-row: 1 / span 2; }
+    .sample-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #0B1222;
+    }
+    .sample-card--shorts .sample-media { aspect-ratio: 9 / 16; }
+    /* 썸네일을 불러오지 못하는 환경(차단·오프라인)에서도 깨져 보이지 않는 그라데이션 폴백 */
+    .sample-media.tone-blue   { background: linear-gradient(140deg, #0369A1 0%, #0EA5E9 55%, #22D3EE 100%); }
+    .sample-media.tone-wood   { background: linear-gradient(140deg, #92400E 0%, #D97706 52%, #FBBF24 100%); }
+    .sample-media.tone-purple { background: linear-gradient(140deg, #4C1D95 0%, #7C3AED 55%, #C084FC 100%); }
+    .sample-media.tone-pink   { background: linear-gradient(140deg, #831843 0%, #DB2777 55%, #FB7185 100%); }
+    .sample-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      padding: 18px 16px 20px;
+      text-align: center;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      background: linear-gradient(180deg, rgba(2, 6, 23, 0) 55%, rgba(2, 6, 23, 0.45) 100%);
+      pointer-events: none;
+    }
+    .sample-fallback strong { font-size: 15px; font-weight: 800; }
+    /* 썸네일을 못 불러온 카드에서는 재생 캡션을 숨겨 폴백 문구와 겹치지 않게 합니다. */
+    .sample-media.thumb-failed .play-caption { display: none; }
+    .sample-thumb {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    /* 재생 버튼(썸네일 위를 덮는 투명 버튼 — 카드 아무 곳이나 눌러도 재생) */
+    .sample-play {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: linear-gradient(180deg, rgba(2, 6, 23, 0) 45%, rgba(2, 6, 23, 0.6) 100%);
+      color: #FFFFFF;
+      cursor: pointer;
+    }
+    .play-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.94);
+      color: #E11D48;
+      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.45), 0 0 0 8px rgba(255, 255, 255, 0.2);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .play-badge svg { width: 26px; height: 26px; margin-left: 3px; }
+    .sample-play:hover .play-badge,
+    .sample-play:focus-visible .play-badge {
+      transform: scale(1.08);
+      box-shadow: 0 16px 36px rgba(2, 6, 23, 0.55), 0 0 0 12px rgba(255, 255, 255, 0.24);
+    }
+    .sample-play:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: -3px; }
+    .play-caption {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(2, 6, 23, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+    }
+    /* 클릭 후 열리는 유튜브(no-cookie) iframe */
+    .sample-frame {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #000;
+    }
+    .sample-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
+    .sample-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+    .sample-type {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #0369A1;
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(14, 165, 233, 0.28);
+      white-space: nowrap;
+    }
+    .sample-channel { font-size: 12.5px; font-weight: 700; color: var(--muted-dark); }
+    .sample-body h3 {
+      margin: 0 0 5px;
+      font-size: 17px;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .sample-body p { margin: 0 0 12px; font-size: 13.5px; color: var(--muted-dark); line-height: 1.6; }
+    .sample-ytlink {
+      margin-top: auto;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0369A1;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 1px;
+      transition: gap .15s ease, border-color .15s ease;
+    }
+    .sample-ytlink:hover { gap: 10px; border-color: #0369A1; }
+    .sample-ytlink svg { width: 14px; height: 14px; flex: none; }
+
+    /* 그리드 마지막 칸: 무료 상담 안내 카드 */
+    .sample-cta {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      color: #04121F;
+      box-shadow: 0 18px 40px rgba(14, 165, 233, 0.35);
+    }
+    .sample-cta .cta-kicker { font-size: 11.5px; font-weight: 800; letter-spacing: 0.14em; opacity: 0.78; }
+    .sample-cta h3 { margin: 0; font-size: 20px; line-height: 1.36; letter-spacing: -0.03em; font-weight: 800; color: #04121F; }
+    .sample-cta p { margin: 0; font-size: 13.5px; line-height: 1.6; color: rgba(4, 18, 31, 0.82); }
+    .sample-cta .cta-link {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: #04121F;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .sample-cta .cta-link svg { width: 15px; height: 15px; flex: none; }
+    .sample-cta .cta-link:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(4, 18, 31, 0.35); }
+    /* 카드 위 은은한 원 장식(장식이 글자 위를 덮지 않도록 z-index 정리) */
+    .sample-cta::before {
+      content: "";
+      position: absolute;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      right: -70px; top: -80px;
+      background: rgba(255, 255, 255, 0.18);
+      pointer-events: none;
+    }
+    .sample-cta::after {
+      content: "";
+      position: absolute;
+      width: 130px; height: 130px;
+      border-radius: 50%;
+      right: 30px; bottom: -80px;
+      background: rgba(4, 18, 31, 0.08);
+      pointer-events: none;
+    }
+    .sample-cta > * { position: relative; z-index: 1; }
+
+    /* =================================================================
+       11. 반응형(화면이 좁아질 때 배치를 바꾸는 규칙)
+          · 980px 이하 : 포트폴리오 2열, 요금제 1열, 문의 좌우 → 위아래
+          · 760px 이하 : 메뉴를 햄버거 버튼으로 접음, 서비스 1열
+          · 520px 이하 : 히어로 숫자 2열, 폼 입력칸 1열
+       ================================================================= */
+    @media (max-width: 980px) {
+      .hero { padding: 56px 0 64px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 44px; }
+      .hero-visual { order: 2; }
+      .stats { grid-template-columns: repeat(2, 1fr); margin-top: 44px; }
+      .cards-4 { grid-template-columns: repeat(2, 1fr); }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+      .price-card.featured { transform: none; }
+      .setup-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+      .section { padding: 72px 0; }
+      /* 샘플: 2열 — 세로형 쇼츠 카드는 가운데 정렬로 한 줄을 다 쓰고, 아래에 16:9 샘플들이 놓입니다 */
+      .samples-grid { grid-template-columns: repeat(2, 1fr); }
+      .sample-card--shorts { grid-column: 1 / -1; grid-row: auto; justify-self: center; width: 100%; max-width: 320px; }
+    }
+
+    @media (max-width: 760px) {
+      .container { padding: 0 18px; }
+      .header-inner { height: 64px; }
+      .nav-toggle { display: inline-flex; }
+      /* 모바일 메뉴: 헤더 아래에 펼쳐지는 패널 */
+      .nav {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 12px 18px 18px;
+        background: #0F172A; /* 펼친 메뉴 뒤로 본문이 비치지 않게 단색 */
+        border-bottom: 1px solid var(--line-dark);
+        box-shadow: 0 24px 40px rgba(2, 6, 23, 0.55);
+      }
+      .nav.open { display: flex; }
+      .nav a { padding: 13px 14px; font-size: 16px; }
+      .nav a.nav-cta { margin: 6px 0 0; text-align: center; padding: 13px 20px; }
+      .cards-3 { grid-template-columns: 1fr; }
+      .section { padding: 60px 0; }
+      .section-head { margin-bottom: 32px; }
+      .hero-desc { font-size: 16.5px; }
+      .phone { width: 240px; }
+      .contact-card { padding: 26px 20px 24px; }
+      .setup-card { padding: 18px 18px; }
+      .samples-grid { grid-template-columns: 1fr; }
+      .sample-card--shorts { max-width: 300px; }
+    }
+
+    @media (max-width: 520px) {
+      .cards-4 { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .conv-buttons { flex-direction: column; align-items: stretch; }
+      .conv-btn { width: 100%; }
+      .logo { font-size: 17px; }
+      .logo-mark { width: 30px; height: 30px; }
+      .hero-actions .btn { flex: 1 1 100%; }
+      .stat strong { font-size: 23px; }
+      .price .num { font-size: 31px; }
+      .footer-inner { flex-direction: column; }
+    }
+
+    /* 손가락 터치가 많은 모바일에서 버튼을 누르기 편하도록 최소 높이 확보 */
+    @media (hover: none) {
+      .btn:hover, .service-card:hover, .pf-card:hover, .sample-card:hover { transform: none; }
+    }
+  </style>
+</head>
+
+<body id="top">
+
+<!-- =====================================================================
+     1. 헤더 / 내비게이션
+     · 왼쪽: 경성스튜디오 로고
+     · 오른쪽: 서비스 · 샘플 영상 · 포트폴리오 · 요금제 · 문의하기 (+ 무료 상담 버튼)
+     · 각 메뉴는 아래 섹션의 id(#services 등)로 이어지는 링크입니다.
+     ===================================================================== -->
+<header class="site-header">
+  <div class="container header-inner">
+    <!-- 로고(클릭하면 맨 위로) -->
+    <a class="logo" href="#top" aria-label="경성스튜디오 맨 위로">
+      <span class="logo-mark" aria-hidden="true">
+        <!-- 작은 재생(▶) 아이콘을 직접 그린 SVG -->
+        <svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="#04121F"/><path d="M10 9.2v5.6l5-2.8-5-2.8z" fill="#22D3EE"/></svg>
+      </span>
+      <span>경성스튜디오<small>YOUTUBE STUDIO</small></span>
+    </a>
+
+    <!-- 모바일에서만 보이는 햄버거 버튼 (누르면 메뉴가 열고 닫힘) -->
+    <button class="nav-toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mainNav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+
+    <!-- 메뉴 목록 -->
+    <nav class="nav" id="mainNav" aria-label="주요 메뉴">
+      <a href="#services">서비스</a>
+      <a href="#samples">샘플 영상</a>
+      <a href="#portfolio">포트폴리오</a>
+      <a href="#pricing">요금제</a>
+      <a href="#contact">문의하기</a>
+      <a class="nav-cta" href="#contact">무료 상담</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- =====================================================================
+       2. 히어로 섹션 (첫 화면)
+       · 한 줄 카피 + 설명 + CTA 버튼 2개(포트폴리오 보기 / 무료 상담 문의)
+       · 오른쪽 휴대폰 목업은 실제 납품 규격(0~1.5초 표지 → 40초 본편)을 표현
+       ===================================================================== -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container">
+      <div class="hero-grid">
+        <!-- 왼쪽: 글 -->
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span>유튜브 채널 운영 대행 · 원스톱 스튜디오</p>
+
+          <!-- ↓↓↓ 히어로 한 줄 카피 (문구를 바꾸고 싶으면 이 h1 안을 고치세요) ↓↓↓ -->
+          <h1 id="heroTitle">
+            유튜브 채널 개설부터<br>
+            쇼츠·롱폼 운영까지,<br>
+            <span class="grad">결과로 보여주는</span> 원스톱 스튜디오
+          </h1>
+
+          <p class="hero-desc">
+            직접 4개 채널을 운영하며 검증한 제작 노하우로, 채널 개설·기획·제작·업로드·관리까지
+            모두 맡아 드립니다. 대표님은 콘텐츠 고민 없이 본업에만 집중하세요.
+          </p>
+
+          <!-- CTA 버튼 2개 -->
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#portfolio">포트폴리오 보기</a>
+            <a class="btn btn-ghost" href="#contact">무료 상담 문의</a>
+          </div>
+        </div>
+
+        <!-- 오른쪽: 휴대폰 목업(장식용, true 이미지 대신 CSS로 그림) -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="phone-top">
+                <span>Shorts · 40초</span>
+                <span class="pill">국내 TOP5</span>
+              </div>
+              <div class="phone-cover">
+                <span class="rank">TOP 1</span>
+                <h3>오늘의<br>인기 아이템</h3>
+                <p>0~1.5초 랭킹 매거진형 표지</p>
+              </div>
+              <div class="phone-bottom">
+                <div class="phone-cta">구독 · 좋아요</div>
+                <div class="phone-bar"><span></span></div>
+                <div class="phone-meta"><span>00:15</span><span>00:40</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 히어로 아래 핵심 숫자 4개 -->
+      <div class="stats">
+        <div class="stat"><strong>4개</strong><span>직접 운영 중인 유튜브 채널</span></div>
+        <div class="stat"><strong>40초</strong><span>쇼츠 표준 러닝타임</span></div>
+        <div class="stat"><strong>16:9</strong><span>롱폼·총정리 영상 제작</span></div>
+        <div class="stat"><strong>.srt</strong><span>영어 자막 기본 동봉</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. 핵심 서비스 3카드
+       · ① 40초 쇼츠 제작 ② 롱폼/사례 영상 제작 ③ B2B 유튜브 채널 운영 대행
+       ===================================================================== -->
+  <section class="section section-soft" id="services" aria-labelledby="servicesTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-tag">SERVICES</p>
+        <h2 id="servicesTitle">채널에 필요한 영상, 세 가지로 정리했습니다</h2>
+        <p>짧고 강한 40초 쇼츠부터 깊이 있는 롱폼, 그리고 채널 전체를 맡아 운영하는 대행까지.</p>
+      </div>
+
+      <div class="cards-3">
+        <!-- 서비스 카드 ① -->
+        <article class="card service-card">
+          <div class="service-icon" aria-hidden="true">
+            <!-- 세로형(쇼츠) 휴대폰 아이콘 -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.7 9v6l4.6-3-4.6-3z" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <div class="service-no">01</div>
+          <h3>40초 쇼츠 제작</h3>
+          <p>0~1.5초 표지로 시선을 잡고, 40초 끝까지 이탈 없이 보여 주는 실사 CF형 쇼츠를 만듭니다.</p>
+          <ul class="card-list">
+            <li>0~1.5초 랭킹 매거진형 표지 선행</li>
+            <li>1.5~40초 풀스크린 실사 CF형 본편</li>
+            <li>38~40초 ‘구독 · 좋아요’ 엔딩</li>
+            <li>영어 자막(.srt) 기본 동봉</li>
+          </ul>
+        </article>
+
+        <!-- 서비스 카드 ② -->
+        <article class="card service-card">
+          <div class="service-icon" aria-hidden="true">
+            <!-- 가로형(롱폼) 모니터 아이콘 -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2.5"/><path d="M8 20h8M12 16.5V20"/><path d="M10.2 8.2v4.6l4.3-2.3-4.3-2.3z" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <div class="service-no">02</div>
+          <h3>롱폼·사례 영상 제작</h3>
+          <p>쇼츠 5편을 한 편으로 묶은 16:9 총정리 롱폼부터 브랜드 스토리·제품 소개 영상까지 제작합니다.</p>
+          <ul class="card-list">
+            <li>16:9 총정리 롱폼 (약 4분 구성)</li>
+            <li>브랜드 스토리 · 제품 소개 영상</li>
+            <li>썸네일 · 제목 · 설명 최적화</li>
+            <li>영어 자막(.srt) 기본 동봉</li>
+          </ul>
+        </article>
+
+        <!-- 서비스 카드 ③ -->
+        <article class="card service-card">
+          <div class="service-icon" aria-hidden="true">
+            <!-- 채널 운영(막대그래프) 아이콘 -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="5" y="12" width="3.2" height="5.5" rx="1"/><rect x="10.4" y="8" width="3.2" height="9.5" rx="1"/><rect x="15.8" y="4.5" width="3.2" height="13" rx="1"/></svg>
+          </div>
+          <div class="service-no">03</div>
+          <h3>B2B 유튜브 채널 운영 대행</h3>
+          <p>회사 계정으로 채널을 개설하고, 기획·제작·업로드·관리·성과 리포트까지 월 단위로 맡아 운영합니다.</p>
+          <ul class="card-list">
+            <li>채널 개설 · 프로필 · 배너 브랜딩</li>
+            <li>월 단위 콘텐츠 기획 및 제작</li>
+            <li>업로드 · 댓글 관리 · 지표 리포트</li>
+            <li>인스타 · 틱톡 등 멀티 채널 확장</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. 포트폴리오 4카드 (실제 운영 중인 유튜브 채널 — 사실 그대로)
+       · 카드를 누르면 각 유튜브 채널로 새 창에서 열립니다.
+       ===================================================================== -->
+  <section class="section" id="portfolio" aria-labelledby="portfolioTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-tag">PORTFOLIO</p>
+        <h2 id="portfolioTitle">직접 운영하며 검증한 4개 채널</h2>
+        <p>쇼핑 리뷰, 브랜드, 스토리, 음악까지 — 서로 다른 분야의 채널을 지금도 직접 운영하고 있습니다.</p>
+      </div>
+
+      <div class="cards-4">
+        <!-- 포트폴리오 ① 국내 TOP5 -->
+        <article class="card pf-card">
+          <div class="pf-thumb t-top5">
+            <span class="pf-tag">쇼핑 리뷰 · TOP5</span>
+            <span class="pf-name">국내 TOP5</span>
+          </div>
+          <div class="pf-body">
+            <span class="handle">@ingitem_kr</span>
+            <p>매일 인기 아이템을 40초 쇼츠와 5선 총정리 롱폼으로 소개하는 쇼핑 리뷰 채널.</p>
+            <a class="pf-link" href="https://www.youtube.com/@ingitem_kr" target="_blank" rel="noopener noreferrer">
+              유튜브 채널 보기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 포트폴리오 ② 경성테크 -->
+        <article class="card pf-card">
+          <div class="pf-thumb t-wood">
+            <span class="pf-tag">브랜드 · 제품 소개</span>
+            <span class="pf-name">경성테크</span>
+          </div>
+          <div class="pf-body">
+            <span class="handle">@woodrail_kr</span>
+            <p>원목 장난감 기차 브랜드 ‘우드레일’의 제품과 이야기를 전하는 브랜드 채널.</p>
+            <a class="pf-link" href="https://www.youtube.com/@woodrail_kr" target="_blank" rel="noopener noreferrer">
+              유튜브 채널 보기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 포트폴리오 ③ 인생한컷 극장 -->
+        <article class="card pf-card">
+          <div class="pf-thumb t-cut">
+            <span class="pf-tag">AI 드라마 · 스토리</span>
+            <span class="pf-name">인생한컷 극장</span>
+          </div>
+          <div class="pf-body">
+            <span class="handle">@insaenghancut_kr</span>
+            <p>짧은 AI 드라마와 이야기 영상으로 감성과 여운을 전하는 스토리 채널.</p>
+            <a class="pf-link" href="https://www.youtube.com/@insaenghancut_kr" target="_blank" rel="noopener noreferrer">
+              유튜브 채널 보기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 포트폴리오 ④ 올장르노래 -->
+        <article class="card pf-card">
+          <div class="pf-thumb t-song">
+            <span class="pf-tag">AI 음악 · 뮤직비디오</span>
+            <span class="pf-name">올장르노래</span>
+          </div>
+          <div class="pf-body">
+            <span class="handle">@insaenghangok_kr</span>
+            <p>AI로 만든 다양한 장르의 노래와 뮤직비디오를 선보이는 음악 채널.</p>
+            <a class="pf-link" href="https://www.youtube.com/@insaenghangok_kr" target="_blank" rel="noopener noreferrer">
+              유튜브 채널 보기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4-B. 대표 제작 샘플 — 바로 재생 (실제 공개된 유튜브 영상 4종)
+       · 평소에는 썸네일 이미지 + 재생 버튼만 두고(빠름), 누른 카드만
+         https://www.youtube-nocookie.com/embed/{영상ID}?autoplay=1 로 재생됩니다.
+       · 영상 ID는 실제 공개된 영상만 사용합니다. 임의의 ID로 바꾸지 마세요.
+         ① 40초 쇼츠  vkQuSTYHmLQ  (국내 TOP5 · 2027 새해 숨은 해돋이 명당 2위 오랑대공원 · 9:16)
+         ② 롱폼       w9cKHxSlkMQ  (경성테크 · 우드레일 원목기차 롱폼 · 16:9)
+         ③ AI 드라마  LHXCqJ18iRs  (인생한컷 극장 · 보이스피싱인 줄 알고 차단했는데… 진짜 엄마였습니다 · 16:9)
+         ④ AI 음원    pLtxTbyF3OU  (올장르노래 · 네 생각에 잠 못 들어 R&B·힙합 · 16:9)
+       ===================================================================== -->
+  <section class="section section-soft" id="samples" aria-labelledby="samplesTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-tag">SAMPLES · 바로 재생</p>
+        <h2 id="samplesTitle">대표 제작 샘플, 눌러서 바로 확인하세요</h2>
+        <p>실제로 제작해 공개 중인 영상입니다. 카드를 누르면 이 자리에서 바로 재생되고, ‘유튜브에서 보기’로 원본 영상도 볼 수 있습니다.</p>
+      </div>
+
+      <div class="samples-grid">
+        <!-- ① 40초 쇼츠 (세로형 9:16) -->
+        <article class="sample-card sample-card--shorts">
+          <div class="sample-media tone-blue">
+            <div class="sample-fallback" aria-hidden="true">
+              <strong>국내 TOP5</strong>
+              <span>2027 새해 숨은 해돋이 명당 2위</span>
+            </div>
+            <img class="sample-thumb"
+                 src="https://i.ytimg.com/vi/vkQuSTYHmLQ/oardefault.jpg"
+                 alt="국내 TOP5 40초 쇼츠 ‘2027 새해 숨은 해돋이 명당 2위 오랑대공원’ 썸네일"
+                 loading="lazy" decoding="async"
+                 onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://i.ytimg.com/vi/vkQuSTYHmLQ/maxresdefault.jpg';}else if(this.dataset.fb==='1'){this.dataset.fb='2';this.src='https://i.ytimg.com/vi/vkQuSTYHmLQ/hqdefault.jpg';}else{this.parentNode.classList.add('thumb-failed');this.remove();}">
+            <button type="button" class="sample-play"
+                    data-video="vkQuSTYHmLQ"
+                    data-title="국내 TOP5 40초 쇼츠 — 해운대 가지 마세요! 2027 새해 숨은 해돋이 명당 2위 부산 기장 오랑대공원 (일출 07:32)"
+                    aria-label="국내 TOP5 40초 쇼츠 ‘2027 새해 숨은 해돋이 명당 2위 오랑대공원’ 바로 재생">
+              <span class="play-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+              </span>
+              <span class="play-caption" aria-hidden="true">바로 재생 · 40초 쇼츠</span>
+            </button>
+          </div>
+          <div class="sample-body">
+            <div class="sample-meta">
+              <span class="sample-type">40초 쇼츠 · 9:16</span>
+              <span class="sample-channel">국내 TOP5</span>
+            </div>
+            <h3>해운대 가지 마세요! 2027 새해 숨은 해돋이 명당 2위 부산 기장 오랑대공원 (일출 07:32)</h3>
+            <p>2027년 1월 1일 일출 07:32 — 해운대 대신 부산 기장 오랑대공원을 TOP5 중 2위로 소개하는 40초 세로형 랭킹 쇼츠. 랭킹 매거진형 표지로 시작합니다.</p>
+            <a class="sample-ytlink" href="https://www.youtube.com/shorts/vkQuSTYHmLQ" target="_blank" rel="noopener noreferrer">
+              유튜브에서 보기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- ② 롱폼 (16:9) -->
+        <article class="sample-card">
+          <div class="sample-media tone-wood">
+            <div class="sample-fallback" aria-hidden="true">
+              <strong>경성테크</strong>
+              <span>우드레일 원목기차 롱폼</span>
+            </div>
+            <img class="sample-thumb"
+                 src="https://i.ytimg.com/vi/w9cKHxSlkMQ/maxresdefault.jpg"
+                 alt="경성테크 우드레일 원목기차 롱폼 썸네일"
+                 loading="lazy" decoding="async"
+                 onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://i.ytimg.com/vi/w9cKHxSlkMQ/hqdefault.jpg';}else{this.parentNode.classList.add('thumb-failed');this.remove();}">
+            <button type="button" class="sample-play"
+                    data-video="w9cKHxSlkMQ"
+                    data-title="경성테크 롱폼 — 우드레일 원목기차 4종 비교"
+                    aria-label="경성테크 우드레일 원목기차 롱폼 바로 재생">
+              <span class="play-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+              </span>
+              <span class="play-caption" aria-hidden="true">바로 재생 · 롱폼</span>
+            </button>
+          </div>
+          <div class="sample-body">
+            <div class="sample-meta">
+              <span class="sample-type">16:9 롱폼</span>
+              <span class="sample-channel">경성테크</span>
+            </div>
+            <h3>우드레일 원목기차 롱폼</h3>
+            <p>원목 기차 4종을 아이와 함께 직접 달려보며 비교한 16:9 롱폼.</p>
+            <a class="sample-ytlink" href="https://www.youtube.com/watch?v=w9cKHxSlkMQ" target="_blank" rel="noopener noreferrer">
+              유튜브에서 보기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- ③ AI 드라마 (16:9) -->
+        <article class="sample-card">
+          <div class="sample-media tone-purple">
+            <div class="sample-fallback" aria-hidden="true">
+              <strong>인생한컷 극장</strong>
+              <span>진짜 엄마였습니다</span>
+            </div>
+            <img class="sample-thumb"
+                 src="https://i.ytimg.com/vi/LHXCqJ18iRs/maxresdefault.jpg"
+                 alt="인생한컷 극장 AI 드라마 ‘보이스피싱인 줄 알고 차단했는데… 진짜 엄마였습니다’ 썸네일"
+                 loading="lazy" decoding="async"
+                 onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://i.ytimg.com/vi/LHXCqJ18iRs/hqdefault.jpg';}else{this.parentNode.classList.add('thumb-failed');this.remove();}">
+            <button type="button" class="sample-play"
+                    data-video="LHXCqJ18iRs"
+                    data-title="인생한컷 극장 AI 드라마 — 보이스피싱인 줄 알고 차단했는데… 진짜 엄마였습니다"
+                    aria-label="인생한컷 극장 AI 드라마 ‘보이스피싱인 줄 알고 차단했는데… 진짜 엄마였습니다’ 바로 재생">
+              <span class="play-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+              </span>
+              <span class="play-caption" aria-hidden="true">바로 재생 · AI 드라마</span>
+            </button>
+          </div>
+          <div class="sample-body">
+            <div class="sample-meta">
+              <span class="sample-type">16:9 AI 드라마</span>
+              <span class="sample-channel">인생한컷 극장</span>
+            </div>
+            <h3>보이스피싱인 줄 알고 차단했는데… 진짜 엄마였습니다</h3>
+            <p>‘밥은 먹었니?’라는 문자 한 통에서 시작되는 8분 AI 감동 드라마.</p>
+            <a class="sample-ytlink" href="https://www.youtube.com/watch?v=LHXCqJ18iRs" target="_blank" rel="noopener noreferrer">
+              유튜브에서 보기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- ④ AI 음원(노래) (16:9) -->
+        <article class="sample-card">
+          <div class="sample-media tone-pink">
+            <div class="sample-fallback" aria-hidden="true">
+              <strong>올장르노래</strong>
+              <span>네 생각에 잠 못 들어</span>
+            </div>
+            <img class="sample-thumb"
+                 src="https://i.ytimg.com/vi/pLtxTbyF3OU/maxresdefault.jpg"
+                 alt="올장르노래 AI 음원 ‘네 생각에 잠 못 들어’ 썸네일"
+                 loading="lazy" decoding="async"
+                 onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://i.ytimg.com/vi/pLtxTbyF3OU/hqdefault.jpg';}else{this.parentNode.classList.add('thumb-failed');this.remove();}">
+            <button type="button" class="sample-play"
+                    data-video="pLtxTbyF3OU"
+                    data-title="올장르노래 — 네 생각에 잠 못 들어 (R&amp;B·힙합)"
+                    aria-label="올장르노래 AI 음원 ‘네 생각에 잠 못 들어’ 바로 재생">
+              <span class="play-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+              </span>
+              <span class="play-caption" aria-hidden="true">바로 재생 · AI 음원</span>
+            </button>
+          </div>
+          <div class="sample-body">
+            <div class="sample-meta">
+              <span class="sample-type">16:9 AI 음원</span>
+              <span class="sample-channel">올장르노래</span>
+            </div>
+            <h3>네 생각에 잠 못 들어</h3>
+            <p>R&amp;B·힙합 장르 — AI로 작사·작곡·보컬까지 만든 뮤직비디오.</p>
+            <a class="sample-ytlink" href="https://www.youtube.com/watch?v=pLtxTbyF3OU" target="_blank" rel="noopener noreferrer">
+              유튜브에서 보기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 마지막 칸: 무료 상담 안내 카드 -->
+        <aside class="sample-cta" aria-label="무료 상담 안내">
+          <span class="cta-kicker">FREE CONSULTING</span>
+          <h3>이런 영상, 우리 채널 것도 만들어 드립니다</h3>
+          <p>40초 쇼츠 · 16:9 롱폼 · AI 드라마 · AI 음원까지 — 원하시는 형태로 제작합니다.</p>
+          <a class="cta-link" href="#contact">무료 상담 문의하기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. 요금제 3단 표 (오픈 특가 / VAT 별도)
+       · 라이트 월 29만 원 · 스탠다드 월 59만 원(추천) · 프리미엄 월 89만 원
+       · 초기 세팅 옵션 2종: 단독 스타터(직접 운영용) 1회 19만 원(정가 29만 원) / 월간 병행 시 1회 10만 원
+       ===================================================================== -->
+  <section class="section" id="pricing" aria-labelledby="pricingTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-tag">PRICING · 오픈 특가</p>
+        <h2 id="pricingTitle">부담 없이 시작하는 월 단위 요금제</h2>
+        <p>모든 요금제는 VAT 별도이며, 오픈 특가로 한시 적용됩니다. 상황에 맞게 시작하고 언제든 조정할 수 있습니다. 월 약정 없이 직접 운영하실 분은 아래 <strong>단독 스타터(19만 원, 1회)</strong>로 시작하실 수 있습니다.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- 요금제 ① 라이트 -->
+        <article class="card price-card">
+          <h3>라이트</h3>
+          <p class="for-who">처음 유튜브를 시작하는 개인 · 소상공인</p>
+          <div class="price">
+            <span class="num">29만 원</span>
+            <span class="unit">/ 월</span>
+            <span class="vat">VAT 별도</span>
+          </div>
+          <ul class="card-list">
+            <li>월 12편 40초 쇼츠 제작</li>
+            <li>표지 · 본편 · ‘구독 · 좋아요’ 엔딩</li>
+            <li>영어 자막(.srt) 동봉</li>
+            <li>유튜브 업로드 및 기본 관리</li>
+            <li>월 1회 성과 요약 리포트</li>
+          </ul>
+          <div class="price-cta-wrap"><a class="price-cta" href="#contact">라이트 문의하기</a></div>
+        </article>
+
+        <!-- 요금제 ② 스탠다드 (추천) -->
+        <article class="card price-card featured">
+          <span class="badge-recommend">가장 많이 선택 · 추천</span>
+          <h3>스탠다드</h3>
+          <p class="for-who">매출로 이어지는 채널을 원하는 사업자</p>
+          <div class="price">
+            <span class="num">59만 원</span>
+            <span class="unit">/ 월</span>
+            <span class="vat">VAT 별도</span>
+          </div>
+          <ul class="card-list">
+            <li>월 24편 40초 쇼츠 제작</li>
+            <li>월 1편 16:9 총정리 롱폼 제작</li>
+            <li>썸네일 · 제목 · 설명 최적화</li>
+            <li>업로드 · 댓글 관리 대행</li>
+            <li>주간 지표 리포트 · 우선 제작</li>
+          </ul>
+          <div class="price-cta-wrap"><a class="price-cta" href="#contact">스탠다드 문의하기</a></div>
+        </article>
+
+        <!-- 요금제 ③ 프리미엄 -->
+        <article class="card price-card">
+          <h3>프리미엄</h3>
+          <p class="for-who">브랜드 채널을 전담으로 맡기고 싶은 기업</p>
+          <div class="price">
+            <span class="num">89만 원</span>
+            <span class="unit">/ 월</span>
+            <span class="vat">VAT 별도</span>
+          </div>
+          <ul class="card-list">
+            <li>월 30편 40초 쇼츠 제작</li>
+            <li>월 4편 16:9 롱폼 제작</li>
+            <li>채널 기획 · 브랜딩(프로필·배너)</li>
+            <li>SNS 4채널 동시 업로드<br>(인스타 · 틱톡 · 페이스북 · 쓰레드)</li>
+            <li>전담 매니저 · 월 1회 미팅</li>
+          </ul>
+          <div class="price-cta-wrap"><a class="price-cta" href="#contact">프리미엄 문의하기</a></div>
+        </article>
+      </div>
+
+      <!-- 초기 세팅 옵션 2종: ① 단독 스타터(19만 원) ② 월간 병행 옵션(10만 원) -->
+      <div class="setup-grid">
+        <!-- ① 단독 스타터 — 월 약정 없이 직접 운영하는 고객용 -->
+        <div class="setup-card setup-starter">
+          <div class="setup-tags">
+            <span class="setup-tag">단독 스타터 · 직접 운영용 · 1회</span>
+            <span class="setup-tag setup-tag-ghost">월 약정 없음</span>
+          </div>
+          <h3 class="setup-title">채널 개설 · 초기 세팅 스타터</h3>
+          <div class="setup-price-row">
+            <span class="setup-price">19만 원 <small>오픈 특가 · 1회 · VAT 별도</small></span>
+            <s class="setup-list-price">정가 29만 원</s>
+          </div>
+          <ul class="setup-list">
+            <li>브랜드 채널 개설 가이드 (100% 고객사 계정 소유)</li>
+            <li>프로필 · 배너 디자인 · 소개글 · 문의 링크 · SEO 키워드</li>
+            <li>재생목록 구조 세팅 + 썸네일 템플릿 1종</li>
+            <li>첫 샘플 쇼츠 1편(40초) 제작·업로드 시범</li>
+            <li>직접 운영용 1페이지 체크리스트 PDF 전달 + 권한 회수 안내</li>
+          </ul>
+        </div>
+
+        <!-- ② 월간 계약을 함께 진행할 때의 초기 세팅 옵션 -->
+        <div class="setup-card setup-addon">
+          <div class="setup-tags">
+            <span class="setup-tag setup-tag-ghost">월간 계약 병행 시 · 1회</span>
+          </div>
+          <h3 class="setup-title">초기 세팅 옵션</h3>
+          <div class="setup-price-row">
+            <span class="setup-price">10만 원 <small>/ 1회 · VAT 별도</small></span>
+          </div>
+          <p class="setup-desc">채널 개설 · 브랜드(프로필·배너) · SEO 기본 세팅 — 월간 운영 패키지와 함께 진행하실 때 선택하는 옵션입니다.</p>
+          <p class="setup-keep">※ 월간 운영 계약과 함께 진행 시 기존 초기 세팅 옵션 <strong>10만 원</strong> 혜택 유지</p>
+        </div>
+      </div>
+      <p class="setup-note">※ 단독 스타터는 월 약정 없이 1회 결제이며, 완료 후 언제든 월간 패키지로 전환할 수 있습니다.</p>
+
+      <p class="pricing-note">※ 위 요금은 오픈 특가 기준이며, 실제 견적은 채널 상황과 제작 편수에 따라 달라질 수 있습니다. 모든 금액은 VAT 별도입니다.</p>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. 문의 폼 + 연락처 — 실제 전송되는 고객문의 폼
+       · FormSubmit(https://formsubmit.co/khck14@gmail.com)으로 실제 전송됩니다.
+       · [문의 보내기] → 스팸 방지 확인 1회 → khck14@gmail.com 으로 메일 도착
+       · 전송이 끝나면 _next(https://ksstudio.kr/?sent=1#contact)로 돌아오며,
+         페이지 아래 JS가 감사 배너(#thanksBanner)를 자동으로 보여 줍니다.
+       ·
+       · ★ 운영 안내(첫 1회만): 첫 1회 문의 제출 시 khck14@gmail.com으로 오는
+         FormSubmit 확인 메일의 'Activate Form' 버튼을 누르셔야 이후 문의가
+         바로 들어옵니다. (한 번 활성화하면 계속 유지됩니다.)
+       ===================================================================== -->
+  <section class="section section-soft" id="contact" aria-labelledby="contactTitle">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- 왼쪽: 연락처 정보 -->
+        <div class="contact-info">
+          <p class="section-tag">CONTACT</p>
+          <h2 id="contactTitle">무료 상담, 편하게 문의하세요</h2>
+          <p>채널 상황과 원하시는 편수를 알려 주시면 1영업일 안에 답변드립니다.</p>
+
+          <ul class="info-list">
+            <li class="info-item">
+              <span class="ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>
+              </span>
+              <div>
+                <small>이메일</small>
+                <a href="mailto:khck14@gmail.com">khck14@gmail.com</a>
+              </div>
+            </li>
+            <li class="info-item">
+              <span class="ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.8 4.5-2.2 1.5a12 12 0 006.9 6.9l1.5-2.2L21 16.5V20a1 1 0 01-1.1 1A16 16 0 014 5.1 1 1 0 015 4z"/></svg>
+              </span>
+              <div>
+                <small>전화 · 문자</small>
+                <a href="tel:+821033016920">010-3301-6920</a>
+              </div>
+            </li>
+            <li class="info-item">
+              <span class="ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-7h6v7"/></svg>
+              </span>
+              <div>
+                <small>운영</small>
+                <strong>경성테크</strong>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 오른쪽: 문의 입력 폼(흰색 카드) — 실제 FormSubmit 전송 -->
+        <div class="card contact-card">
+          <h3>문의하기</h3>
+          <p class="form-lead">아래 내용을 적어 주시면 <strong>khck14@gmail.com</strong>으로 바로 전달됩니다. 필수 항목(<span class="req">*</span>)은 꼭 입력해 주세요.</p>
+
+          <!-- 전송 완료(_next: https://ksstudio.kr/?sent=1#contact) 후 자동으로 표시되는 감사 배너 -->
+          <div class="thanks-banner" id="thanksBanner" role="status" aria-live="polite">
+            <strong>✅ 문의가 정상적으로 접수되었습니다!</strong>
+            보내 주신 내용을 확인한 뒤 영업일 기준 1일 안에 답변드리겠습니다. 급한 문의는 아래 ‘전화 바로 걸기’로 연락 주세요.
+          </div>
+
+          <!--
+            [운영 안내 — FormSubmit 첫 사용]
+            · 첫 1회 문의가 제출되면 khck14@gmail.com으로 FormSubmit 확인 메일이 옵니다.
+              그 메일의 'Activate Form' 버튼을 누르셔야 이후 문의가 바로 들어옵니다.
+            · 스팸 방지를 위해 _captcha=true 로 두었으며, ‘문의 보내기’ 후 확인 단계가 한 번 표시됩니다.
+            · 전송 완료 후에는 _next 주소(https://ksstudio.kr/?sent=1#contact)로 돌아와 감사 배너가 뜹니다.
+          -->
+          <form id="inquiryForm" action="https://formsubmit.co/khck14@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="[경성스튜디오 홈페이지] 새 상담 문의가 도착했습니다">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="true">
+            <input type="hidden" name="_next" value="https://ksstudio.kr/?sent=1#contact">
+
+            <!-- 한 줄에 이름·회사명 나란히 (좁은 화면에서는 위아래로) -->
+            <div class="form-row">
+              <div class="field">
+                <label for="f-name">이름 · 담당자명<span class="req">*</span></label>
+                <input id="f-name" name="name" type="text" placeholder="홍길동" autocomplete="name" maxlength="60" required>
+              </div>
+              <div class="field">
+                <label for="f-company">회사 · 채널명</label>
+                <input id="f-company" name="company" type="text" placeholder="경성테크 · 채널명 (선택)" autocomplete="organization" maxlength="80">
+              </div>
+            </div>
+
+            <!-- 한 줄에 연락처·이메일 나란히 -->
+            <div class="form-row">
+              <div class="field">
+                <label for="f-phone">연락처<span class="req">*</span></label>
+                <input id="f-phone" name="phone" type="tel" placeholder="010-0000-0000" autocomplete="tel" maxlength="20" required>
+              </div>
+              <div class="field">
+                <label for="f-email">이메일</label>
+                <input id="f-email" name="email" type="email" placeholder="name@company.com (선택)" autocomplete="email" maxlength="80">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-service">관심 상품</label>
+              <select id="f-service" name="service">
+                <option value="" selected>관심 상품을 선택해 주세요 (선택)</option>
+                <option value="채널 개설·초기 세팅 스타터 (19만 원 · 1회)">스타터 — 채널 개설·초기 세팅 (19만 원 · 1회)</option>
+                <option value="라이트 (월 29만 원)">라이트 — 40초 쇼츠 월 12편 (월 29만 원)</option>
+                <option value="스탠다드 (월 59만 원 · 추천)">스탠다드 — 쇼츠 24편 + 롱폼 1편 (월 59만 원 · 추천)</option>
+                <option value="프리미엄 (월 89만 원)">프리미엄 — 쇼츠 30편 + 롱폼 4편 (월 89만 원)</option>
+                <option value="기타 문의">기타 문의</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="f-message">문의 내용<span class="req">*</span></label>
+              <textarea id="f-message" name="message" placeholder="예) 쇼츠 월 12편 제작을 생각하고 있습니다. 채널은 아직 없습니다." maxlength="2000" required></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="submitBtn">문의 보내기</button>
+              <span class="submit-note">‘문의 보내기’를 누르면 스팸 방지 확인을 한 번 거친 뒤 <strong>khck14@gmail.com</strong>으로 전달됩니다.</span>
+            </div>
+          </form>
+
+          <!-- 편의 버튼: 전화 바로 걸기 · 이메일 직접 보내기 · 폼 내용 복사 -->
+          <div class="form-convenience">
+            <p class="conv-label">폼 대신 바로 연락하셔도 좋습니다</p>
+            <div class="conv-buttons">
+              <a class="conv-btn conv-tel" href="tel:01033016920">📞 전화 바로 걸기</a>
+              <a class="conv-btn conv-mail" href="mailto:khck14@gmail.com">✉️ 이메일 직접 보내기</a>
+              <button type="button" class="conv-btn conv-copy" id="copyInquiry">📋 폼 내용 복사</button>
+            </div>
+            <p class="conv-status" id="convStatus" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- =====================================================================
+     7. 푸터(맨 아래)
+     ===================================================================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="logo" href="#top">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="#04121F"/><path d="M10 9.2v5.6l5-2.8-5-2.8z" fill="#22D3EE"/></svg>
+          </span>
+          <span>경성스튜디오<small>YOUTUBE STUDIO</small></span>
+        </a>
+        <p>유튜브 채널 개설부터 40초 쇼츠, 롱폼 영상, B2B 채널 운영 대행까지 — 결과로 보여주는 원스톱 스튜디오.</p>
+      </div>
+
+      <div class="footer-contact">
+        <span><a href="mailto:khck14@gmail.com">khck14@gmail.com</a></span>
+        <span><a href="tel:+821033016920">010-3301-6920</a></span>
+        <span>경성스튜디오 · 운영: 경성테크 · 사업자등록번호 108-10-83624 · <a href="https://ksstudio.kr">ksstudio.kr</a></span>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2027 경성스튜디오. All rights reserved.</span>
+      <span>유튜브 채널 개설·운영·제작 원스톱 스튜디오</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ===================================================================
+     JavaScript: 페이지에 "움직임"을 주는 부분
+     =================================================================== */
+
+  /* 1) 모바일 햄버거 메뉴 열고 닫기 -------------------------------- */
+  (function () {
+    var toggle = document.getElementById('navToggle');
+    var nav = document.getElementById('mainNav');
+
+    // 버튼을 누르면 메뉴에 'open' 클래스를 붙였다 뺐다 합니다.
+    toggle.addEventListener('click', function () {
+      var isOpen = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      toggle.setAttribute('aria-label', isOpen ? '메뉴 닫기' : '메뉴 열기');
+    });
+
+    // 메뉴 안의 링크를 누르면 메뉴를 닫습니다. (좁은 화면에서 섹션으로 이동한 뒤 메뉴가 남지 않게)
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', '메뉴 열기');
+      });
+    });
+
+    // 화면 폭이 넓어지면(데스크톱) 모바일 메뉴 상태를 초기화합니다.
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 760 && nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  })();
+
+  /* 2) 대표 제작 샘플: 재생 버튼을 누른 카드만 유튜브(nocookie) iframe으로 교체 ----------
+        · 처음에는 썸네일 이미지 + 재생 버튼만 있어 가볍습니다. (라이트 임베드)
+        · 누르면 https://www.youtube-nocookie.com/embed/{영상ID}?autoplay=1 이 열려 바로 재생됩니다. */
+  (function () {
+    var buttons = document.querySelectorAll('.sample-play');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var media = btn.closest('.sample-media');
+        if (!media || media.classList.contains('is-playing')) return;
+
+        var videoId = btn.getAttribute('data-video');
+        var title = btn.getAttribute('data-title') || '경성스튜디오 제작 샘플 영상';
+        if (!videoId) return;
+
+        var iframe = document.createElement('iframe');
+        iframe.className = 'sample-frame';
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&rel=0&playsinline=1';
+        iframe.title = title;
+        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        iframe.setAttribute('allowfullscreen', '');
+        iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+
+        media.classList.add('is-playing');
+        media.innerHTML = '';
+        media.appendChild(iframe);
+      });
+    });
+  })();
+
+  /* 3) 문의 폼(FormSubmit 실제 전송 · https://formsubmit.co/khck14@gmail.com) 보조 기능 ---- */
+  (function () {
+    var form = document.getElementById('inquiryForm');
+    var submitBtn = document.getElementById('submitBtn');
+    var serviceSelect = document.getElementById('f-service');
+    var copyBtn = document.getElementById('copyInquiry');
+    var convStatus = document.getElementById('convStatus');
+
+    /* 3-1) 전송 완료 후 돌아온 주소(?sent=1#contact)에서 감사 배너를 보여 줍니다. */
+    (function showThanksIfReturned() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('sent') !== '1') return;
+
+        var banner = document.getElementById('thanksBanner');
+        if (banner) banner.classList.add('show');
+
+        // 새로고침해도 배너가 반복되지 않도록 주소창에서 sent=1만 지웁니다.
+        params.delete('sent');
+        var rest = params.toString();
+        var clean = window.location.pathname + (rest ? '?' + rest : '') + '#contact';
+        window.history.replaceState(null, '', clean);
+      } catch (e) { /* file:// 등 history를 못 쓰는 환경은 그냥 지나갑니다. */ }
+    })();
+
+    /* 3-2) '관심 상품' 셀렉트: 아직 고르지 않았으면 연한 회색 글씨로 표시 */
+    if (serviceSelect) {
+      var syncSelectColor = function () {
+        serviceSelect.classList.toggle('is-empty', !serviceSelect.value);
+      };
+      serviceSelect.addEventListener('change', syncSelectColor);
+      syncSelectColor();
+    }
+
+    /* 3-3) 전송 중 중복 클릭 방지
+           (필수값 검사는 브라우저 기본 기능이 먼저 처리하므로 이 함수는 값이 모두 찼을 때만 실행됩니다) */
+    if (form && submitBtn) {
+      form.addEventListener('submit', function () {
+        submitBtn.disabled = true;
+        submitBtn.textContent = '전송 중… 잠시만 기다려 주세요';
+      });
+      // 뒤로 가기로 돌아왔을 때 버튼을 원래대로
+      window.addEventListener('pageshow', function () {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '문의 보내기';
+      });
+    }
+
+    /* 3-4) 폼 내용 복사: 메일·문자·카카오톡에 붙여넣어 직접 보낼 수 있게 */
+    function inquiryText() {
+      function val(id) {
+        var el = document.getElementById(id);
+        return (el && el.value.trim()) ? el.value.trim() : '(미입력)';
+      }
+      var serviceLabel = '(선택 안 함)';
+      if (serviceSelect && serviceSelect.value) {
+        serviceLabel = serviceSelect.options[serviceSelect.selectedIndex].text;
+      }
+      return [
+        '[경성스튜디오 상담 문의]',
+        '이름: ' + val('f-name'),
+        '회사·채널명: ' + val('f-company'),
+        '연락처: ' + val('f-phone'),
+        '이메일: ' + val('f-email'),
+        '관심 상품: ' + serviceLabel,
+        '문의 내용: ' + val('f-message')
+      ].join('\n');
+    }
+
+    function fallbackCopy(text) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var text = inquiryText();
+        function report(ok) {
+          if (!convStatus) return;
+          convStatus.textContent = ok
+            ? '✅ 폼 내용을 복사했습니다. 메일·문자·카카오톡에 붙여넣어 보내 주세요.'
+            : '⚠️ 자동 복사가 차단되었습니다. 입력하신 내용을 직접 선택해 복사해 주세요.';
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () { report(true); }, function () { report(fallbackCopy(text)); });
+        } else {
+          report(fallbackCopy(text));
+        }
+      });
+    }
+  })();
+</script>
+</body>
+</html>
