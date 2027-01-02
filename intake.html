@@ -209,6 +209,19 @@
     }
     .nav a.nav-cta:hover { background: linear-gradient(135deg, var(--accent), var(--accent-cyan)); }
 
+    /* 현재 페이지 메뉴 강조(활성 상태) — aria-current="page" 가 붙은 항목에 은은한 시안빛 배경 */
+    .nav a[aria-current="page"] {
+      color: #FFFFFF;
+      background: rgba(34, 211, 238, 0.14);
+      box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.45);
+    }
+    .nav a[aria-current="page"]:hover { background: rgba(34, 211, 238, 0.2); }
+    .nav a.nav-cta[aria-current="page"] {
+      color: #04121F;
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3), 0 8px 20px rgba(14, 165, 233, 0.45);
+    }
+
     /* 모바일용 햄버거 버튼 (데스크톱에서는 숨김) */
     .nav-toggle {
       display: none;
@@ -2060,10 +2073,10 @@
 
     <nav class="nav" id="mainNav" aria-label="주요 메뉴">
       <a href="index.html#pricing">유튜브 운영</a>
-      <a href="index.html#web-service">홈페이지 제작</a>
-      <a href="index.html#shop-service">쇼핑몰 세팅</a>
+      <a href="website.html">홈페이지 제작</a>
+      <a href="shop.html">쇼핑몰 세팅</a>
       <a href="index.html#portfolio">포트폴리오</a>
-      <a class="nav-cta" href="#intake" aria-current="page">의뢰서 작성</a>
+      <a class="nav-cta" href="intake.html" aria-current="page">의뢰서 작성</a>
     </nav>
   </div>
 </header>

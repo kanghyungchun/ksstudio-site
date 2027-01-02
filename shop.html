@@ -1,0 +1,2208 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  경성스튜디오(운영: 경성테크) — 쇼핑몰 개설·초기 세팅 전용 페이지 (ksstudio.kr/shop.html)
+  ---------------------------------------------------------------------
+  · index.html 과 같은 헤더·푸터·파비콘·로고·CSS 변수·모바일 메뉴를 그대로 공유합니다.
+  · 구성: 컴팩트 히어로 → 쇼핑몰 세팅 요금 3종(#pricing) + 포함/미포함
+          → 선택 옵션(비물류 월 관리) → 하단 CTA(index.html#contact 문의 · intake.html 의뢰서)
+  · 요금: 스마트스토어 29만 / 카페24·아임웹 자사몰 59만(추천) / 자사몰+스마트스토어 79만 (VAT 별도 · 플랫폼/PG 실비 별도)
+  · 이 페이지에는 계좌번호를 두지 않습니다. (결제 안내는 intake.html #payment)
+  =====================================================================
+-->
+<html lang="ko">
+<head>
+  <!-- 한글 문자가 깨지지 않도록 인코딩을 UTF-8로 지정합니다. -->
+  <meta charset="UTF-8">
+  <!-- 모바일 기기에서 화면 크기에 맞춰 확대/축소되도록 합니다. (모바일 반응형의 기본!) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 브라우저 탭에 보이는 제목 -->
+  <title>경성스튜디오 | 카페24·스마트스토어 쇼핑몰 개설·초기 세팅</title>
+  <!-- 검색 엔진에 보여 줄 페이지 설명 -->
+  <meta name="description" content="카페24·스마트스토어 쇼핑몰 개설·초기 세팅 — 경성스튜디오. 스마트스토어 29만 원 · 카페24·아임웹 자사몰 59만 원(추천) · 자사몰+스마트스토어 패키지 79만 원 (VAT 별도 · 플랫폼/PG 실비 별도). 선택 비물류 월 관리 옵션 월 29~49만 원.">
+  <meta name="theme-color" content="#0F172A">
+  <link rel="canonical" href="https://ksstudio.kr/shop.html">
+
+  <!-- 공유(카카오톡·문자·SNS) 미리보기용 OG 메타태그 -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="경성스튜디오">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="경성스튜디오 | 카페24·스마트스토어 쇼핑몰 개설·초기 세팅">
+  <meta property="og:description" content="카페24·스마트스토어 쇼핑몰 개설·초기 세팅 — 경성스튜디오. 스마트스토어 29만 원 · 카페24·아임웹 자사몰 59만 원(추천) · 자사몰+스마트스토어 패키지 79만 원 (VAT 별도 · 플랫폼/PG 실비 별도). 선택 비물류 월 관리 옵션 월 29~49만 원.">
+  <meta property="og:url" content="https://ksstudio.kr/shop.html">
+  <meta property="og:image" content="https://ksstudio.kr/assets/og-ksstudio.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="경성스튜디오 — 카페24·스마트스토어 쇼핑몰 개설·초기 세팅">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="경성스튜디오 | 카페24·스마트스토어 쇼핑몰 개설·초기 세팅">
+  <meta name="twitter:description" content="카페24·스마트스토어 쇼핑몰 개설·초기 세팅 — 경성스튜디오. 스마트스토어 29만 원 · 카페24·아임웹 자사몰 59만 원(추천) · 자사몰+스마트스토어 패키지 79만 원 (VAT 별도 · 플랫폼/PG 실비 별도). 선택 비물류 월 관리 옵션 월 29~49만 원.">
+  <meta name="twitter:image" content="https://ksstudio.kr/assets/og-ksstudio.jpg">
+  <meta name="twitter:image:alt" content="경성스튜디오 — 카페24·스마트스토어 쇼핑몰 개설·초기 세팅">
+
+  <!-- 파비콘(탭 아이콘): 경성스튜디오 새 로고의 흰 둥근 사각형 + 빨간 재생 아이콘 -->
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/ksstudio-mark-64.png">
+  <link rel="icon" type="image/png" sizes="256x256" href="assets/ksstudio-mark.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/ksstudio-mark-180.png">
+
+  <!-- 유튜브 썸네일·임베드 서버 미리 연결(첫 로딩 속도 개선) -->
+  <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
+  <link rel="dns-prefetch" href="https://i.ytimg.com">
+  <link rel="preconnect" href="https://www.youtube-nocookie.com">
+
+  <style>
+    /* =================================================================
+       0. 색상·간격 등을 한곳에서 관리하는 "CSS 변수"
+          (--이름 형태로 만들어 두면 나중에 색을 한 번에 바꿀 수 있어요)
+       ================================================================= */
+    :root {
+      --navy: #0F172A;          /* 기본 배경: 다크 네이비 */
+      --navy-soft: #111D35;     /* 섹션 배경용 살짝 밝은 네이비 */
+      --navy-card: #16233F;     /* 어두운 카드 배경 */
+      --white: #FFFFFF;         /* 흰색 카드 */
+      --accent: #0EA5E9;        /* 포인트 블루(하늘색) */
+      --accent-cyan: #22D3EE;   /* 포인트 시안 */
+      --text: #0F172A;          /* 흰 카드 위 글자색 */
+      --text-on-dark: #F8FAFC;  /* 어두운 배경 위 글자색 */
+      --muted: #94A3B8;         /* 어두운 배경 위 보조 글자색 */
+      --muted-dark: #64748B;    /* 흰 카드 위 보조 글자색 */
+      --line: #E2E8F0;          /* 흰 카드 테두리선 */
+      --line-dark: rgba(148, 163, 184, 0.22); /* 어두운 배경 테두리선 */
+      --radius: 18px;           /* 모서리 둥글기 */
+      --maxw: 1160px;           /* 본문 최대 너비 */
+    }
+
+    /* =================================================================
+       1. 기본 초기화 (reset)
+          브라우저마다 다른 기본 여백을 없애고 계산을 편하게 맞춥니다.
+       ================================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; } /* 메뉴를 누르면 부드럽게 스크롤 */
+    body {
+      margin: 0;
+      background: var(--navy);
+      color: var(--text-on-dark);
+      /* 별도 폰트 파일 없이 기기 기본 한글 폰트를 사용합니다. */
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all; /* 한글 단어가 단어 중간에서 줄바꿈되지 않게 */
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    /* 스크롤했을 때 고정 헤더에 제목이 가리지 않도록 위쪽 여백을 줍니다. */
+    section[id] { scroll-margin-top: 84px; }
+
+    /* 공통 가운데 정렬 통(container) */
+    .container {
+      width: 100%;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =================================================================
+       2. 버튼 공통 스타일
+       ================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 999px;   /* 알약 모양 */
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    /* 대표 버튼: 블루→시안 그라데이션 */
+    .btn-primary {
+      color: #04121F;
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      box-shadow: 0 10px 30px rgba(14, 165, 233, 0.35);
+    }
+    .btn-primary:hover { box-shadow: 0 14px 36px rgba(14, 165, 233, 0.5); }
+    /* 보조 버튼: 테두리만 있는 "고스트" 스타일 */
+    .btn-ghost {
+      color: var(--text-on-dark);
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .btn-ghost:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+
+    /* =================================================================
+       3. 헤더 / 내비게이션 (화면 위에 붙어 따라오는 메뉴)
+       ================================================================= */
+    .site-header {
+      position: sticky;  /* 스크롤해도 맨 위에 붙어 있음 */
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.86); /* 살짝 비치는 네이비 */
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line-dark);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 72px;
+    }
+    /* 로고: 아이콘 + 글자 */
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+      color: var(--text-on-dark);
+      white-space: nowrap;
+    }
+    /* 로고 마크: 경성스튜디오 새 로고 이미지(흰 둥근 사각형 + 빨간 재생 아이콘) */
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: block;
+      flex: none;
+      object-fit: contain;
+      box-shadow: 0 6px 16px rgba(2, 6, 23, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+    .logo small {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      letter-spacing: 0.14em;
+      line-height: 1;
+      margin-top: 2px;
+    }
+
+    /* 데스크톱 메뉴 */
+    .nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap; /* 메뉴는 항상 한 줄 — 줄바꿈 없음 */
+      gap: 6px;
+    }
+    .nav a {
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap; /* 메뉴 글자 줄바꿈 방지 */
+      color: #CBD5E1;
+      transition: color .15s ease, background .15s ease;
+    }
+    .nav a:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.07); }
+    /* 메뉴 맨 끝의 강조 버튼 */
+    .nav a.nav-cta {
+      margin-left: 8px;
+      color: #04121F;
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      padding: 10px 20px;
+      border-radius: 999px;
+    }
+    .nav a.nav-cta:hover { background: linear-gradient(135deg, var(--accent), var(--accent-cyan)); }
+
+    /* 현재 페이지 메뉴 강조(활성 상태) — aria-current="page" 가 붙은 항목에 은은한 시안빛 배경 */
+    .nav a[aria-current="page"] {
+      color: #FFFFFF;
+      background: rgba(34, 211, 238, 0.14);
+      box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.45);
+    }
+    .nav a[aria-current="page"]:hover { background: rgba(34, 211, 238, 0.2); }
+    .nav a.nav-cta[aria-current="page"] {
+      color: #04121F;
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3), 0 8px 20px rgba(14, 165, 233, 0.45);
+    }
+
+    /* 모바일용 햄버거 버튼 (데스크톱에서는 숨김) */
+    .nav-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--line-dark);
+      background: rgba(255, 255, 255, 0.05);
+      color: #FFFFFF;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+    .nav-toggle svg { width: 22px; height: 22px; }
+
+    /* =================================================================
+       4. 히어로 섹션 (첫 화면에서 한 줄 카피로 눈길을 잡는 곳)
+       ================================================================= */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 76px 0 84px;
+    }
+    /* 배경의 은은한 블루 빛(장식용 동그라미 2개) */
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .hero::before {
+      width: 520px; height: 520px;
+      background: #0EA5E9;
+      top: -220px; right: -120px;
+    }
+    .hero::after {
+      width: 380px; height: 380px;
+      background: #22D3EE;
+      bottom: -240px; left: -140px;
+      opacity: 0.25;
+    }
+    .hero-grid {
+      position: relative; /* 장식 빛 위에 글자가 오도록 */
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      background: rgba(14, 165, 233, 0.12);
+      color: var(--accent-cyan);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin: 0 0 22px;
+    }
+    .eyebrow .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.2);
+    }
+    /* 히어로 배지 안의 작은 브랜드 마크 */
+    .eyebrow .eyebrow-mark {
+      width: 20px; height: 20px;
+      border-radius: 5px;
+      flex: none;
+    }
+    /* 히어로 한 줄 카피 */
+    .hero h1 {
+      margin: 0 0 20px;
+      /* 화면 폭에 따라 30px~43px 사이에서 자동으로 커지고 작아집니다. */
+      font-size: clamp(30px, 3.35vw, 43px);
+      line-height: 1.26;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    /* 카피의 핵심 문구에 그라데이션 색 입히기 */
+    .hero h1 .grad {
+      background: linear-gradient(135deg, #38BDF8 0%, #22D3EE 55%, #A5F3FC 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-desc {
+      margin: 0 0 32px;
+      max-width: 560px;
+      font-size: 18px;
+      color: #CBD5E1;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* 히어로 오른쪽: 실제 납품 규격을 보여 주는 휴대폰 목업(전부 CSS로 그림) */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+    }
+    .phone {
+      width: 270px;
+      border-radius: 34px;
+      padding: 10px;
+      background: linear-gradient(160deg, #1E293B, #0B1222);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: 0 30px 70px rgba(2, 6, 23, 0.7), 0 0 0 6px rgba(15, 23, 42, 0.6);
+    }
+    .phone-screen {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      border-radius: 26px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 30% 18%, rgba(34, 211, 238, 0.45), transparent 46%),
+        linear-gradient(165deg, #0C4A6E 0%, #0F172A 55%, #111827 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px 14px;
+    }
+    .phone-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.78);
+      letter-spacing: 0.06em;
+    }
+    .phone-top .pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .phone-cover {
+      text-align: center;
+      padding: 4px 0;
+    }
+    .phone-cover .rank {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #0B1222;
+      background: linear-gradient(135deg, #FDE047, #FACC15);
+      border-radius: 6px;
+      padding: 2px 8px;
+      margin-bottom: 10px;
+    }
+    .phone-cover h3 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.45);
+    }
+    .phone-cover p {
+      margin: 8px 0 0;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .phone-bottom { display: flex; flex-direction: column; gap: 10px; }
+    .phone-cta {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 7px 0;
+    }
+    /* 0~1.5초 표지 / 1.5~40초 본편을 나타내는 재생 바 */
+    .phone-bar {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+    }
+    .phone-bar span {
+      display: block;
+      width: 38%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent));
+      border-radius: 999px;
+    }
+    .phone-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.65);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 히어로 아래 숫자 4개 */
+    .stats {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 58px;
+    }
+    .stat {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line-dark);
+      border-radius: 16px;
+      padding: 20px 18px;
+    }
+    .stat strong {
+      display: block;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--accent-cyan);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .stat span { font-size: 13.5px; color: #CBD5E1; }
+
+    /* =================================================================
+       5. 공통 섹션 머리말
+       ================================================================= */
+    .section { padding: 92px 0; }
+    .section-soft { background: var(--navy-soft); border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); }
+    .section-head { max-width: 680px; margin: 0 0 44px; }
+    .section-tag {
+      display: inline-block;
+      margin: 0 0 12px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--accent-cyan);
+    }
+    .section-head h2 {
+      margin: 0 0 14px;
+      font-size: clamp(26px, 3.2vw, 40px);
+      line-height: 1.28;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .section-head p {
+      margin: 0;
+      font-size: 17px;
+      color: #CBD5E1;
+    }
+
+    /* =================================================================
+       6. 핵심 서비스 4카드 (2 × 2)
+          · ① 채널 개설·초기 세팅·1:1 교육 ② 40초 쇼츠 ③ 롱폼·사례 영상 ④ 채널 운영 대행
+       ================================================================= */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+    /* 흰색 카드 공통 모양 */
+    .card {
+      background: var(--white);
+      color: var(--text);
+      border-radius: var(--radius);
+      padding: 30px 26px 28px;
+      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.35);
+      display: flex;
+      flex-direction: column;
+      min-width: 0; /* 그리드 안에서 내용이 넘칠 때 카드가 밀려나지 않게 */
+    }
+    .service-card { transition: transform .2s ease, box-shadow .2s ease; }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 26px 50px rgba(2, 6, 23, 0.5); }
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(34, 211, 238, 0.22));
+      color: #0284C7;
+      margin-bottom: 20px;
+    }
+    .service-icon svg { width: 28px; height: 28px; }
+    .service-no {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 21px;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .card p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted-dark);
+      line-height: 1.7;
+    }
+    .card-list {
+      list-style: none;
+      margin: 18px 0 0;
+      padding: 18px 0 0;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 8px;
+    }
+    .card-list li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 14px;
+      color: #334155;
+      line-height: 1.55;
+    }
+    .card-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      box-shadow: inset 0 0 0 3px #FFFFFF;
+      border: 1px solid rgba(14, 165, 233, 0.35);
+    }
+
+    /* =================================================================
+       7. 포트폴리오 4카드 (실제 운영 중인 유튜브 채널)
+       ================================================================= */
+    .cards-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .pf-card {
+      padding: 0;
+      overflow: hidden;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .pf-card:hover { transform: translateY(-6px); box-shadow: 0 26px 50px rgba(2, 6, 23, 0.55); }
+    /* 카드 위쪽 채널 대표 배너 이미지 (assets/ch-*.jpg · 1200×675 · 16:9) */
+    .pf-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #0B1222;
+      overflow: hidden;
+    }
+    .pf-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    /* 대표 이미지를 불러오는 동안 잠깐 보이는 채널별 색 */
+    .pf-thumb.t-top5   { background: linear-gradient(140deg, #0369A1 0%, #0EA5E9 55%, #22D3EE 100%); }
+    .pf-thumb.t-wood   { background: linear-gradient(140deg, #92400E 0%, #D97706 52%, #FBBF24 100%); }
+    .pf-thumb.t-biz    { background: linear-gradient(140deg, #0F2137 0%, #0B4A6F 55%, #0EA5E9 100%); }
+    .pf-thumb.t-mat    { background: linear-gradient(140deg, #2A1708 0%, #7C3A0A 55%, #F59E0B 100%); }
+    .pf-body { padding: 20px 20px 22px; }
+    .pf-body .handle {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .pf-body p {
+      font-size: 14px;
+      color: var(--muted-dark);
+      line-height: 1.65;
+      margin: 0 0 16px;
+      min-height: 4.95em; /* 설명이 3줄일 때 높이(14px×1.65×3) — 카드마다 링크 위치를 맞춥니다 */
+    }
+    .pf-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0369A1;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 1px;
+      transition: gap .15s ease, border-color .15s ease;
+    }
+    .pf-link:hover { gap: 10px; border-color: #0369A1; }
+    .pf-link svg { width: 15px; height: 15px; flex: none; }
+
+    /* =================================================================
+       8. 요금제 — 교육(1회) + 월간 운영 3종 (정상가 → 특판가 · VAT 별도)
+          · 교육: 채널 개설 · 초기 세팅 + 플러스 교육 1회 + 쇼츠 1개 제작 — 정상가 39만 원 → 특판가 19만 원
+          · 라이트: 쇼츠 4개 / 월 · 롱폼 미포함 — 정상가 25만 원 → 특판가 월 9만 9천 원
+          · 스탠다드(추천): 쇼츠 8개 + 롱폼 1편 / 월 — 정상가 49만 원 → 특판가 월 19만 9천 원
+          · 프리미엄: 쇼츠 19개 + 롱폼 2편 / 월 — 정상가 89만 원 → 특판가 월 49만 9천 원
+          · 기본 포함 지원 4가지: SEO 세팅 · 영어 자막(.srt) · 월간 간단 리포트 · 업종별 맞춤 템플릿(초기 1종 확정)
+       ================================================================= */
+    /* ① 1회성 — 교육: 채널 개설 · 초기 세팅 + 플러스 교육 1회 + 쇼츠 1개 제작 */
+    .edu-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 236px;
+      gap: 22px 32px;
+      align-items: center;
+      margin: 0 0 34px;
+      padding: 26px 28px;
+      border-radius: 18px;
+      background: rgba(14, 165, 233, 0.13);
+      border: 1px solid rgba(34, 211, 238, 0.65);
+      box-shadow: 0 18px 46px rgba(2, 6, 23, 0.32);
+    }
+    .edu-body { min-width: 0; }
+    .edu-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .edu-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      color: #04121F;
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+    }
+    .edu-tag-ghost {
+      color: var(--accent-cyan);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+    .edu-title {
+      margin: 0 0 8px;
+      font-size: 22px;
+      line-height: 1.35;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+    .edu-desc { margin: 0; font-size: 14px; line-height: 1.65; color: #CBD5E1; }
+    .edu-list {
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid rgba(148, 163, 184, 0.26);
+      display: grid;
+      gap: 7px;
+    }
+    .edu-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #E2E8F0;
+    }
+    .edu-list li::before {
+      content: "";
+      position: absolute;
+      left: 1px;
+      top: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+    }
+    .edu-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      min-width: 0;
+      text-align: right;
+    }
+    .edu-price-note { font-size: 12px; line-height: 1.4; color: var(--muted); }
+    .edu-price-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: flex-end;
+      gap: 2px 10px;
+    }
+    .edu-list-price { font-size: 13px; color: var(--muted); }
+    .edu-price {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--accent-cyan);
+      white-space: nowrap;
+    }
+    .edu-sp-label {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-right: 2px;
+    }
+    .edu-side .price-cta {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      color: #04121F;
+      border-color: transparent;
+    }
+    .edu-side .price-cta:hover {
+      filter: brightness(1.06);
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      color: #04121F;
+    }
+
+    /* ② 월간 운영 3종 — 머리말 + 적용 기준 표시 */
+    .monthly-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      margin: 0 0 22px;
+    }
+    .monthly-head h3 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+    .free-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      color: var(--accent-cyan);
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .free-chip strong { color: #A5F3FC; }
+    /* 계약 유지 조건 배지 — 특판가 적용 조건을 눈에 띄게 */
+    .free-chip-cond {
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      border-color: transparent;
+      color: #04121F;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+    .price-card {
+      padding: 30px 26px 28px;
+      position: relative;
+    }
+    .price-card h3 {
+      font-size: 19px;
+      line-height: 1.35;
+      margin: 0 0 6px;
+    }
+    .price-card .for-who {
+      margin: 0 0 20px;
+      font-size: 13.5px;
+      color: var(--muted-dark);
+    }
+    .price {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 6px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .price .num {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      line-height: 1.1;
+    }
+    .price .unit { font-size: 15px; font-weight: 700; color: #334155; }
+    .price .vat { font-size: 12px; color: #94A3B8; width: 100%; }
+    /* 취소선 정상가 + 특판가 표기 (1회성 교육 카드의 .edu-list-price/.edu-price 와 같은 규칙) */
+    .price .list-price {
+      width: 100%;
+      margin-bottom: -2px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #64748B;
+      line-height: 1.3;
+      text-decoration: line-through;
+      text-decoration-thickness: 1.5px;
+    }
+    .price .sp-label {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #0369A1;
+      margin-right: 3px;
+    }
+    .price .hook {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(14, 165, 233, 0.35);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #0369A1;
+      white-space: nowrap;
+    }
+    /* 월간 운영 3종 공통 — 계약 유지 조건 한 줄 */
+    .term-line {
+      margin: 0 0 16px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #E0F2FE;
+      border: 1px dashed #0EA5E9;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #0C4A6E;
+    }
+    .term-line strong { font-weight: 800; color: #0F172A; }
+    .price-card .card-list { margin-top: 0; padding-top: 0; border-top: 0; gap: 10px; }
+    .price-card .card-list li strong { font-weight: 800; color: #0F172A; }
+    .price-card .btn { margin-top: auto; width: 100%; }
+    /* margin-top:auto 로 카드 맨 아래에 버튼을 붙여 세 카드의 버튼 높이를 맞춥니다. */
+    .price-cta-wrap { margin-top: auto; padding-top: 26px; }
+    .price-cta {
+      width: 100%;
+      padding: 12px 18px;
+      font-size: 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      background: #F1F5F9;
+      color: #0F172A;
+      font-weight: 800;
+      display: block;
+      text-align: center;
+      transition: background .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .price-cta:hover { background: #0F172A; color: #FFFFFF; }
+
+    /* 가운데 "추천" 카드 강조 */
+    .price-card.featured {
+      border: 2px solid var(--accent);
+      box-shadow: 0 24px 60px rgba(14, 165, 233, 0.35);
+      transform: translateY(-8px);
+    }
+    .badge-recommend {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      color: #04121F;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.4);
+    }
+    .price-card.featured .price-cta {
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      color: #04121F;
+      border-color: transparent;
+    }
+    .price-card.featured .price-cta:hover { filter: brightness(1.06); }
+    .price-card.featured .btn { margin-top: 0; }
+
+    /* 요금제 아래 안내 문구 */
+    .pricing-note {
+      margin: 14px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .pricing-note strong { color: #E2E8F0; font-weight: 800; }
+    .pricing-note-exact { color: #CBD5E1; }
+    .pricing-note-term { color: #BAE6FD; }
+    .pricing-note-term strong { color: #FFFFFF; }
+
+    /* 요금제 하단 — 의뢰서 작성 배너 */
+    .pricing-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      margin-top: 24px;
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: rgba(14, 165, 233, 0.10);
+      border: 1px solid rgba(34, 211, 238, 0.38);
+    }
+    .pricing-cta-row p { margin: 0; flex: 1 1 280px; font-size: 14.5px; line-height: 1.6; color: #CBD5E1; }
+    .pricing-cta-row p strong { color: #FFFFFF; font-weight: 800; }
+    .pricing-cta-row .btn { padding: 12px 24px; font-size: 15px; }
+
+    /* 문의 섹션 — 의뢰서 배너 + 편의 버튼 */
+    .intake-banner {
+      display: block;
+      margin: 0 0 22px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.5);
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+    }
+    .intake-banner:hover { transform: translateY(-2px); border-color: var(--accent-cyan); background: rgba(14, 165, 233, 0.2); }
+    .intake-banner-kicker {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--accent-cyan);
+    }
+    .intake-banner strong { display: block; margin-bottom: 3px; font-size: 16px; font-weight: 800; color: #FFFFFF; }
+    .intake-banner span.intake-banner-desc { display: block; font-size: 13px; line-height: 1.55; color: #CBD5E1; }
+    .conv-intake { border-color: rgba(14, 165, 233, 0.45); background: #F0F9FF; color: #0369A1; }
+    .conv-intake:hover { border-color: var(--accent); background: #E0F2FE; }
+
+    /* =================================================================
+       9. 문의 폼 + 연락처
+       ================================================================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 44px;
+      align-items: start;
+    }
+    .contact-info h2 {
+      margin: 0 0 14px;
+      font-size: clamp(26px, 3.2vw, 38px);
+      line-height: 1.28;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .contact-info > p { margin: 0 0 28px; color: #CBD5E1; font-size: 16.5px; }
+    .info-list { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--line-dark);
+      border-radius: 14px;
+      padding: 14px 16px;
+      min-width: 0;
+    }
+    .info-item .ico {
+      width: 40px; height: 40px;
+      flex: none;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(14, 165, 233, 0.16);
+      color: var(--accent-cyan);
+    }
+    .info-item .ico svg { width: 20px; height: 20px; }
+    .info-item small { display: block; font-size: 12px; color: var(--muted); line-height: 1.3; }
+    .info-item a, .info-item strong {
+      display: block;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      overflow-wrap: anywhere; /* 이메일처럼 긴 글자가 넘치지 않게 줄바꿈 */
+      line-height: 1.4;
+    }
+    .info-item a:hover { color: var(--accent-cyan); }
+
+    /* 흰색 문의 카드 */
+    .contact-card { padding: 32px 30px 30px; }
+    .contact-card h3 { margin: 0 0 6px; font-size: 22px; }
+    .contact-card .form-lead { margin: 0 0 22px; font-size: 14px; color: var(--muted-dark); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; min-width: 0; }
+    .field label {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #334155;
+    }
+    .field label .req { color: #E11D48; margin-left: 2px; }
+    .field input, .field textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 15px;
+      color: var(--text);
+      background: #F8FAFC;
+      outline: none;
+      transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+    .field input::placeholder, .field textarea::placeholder { color: #94A3B8; }
+    .field input:focus, .field textarea:focus {
+      border-color: var(--accent);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.14);
+    }
+    .field textarea { min-height: 132px; resize: vertical; }
+    .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+    .form-actions .btn { padding: 14px 30px; }
+    .submit-note {
+      font-size: 12.5px;
+      color: var(--muted-dark);
+      line-height: 1.55;
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+    .submit-note strong { color: #334155; }
+    .form-actions .btn[disabled] { opacity: 0.7; cursor: progress; transform: none; }
+    /* 전송 완료(_next → ?sent=1) 후 자동으로 나타나는 감사 배너 */
+    .thanks-banner {
+      display: none;
+      margin: 0 0 20px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: #ECFDF5;
+      border: 1px solid #6EE7B7;
+      color: #065F46;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .thanks-banner.show { display: block; animation: thanksIn .35s ease both; }
+    .thanks-banner strong { display: block; margin-bottom: 2px; font-size: 15.5px; font-weight: 800; }
+    @keyframes thanksIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+    /* =================================================================
+       10. 푸터(맨 아래 연락처·저작권)
+       ================================================================= */
+    .site-footer {
+      background: #0A1224;
+      border-top: 1px solid var(--line-dark);
+      padding: 44px 0 34px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 26px 40px;
+    }
+    .footer-brand { max-width: 360px; }
+    .footer-brand p { margin: 12px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+    .footer-contact { display: grid; gap: 8px; font-size: 14px; color: #CBD5E1; }
+    .footer-contact a { color: #FFFFFF; font-weight: 700; }
+    .footer-contact a:hover { color: var(--accent-cyan); }
+    .footer-bottom {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line-dark);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 20px;
+      font-size: 12.5px;
+      color: #64748B;
+    }
+
+
+    /* =================================================================
+       10-A. 문의 폼 확장 (관심 상품 셀렉트 · 편의 버튼)
+       ================================================================= */
+    .field select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 42px 12px 14px;
+      font-size: 15px;
+      color: var(--text);
+      background-color: #F8FAFC;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 16px 16px;
+      appearance: none;
+      -webkit-appearance: none;
+      outline: none;
+      cursor: pointer;
+      transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+    }
+    .field select option { color: var(--text); }
+    /* 아직 고르지 않았을 때는 placeholder처럼 연한 회색 글씨로 */
+    .field select.is-empty { color: #94A3B8; }
+    .field select:focus {
+      border-color: var(--accent);
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.14);
+    }
+    /* 필수 칸을 잘못 적었을 때 살짝 붉은 테두리 */
+    .field input:invalid:not(:placeholder-shown),
+    .field textarea:invalid:not(:placeholder-shown) { border-color: #FDA4AF; }
+
+    .form-convenience {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--line);
+    }
+    .form-convenience .conv-label {
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #64748B;
+      letter-spacing: 0.01em;
+    }
+    .conv-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+    .conv-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #0F172A;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.3;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background .15s ease, border-color .15s ease, color .15s ease, transform .15s ease, box-shadow .15s ease;
+    }
+    .conv-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(15, 23, 42, 0.10); }
+    .conv-tel, .conv-mail { border-color: rgba(14, 165, 233, 0.45); background: #F0F9FF; color: #0369A1; }
+    .conv-tel:hover, .conv-mail:hover { border-color: var(--accent); background: #E0F2FE; }
+    .conv-copy { background: #F8FAFC; color: #334155; }
+    .conv-copy:hover { border-color: var(--accent); color: #0369A1; background: #F0F9FF; }
+    .conv-status {
+      margin: 10px 0 0;
+      min-height: 1.2em;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: #0369A1;
+    }
+
+    /* =================================================================
+       10-B. 대표 제작 샘플 (바로 재생) — 클릭형 라이트 임베드 갤러리
+          · 평소에는 썸네일 이미지 + 재생 버튼만 두어 가볍게 유지하고,
+            재생 버튼을 누른 카드만 유튜브(nocookie) iframe으로 바뀌어 재생됩니다.
+          · 첫 줄에는 세로형(9:16) 쇼츠 카드 3장(국내 TOP5 · 비즈쇼츠 샘플 · 맛쇼츠 샘플)이
+            나란히 놓이고, 둘째 줄에는 16:9 롱폼 카드(두 칸)와 무료 상담 안내 카드(한 칸)가 놓입니다.
+       ================================================================= */
+    .samples-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+    .sample-card {
+      background: var(--white);
+      color: var(--text);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.35);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .sample-card:hover { transform: translateY(-4px); box-shadow: 0 24px 50px rgba(2, 6, 23, 0.5); }
+    /* 첫 줄: 세로형(9:16) 쇼츠 카드 3장이 나란히 놓입니다. */
+    .sample-card--shorts { min-width: 0; }
+    /* 둘째 줄: 16:9 롱폼 카드는 두 칸, 오른쪽 한 칸에 무료 상담 안내 카드 */
+    .sample-card--long { grid-column: 1 / span 2; grid-row: 2; }
+    .samples-grid > .sample-cta { grid-column: 3; grid-row: 2; }
+    .sample-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #0B1222;
+    }
+    .sample-card--shorts .sample-media { aspect-ratio: 9 / 16; }
+    /* 썸네일을 불러오지 못하는 환경(차단·오프라인)에서도 깨져 보이지 않는 그라데이션 폴백 */
+    .sample-media.tone-blue   { background: linear-gradient(140deg, #0369A1 0%, #0EA5E9 55%, #22D3EE 100%); }
+    .sample-media.tone-wood   { background: linear-gradient(140deg, #92400E 0%, #D97706 52%, #FBBF24 100%); }
+    .sample-media.tone-biz    { background: linear-gradient(140deg, #0F2137 0%, #0B4A6F 55%, #0EA5E9 100%); }
+    .sample-media.tone-mat    { background: linear-gradient(140deg, #2A1708 0%, #7C3A0A 55%, #F59E0B 100%); }
+    .sample-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      padding: 18px 16px 20px;
+      text-align: center;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      background: linear-gradient(180deg, rgba(2, 6, 23, 0) 55%, rgba(2, 6, 23, 0.45) 100%);
+      pointer-events: none;
+    }
+    .sample-fallback strong { font-size: 15px; font-weight: 800; }
+    /* 썸네일을 못 불러온 카드에서는 재생 캡션을 숨겨 폴백 문구와 겹치지 않게 합니다. */
+    .sample-media.thumb-failed .play-caption { display: none; }
+    .sample-thumb {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    /* 재생 버튼(썸네일 위를 덮는 투명 버튼 — 카드 아무 곳이나 눌러도 재생) */
+    .sample-play {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: linear-gradient(180deg, rgba(2, 6, 23, 0) 45%, rgba(2, 6, 23, 0.6) 100%);
+      color: #FFFFFF;
+      cursor: pointer;
+    }
+    .play-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.94);
+      color: #E11D48;
+      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.45), 0 0 0 8px rgba(255, 255, 255, 0.2);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .play-badge svg { width: 26px; height: 26px; margin-left: 3px; }
+    .sample-play:hover .play-badge,
+    .sample-play:focus-visible .play-badge {
+      transform: scale(1.08);
+      box-shadow: 0 16px 36px rgba(2, 6, 23, 0.55), 0 0 0 12px rgba(255, 255, 255, 0.24);
+    }
+    .sample-play:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: -3px; }
+    .play-caption {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(2, 6, 23, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+    }
+    /* 클릭 후 열리는 유튜브(no-cookie) iframe */
+    .sample-frame {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #000;
+    }
+    .sample-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
+    .sample-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+    .sample-type {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #0369A1;
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(14, 165, 233, 0.28);
+      white-space: nowrap;
+    }
+    .sample-channel { font-size: 12.5px; font-weight: 700; color: var(--muted-dark); }
+    .sample-body h3 {
+      margin: 0 0 5px;
+      font-size: 17px;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .sample-body p { margin: 0 0 12px; font-size: 13.5px; color: var(--muted-dark); line-height: 1.6; }
+    .sample-ytlink {
+      margin-top: auto;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0369A1;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 1px;
+      transition: gap .15s ease, border-color .15s ease;
+    }
+    .sample-ytlink:hover { gap: 10px; border-color: #0369A1; }
+    .sample-ytlink svg { width: 14px; height: 14px; flex: none; }
+
+    /* 그리드 마지막 칸: 무료 상담 안내 카드 */
+    .sample-cta {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      color: #04121F;
+      box-shadow: 0 18px 40px rgba(14, 165, 233, 0.35);
+    }
+    .sample-cta .cta-kicker { font-size: 11.5px; font-weight: 800; letter-spacing: 0.14em; opacity: 0.78; }
+    .sample-cta h3 { margin: 0; font-size: 20px; line-height: 1.36; letter-spacing: -0.03em; font-weight: 800; color: #04121F; }
+    .sample-cta p { margin: 0; font-size: 13.5px; line-height: 1.6; color: rgba(4, 18, 31, 0.82); }
+    .sample-cta .cta-link {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: #04121F;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .sample-cta .cta-link svg { width: 15px; height: 15px; flex: none; }
+    .sample-cta .cta-link:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(4, 18, 31, 0.35); }
+    /* 카드 위 은은한 원 장식(장식이 글자 위를 덮지 않도록 z-index 정리) */
+    .sample-cta::before {
+      content: "";
+      position: absolute;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      right: -70px; top: -80px;
+      background: rgba(255, 255, 255, 0.18);
+      pointer-events: none;
+    }
+    .sample-cta::after {
+      content: "";
+      position: absolute;
+      width: 130px; height: 130px;
+      border-radius: 50%;
+      right: 30px; bottom: -80px;
+      background: rgba(4, 18, 31, 0.08);
+      pointer-events: none;
+    }
+    .sample-cta > * { position: relative; z-index: 1; }
+
+    /* =================================================================
+       10-B. 업종별 디자인 예시 (#templates)
+          · 왼쪽 세로형 '쇼츠(9:16) 표지 시안 6종', 오른쪽 가로형 '롱폼(16:9) 표지 시안 6종'
+          · 두 시트의 가로세로 비율(0.75 : 1.64 ≈ 1 : 2.2)에 맞춰 열 너비를 잡아
+            잘림·여백 없이 두 카드의 높이가 나란히 맞습니다.
+          · 이미지를 누르면 라이트박스(#tplLightbox)로 원본 크기 확대
+       ================================================================= */
+    .tpl-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+      gap: 22px;
+      align-items: start;
+    }
+    .tpl-card {
+      margin: 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--navy-card);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.35);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .tpl-card:hover { transform: translateY(-4px); box-shadow: 0 24px 50px rgba(2, 6, 23, 0.5); border-color: rgba(34, 211, 238, 0.45); }
+    .tpl-thumb {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: var(--navy);
+      cursor: zoom-in;
+      line-height: 0;
+    }
+    .tpl-thumb img { display: block; width: 100%; height: auto; }
+    .tpl-thumb:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: -3px; }
+    /* 오른쪽 아래 '확대' 배지 */
+    .tpl-zoom {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(15, 23, 42, 0.8);
+      color: #F8FAFC;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1;
+      pointer-events: none;
+      transition: background .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .tpl-zoom svg { width: 13px; height: 13px; }
+    .tpl-thumb:hover .tpl-zoom { background: var(--accent-cyan); border-color: transparent; color: #04121F; }
+    .tpl-cap { display: flex; flex-direction: column; gap: 3px; padding: 14px 16px 15px; }
+    .tpl-cap strong { font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; color: #F8FAFC; }
+    .tpl-cap span { font-size: 12.5px; color: var(--muted); }
+    .tpl-actions { display: flex; justify-content: center; margin-top: 34px; }
+    .tpl-actions .btn svg { width: 17px; height: 17px; flex: none; }
+
+    /* 확대 보기(라이트박스) — ESC·닫기 버튼·바깥 클릭으로 닫힘 */
+    .tpl-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(2, 6, 23, 0.94);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+    .tpl-lightbox[hidden] { display: none; }
+    .tpl-lightbox-inner { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 100%; }
+    .tpl-lightbox img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: min(94vw, 1400px);
+      max-height: 82vh;
+      border-radius: 12px;
+      background: var(--navy);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+    }
+    .tpl-lightbox-cap { margin: 0; font-size: 14px; font-weight: 700; color: #E2E8F0; text-align: center; }
+    .tpl-lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 46px;
+      height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(15, 23, 42, 0.88);
+      color: #F8FAFC;
+      cursor: pointer;
+      transition: border-color .2s ease, color .2s ease;
+    }
+    .tpl-lightbox-close:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+    .tpl-lightbox-close svg { width: 22px; height: 22px; }
+    body.tpl-lightbox-open { overflow: hidden; }
+
+    /* =================================================================
+       10-C. 도입 효과(#benefits) · 추가 지원 카드(SNS 배포 지원)
+          · #benefits: 2×2 큰 카드 4장 + 과장 방지 각주
+          · .sns-support-card: #services 아래 '추가 지원 — 다른 SNS 개설 후 동영상 배포 지원'
+       ================================================================= */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .benefit-card {
+      position: relative;
+      background: var(--white);
+      color: var(--text);
+      border-radius: var(--radius);
+      padding: 34px 32px 34px 36px;
+      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.35);
+      overflow: hidden;
+      min-width: 0;
+    }
+    .benefit-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-cyan));
+    }
+    .benefit-no {
+      display: inline-grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--accent-cyan);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+    }
+    .benefit-card h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .benefit-card p {
+      margin: 0;
+      font-size: 16px;
+      color: #475569;
+      line-height: 1.7;
+    }
+    .benefits-note {
+      margin: 18px 0 0;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .sns-support-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 24px;
+      margin-top: 22px;
+      padding: 20px 26px 20px 28px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(34, 211, 238, 0.55);
+      border-left: 5px solid var(--accent-cyan);
+      background: rgba(14, 165, 233, 0.13);
+    }
+    .sns-support-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      flex: 0 0 auto;
+      min-width: 0;
+    }
+    .sns-support-pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      color: #04121F;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .sns-support-card h3 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .sns-support-desc {
+      margin: 0;
+      flex: 1 1 360px;
+      min-width: 0;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #CBD5E1;
+    }
+
+    /* =================================================================
+       11. 반응형(화면이 좁아질 때 배치를 바꾸는 규칙)
+          · 980px 이하 : 포트폴리오 2열, 요금제 1열, 문의 좌우 → 위아래
+          · 760px 이하 : 메뉴를 햄버거 버튼으로 접음, 서비스 1열
+          · 520px 이하 : 히어로 숫자 2열, 폼 입력칸 1열
+       ================================================================= */
+    @media (max-width: 980px) {
+      .hero { padding: 56px 0 64px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 44px; }
+      .hero-visual { order: 2; }
+      .stats { grid-template-columns: repeat(2, 1fr); margin-top: 44px; }
+      .cards-4 { grid-template-columns: repeat(2, 1fr); }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+      .price-card.featured { transform: none; }
+      .edu-card { grid-template-columns: 1fr; gap: 18px; align-items: start; }
+      .edu-side { align-items: flex-start; text-align: left; }
+      .edu-price-row { justify-content: flex-start; }
+      .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+      .section { padding: 72px 0; }
+      .benefit-card { padding: 30px 26px 30px 30px; }
+      .benefit-card h3 { font-size: 20px; }
+      /* 샘플: 2열 — 1·2행에 세로형 쇼츠 3장 + 상담 카드, 3행에 16:9 롱폼(두 칸 전체)이 놓입니다 */
+      .samples-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sample-card--shorts { grid-column: auto; grid-row: auto; justify-self: center; width: 100%; max-width: 340px; }
+      .sample-card--long { grid-column: 1 / -1; grid-row: 3; }
+      .samples-grid > .sample-cta { grid-column: auto; grid-row: auto; }
+    }
+    @media (max-width: 760px) {
+      .tpl-grid { grid-template-columns: 1fr; }
+      .tpl-lightbox { padding: 14px; }
+      .tpl-lightbox img { max-width: 96vw; max-height: 78vh; }
+      .tpl-lightbox-close { top: 10px; right: 10px; width: 42px; height: 42px; }
+    }
+
+    @media (max-width: 760px) {
+      .container { padding: 0 18px; }
+      .header-inner { height: 64px; }
+      .nav-toggle { display: inline-flex; }
+      /* 모바일 메뉴: 헤더 아래에 펼쳐지는 패널 */
+      .nav {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 12px 18px 18px;
+        background: #0F172A; /* 펼친 메뉴 뒤로 본문이 비치지 않게 단색 */
+        border-bottom: 1px solid var(--line-dark);
+        box-shadow: 0 24px 40px rgba(2, 6, 23, 0.55);
+      }
+      .nav.open { display: flex; }
+      .nav a { padding: 13px 14px; font-size: 16px; }
+      .nav a.nav-cta { margin: 6px 0 0; text-align: center; padding: 13px 20px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .benefits-grid { grid-template-columns: 1fr; }
+      .benefit-card { padding: 26px 22px 26px 26px; }
+      .benefit-card h3 { font-size: 19px; }
+      .benefit-card p { font-size: 15px; }
+      .sns-support-card { padding: 18px 18px 18px 20px; gap: 8px 14px; }
+      .sns-support-card h3 { font-size: 16.5px; }
+      .sns-support-desc { flex-basis: 100%; font-size: 14px; }
+      .section { padding: 60px 0; }
+      .section-head { margin-bottom: 32px; }
+      .hero-desc { font-size: 16.5px; }
+      .phone { width: 240px; }
+      .contact-card { padding: 26px 20px 24px; }
+      .edu-card { padding: 20px 18px; }
+      .edu-title { font-size: 19px; }
+      .samples-grid { grid-template-columns: 1fr; }
+      .sample-card--shorts { max-width: 340px; }
+      .sample-card--long { grid-column: auto; grid-row: auto; }
+      .samples-grid > .sample-cta { grid-column: auto; grid-row: auto; }
+    }
+
+    @media (max-width: 520px) {
+      .cards-4 { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .conv-buttons { flex-direction: column; align-items: stretch; }
+      .conv-btn { width: 100%; }
+      .logo { font-size: 17px; }
+      .logo-mark { width: 30px; height: 30px; }
+      .hero-actions .btn { flex: 1 1 100%; }
+      .stat strong { font-size: 23px; }
+      .price .num { font-size: 31px; }
+      .edu-price { font-size: 30px; }
+      .monthly-head h3 { font-size: 20px; }
+      .footer-inner { flex-direction: column; }
+    }
+
+    /* 좁은 데스크톱(761~960px)에서도 메뉴 5개가 한 줄에 들어가도록 여백을 살짝 줄입니다 */
+    @media (min-width: 761px) and (max-width: 960px) {
+      .header-inner { gap: 10px; }
+      .logo { font-size: 17px; }
+      .nav { gap: 2px; }
+      .nav a { padding: 9px 8px; font-size: 13.5px; }
+      .nav a.nav-cta { margin-left: 4px; padding: 9px 12px; }
+    }
+
+    /* 손가락 터치가 많은 모바일에서 버튼을 누르기 편하도록 최소 높이 확보 */
+    @media (hover: none) {
+      .btn:hover, .service-card:hover, .pf-card:hover, .sample-card:hover, .tpl-card:hover { transform: none; }
+    }
+
+    /* =================================================================
+       10-D. 홈페이지 제작 · 쇼핑몰 세팅 전용 페이지(website.html · shop.html) 스타일
+       ================================================================= */
+    /* 4열 요금 카드(홈페이지 제작 4종) — 3열 .pricing-grid 변형 */
+    .pricing-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .pricing-grid.cols-4 .price-card { padding: 28px 20px 24px; }
+    .pricing-grid.cols-4 .price-card h3 { font-size: 18px; }
+    .pricing-grid.cols-4 .price .num { font-size: 29px; }
+    .pricing-grid.cols-4 .price .sp-label { font-size: 13px; }
+    .pricing-grid.cols-4 .price-cta { font-size: 14px; padding: 11px 10px; }
+    .pricing-grid.cols-4 .card-list li { font-size: 13.5px; }
+    .pricing-grid.cols-4 .badge-recommend { font-size: 11.5px; padding: 6px 12px; }
+    /* 조건 줄 아래 목록이 붙지 않도록 (홈페이지 결합 특가 카드) */
+    .price-card .term-line.has-gap { margin: 0 0 14px; }
+
+    /* 포함/미포함 요약 박스 2개 */
+    .include-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0 0;
+    }
+    .include-box {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--line-dark);
+      border-left: 4px solid var(--accent-cyan);
+      font-size: 14px;
+      line-height: 1.65;
+      color: #CBD5E1;
+      min-width: 0;
+    }
+    .include-box.no { border-left-color: #94A3B8; }
+    .include-box strong { display: block; margin-bottom: 2px; font-size: 12.5px; font-weight: 800; letter-spacing: .04em; color: var(--accent-cyan); }
+    .include-box.no strong { color: #CBD5E1; }
+
+    /* 서브 제목(샘플 쇼케이스) */
+    .web-subhead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 52px 0 16px; }
+    .web-subhead h3 { margin: 0; font-size: 23px; line-height: 1.35; font-weight: 800; letter-spacing: -0.02em; color: #FFFFFF; }
+    .web-subhead span { font-size: 13.5px; color: var(--muted); }
+
+    /* 실사 샘플 3종 모음 이미지(클릭 시 라이트박스 확대) */
+    .web-shot {
+      margin: 0 0 16px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--line-dark);
+      background: var(--navy-card);
+      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.35);
+    }
+    .web-shot .tpl-thumb img { width: 100%; height: auto; }
+
+    /* 샘플 3종 체험 링크 카드 */
+    .web-sample-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .web-sample-link {
+      display: flex; flex-direction: column; gap: 6px; min-width: 0;
+      padding: 20px 20px 18px;
+      border-radius: 16px;
+      background: var(--navy-card);
+      border: 1px solid var(--line-dark);
+      transition: transform .15s ease, border-color .15s ease, box-shadow .2s ease;
+    }
+    .web-sample-link:hover { transform: translateY(-3px); border-color: rgba(34, 211, 238, 0.55); box-shadow: 0 18px 36px rgba(2, 6, 23, 0.45); }
+    .web-sample-kind { font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: var(--accent-cyan); }
+    .web-sample-link strong { font-size: 17.5px; line-height: 1.4; font-weight: 800; letter-spacing: -0.02em; color: #FFFFFF; }
+    .web-sample-desc { font-size: 13.5px; line-height: 1.6; color: #CBD5E1; }
+    .web-sample-go {
+      margin-top: auto; padding-top: 12px;
+      display: inline-flex; align-items: flex-start; gap: 6px;
+      font-size: 14px; font-weight: 800; line-height: 1.45; color: #38BDF8;
+    }
+    .web-sample-go svg { width: 15px; height: 15px; flex: none; margin-top: 3px; }
+    .web-sample-note { margin: 12px 0 0; font-size: 12.5px; color: var(--muted); }
+
+    /* 쇼핑몰 세팅 — 선택 옵션 박스 */
+    .shop-option {
+      margin-top: 24px;
+      padding: 22px 24px 20px;
+      border-radius: 16px;
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px dashed rgba(34, 211, 238, 0.6);
+    }
+    .shop-option-pill {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      color: #04121F;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .shop-option h3 { margin: 0 0 6px; font-size: 20px; line-height: 1.4; font-weight: 800; letter-spacing: -0.02em; color: #FFFFFF; }
+    .shop-option h3 small { font-size: 13.5px; font-weight: 700; color: #BAE6FD; }
+    .shop-option p { margin: 0; font-size: 14.5px; line-height: 1.7; color: #E2E8F0; }
+    .shop-option p.shop-option-note { margin-top: 4px; font-size: 13px; color: var(--muted); }
+
+    /* 컴팩트 히어로 (전용 페이지 상단) */
+    .page-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 60px 0 54px;
+      border-bottom: 1px solid var(--line-dark);
+    }
+    .page-hero::before, .page-hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .page-hero::before { width: 460px; height: 460px; background: #0EA5E9; top: -240px; right: -110px; }
+    .page-hero::after { width: 340px; height: 340px; background: #22D3EE; bottom: -250px; left: -130px; opacity: 0.22; }
+    .page-hero .container { position: relative; z-index: 1; }
+    .page-hero .eyebrow { margin-bottom: 18px; }
+    .page-hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(30px, 3.2vw, 42px);
+      line-height: 1.25;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .page-hero h1 .grad {
+      background: linear-gradient(135deg, #38BDF8 0%, #22D3EE 55%, #A5F3FC 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .page-hero-desc {
+      margin: 0 0 26px;
+      max-width: 660px;
+      font-size: 17px;
+      line-height: 1.7;
+      color: #CBD5E1;
+    }
+    .page-hero-points { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+    .page-hero-points li {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line-dark);
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 13px;
+      font-weight: 700;
+      color: #E2E8F0;
+    }
+
+    /* 하단 CTA 박스 */
+    .page-cta { padding: 60px 0 72px; }
+    .page-cta-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px 28px;
+      padding: 34px 34px 32px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(34, 211, 238, 0.07));
+      border: 1px solid rgba(34, 211, 238, 0.38);
+    }
+    .page-cta-box > div:first-child { flex: 1 1 320px; min-width: 0; }
+    .page-cta-box h2 { margin: 0 0 6px; font-size: clamp(21px, 2.2vw, 26px); line-height: 1.35; font-weight: 800; letter-spacing: -0.03em; color: #FFFFFF; }
+    .page-cta-box p { margin: 0; font-size: 15px; line-height: 1.65; color: #CBD5E1; }
+    .page-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* 전용 페이지 반응형 */
+    @media (max-width: 980px) {
+      .pricing-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 720px; }
+      .pricing-grid.cols-4 .price-card.featured { transform: none; }
+    }
+    @media (max-width: 760px) {
+      .web-sample-links { grid-template-columns: 1fr; }
+      .include-grid { grid-template-columns: 1fr; }
+      .web-subhead { margin-top: 44px; }
+      .web-subhead h3 { font-size: 20px; }
+      .shop-option { padding: 18px 18px 16px; }
+      .shop-option h3 { font-size: 18px; }
+      .page-hero { padding: 44px 0 40px; }
+      .page-hero-desc { font-size: 16px; }
+      .page-cta { padding: 48px 0 56px; }
+      .page-cta-box { padding: 24px 20px 22px; }
+    }
+    @media (max-width: 560px) {
+      .pricing-grid.cols-4 { grid-template-columns: 1fr; max-width: 520px; }
+    }
+    @media (max-width: 520px) {
+      .page-cta-actions { width: 100%; }
+      .page-cta-actions .btn { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+
+<body id="top">
+
+<header class="site-header">
+  <div class="container header-inner">
+    <!-- 로고(클릭하면 맨 위로) -->
+    <a class="logo" href="#top" aria-label="경성스튜디오 맨 위로">
+      <!-- 로고 마크: 경성스튜디오 새 로고 이미지(흰 둥근 사각형 + 빨간 재생 아이콘) -->
+      <img class="logo-mark" src="assets/ksstudio-mark.png" alt="" width="34" height="34">
+      <span>경성스튜디오<small>YOUTUBE STUDIO</small></span>
+    </a>
+
+    <!-- 모바일에서만 보이는 햄버거 버튼 (누르면 메뉴가 열고 닫힘) -->
+    <button class="nav-toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mainNav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+
+    <!-- 메뉴 목록 -->
+    <nav class="nav" id="mainNav" aria-label="주요 메뉴">
+      <a href="index.html#pricing">유튜브 운영</a>
+      <a href="website.html">홈페이지 제작</a>
+      <a href="shop.html" aria-current="page">쇼핑몰 세팅</a>
+      <a href="index.html#portfolio">포트폴리오</a>
+      <a class="nav-cta" href="intake.html">의뢰서 작성</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- =====================================================================
+       1. 컴팩트 히어로 — 쇼핑몰 개설·초기 세팅 전용 페이지(shop.html)
+       ===================================================================== -->
+  <section class="page-hero" aria-labelledby="pageHeroTitle">
+    <div class="container">
+      <p class="eyebrow"><img class="eyebrow-mark" src="assets/ksstudio-mark.png" alt="" width="20" height="20">SHOPPING MALL · 쇼핑몰 개설·세팅</p>
+      <h1 id="pageHeroTitle">
+        쇼핑몰 개설 ·<br>
+        <span class="grad">초기 세팅 대행</span>
+      </h1>
+      <p class="page-hero-desc">
+        실제 자사몰(woodrail.net)·쿠팡·지마켓 운영 노하우 기반 —
+        개설부터 도메인·테마·상품 등록·배송 정책까지 직접 세팅해 드립니다.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#pricing">쇼핑몰 세팅 요금 보기</a>
+        <a class="btn btn-ghost" href="index.html#contact">무료 상담 문의</a>
+        <a class="btn btn-ghost" href="intake.html">의뢰서 작성하기</a>
+      </div>
+      <ul class="page-hero-points">
+        <li>스마트스토어 29만 원부터</li>
+        <li>카페24 · 아임웹 자사몰 세팅</li>
+        <li>상품 등록 · PG 연동</li>
+        <li>선택 비물류 월 관리 옵션</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       2. 쇼핑몰 세팅 요금 3종 + 포함/미포함 + 선택 옵션(비물류 월 관리)
+       · 스마트스토어 29만 / 카페24·아임웹 자사몰 59만(추천) / 자사몰+스마트스토어 79만 (VAT 별도 · 플랫폼 이용료/PG 가입비 고객 실비)
+       · 선택 옵션: 비물류 월 관리 옵션 — 월 29~49만 원 (물류·택배·CS·반품 미포함)
+       ===================================================================== -->
+  <section class="section section-soft" id="pricing" aria-labelledby="shopPricingTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-tag">PRICING · 쇼핑몰 세팅</p>
+        <h2 id="shopPricingTitle">쇼핑몰 세팅 요금</h2>
+        <p>스마트스토어로 첫 판매를 시작하는 분부터 카페24·아임웹 자사몰, 두 채널 패키지까지 — 판매 규모에 맞게 고르세요.</p>
+      </div>
+
+      <div class="monthly-head">
+        <h3>쇼핑몰 세팅 요금 3종</h3>
+        <span class="free-chip">VAT 별도</span>
+        <span class="free-chip free-chip-cond">플랫폼 이용료 · PG 가입비 고객 실비</span>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- ① 스마트스토어 세팅 29만 원 -->
+        <article class="card price-card">
+          <h3>스마트스토어 세팅</h3>
+          <p class="for-who">네이버 스마트스토어로 첫 판매를 시작하는 소상공인</p>
+          <div class="price">
+            <span class="num">29만 원</span>
+            <span class="vat">VAT 별도</span>
+          </div>
+          <ul class="card-list">
+            <li><strong>스마트스토어 개설 · 판매자 정보 세팅</strong></li>
+            <li>카테고리 · 상품 등록(대표 상품 기준) · 옵션 정리</li>
+            <li>배송 · 교환·반품 정책 및 안내 문구 세팅</li>
+            <li>스토어 대표 이미지 · 배너 기본 구성</li>
+          </ul>
+          <div class="price-cta-wrap"><a class="price-cta" href="index.html#contact">스마트스토어 문의하기</a></div>
+        </article>
+
+        <!-- ② 카페24·아임웹 자사몰 세팅 59만 원 (추천) -->
+        <article class="card price-card featured">
+          <span class="badge-recommend">추천 · 자사몰</span>
+          <h3>카페24·아임웹 자사몰 세팅</h3>
+          <p class="for-who">브랜드 자사몰을 직접 운영하려는 중소기업·소상공인</p>
+          <div class="price">
+            <span class="num">59만 원</span>
+            <span class="vat">VAT 별도</span>
+          </div>
+          <ul class="card-list">
+            <li><strong>카페24 · 아임웹 사이트 개설 · 테마 적용</strong></li>
+            <li>도메인 연결 · 메뉴 · 메인 배너 구성</li>
+            <li>상품 등록 · PG(결제) 연동 · 배송 설정</li>
+            <li>기본 SEO · 공유(OG) 이미지 설정</li>
+          </ul>
+          <div class="price-cta-wrap"><a class="price-cta" href="index.html#contact">자사몰 세팅 문의하기</a></div>
+        </article>
+
+        <!-- ③ 자사몰 + 스마트스토어 패키지 79만 원 -->
+        <article class="card price-card">
+          <h3>자사몰 + 스마트스토어 패키지</h3>
+          <p class="for-who">자사몰과 스마트스토어를 함께 열고 싶은 분</p>
+          <div class="price">
+            <span class="num">79만 원</span>
+            <span class="vat">VAT 별도</span>
+          </div>
+          <ul class="card-list">
+            <li><strong>자사몰(카페24·아임웹) 세팅 + 스마트스토어 세팅 일괄</strong></li>
+            <li>브랜드 · 상품 · 가격 · 배송 정책 통일</li>
+            <li>채널별 카테고리 · 상품 등록 정리</li>
+            <li>채널 간 운영 기준 정리 안내</li>
+          </ul>
+          <div class="price-cta-wrap"><a class="price-cta" href="index.html#contact">패키지 문의하기</a></div>
+        </article>
+      </div>
+
+      <div class="include-grid">
+        <div class="include-box">
+          <strong>포함</strong>
+          개설·판매자 정보 세팅, 테마·도메인 연결, 상품 등록, 배송·교환·반품 정책, PG 연동, 기본 SEO 설정
+        </div>
+        <div class="include-box no">
+          <strong>미포함</strong>
+          전문 스튜디오 촬영 (상세페이지 제작은 별도/월 관리 옵션) · 플랫폼 이용료/PG 가입비 고객 실비
+        </div>
+      </div>
+
+      <!-- 선택 옵션: 비물류 월 관리 옵션 -->
+      <div class="shop-option">
+        <span class="shop-option-pill">선택 옵션</span>
+        <h3>선택: 비물류 월 관리 옵션 — 월 29~49만 원 <small>(VAT 별도, 범위 협의)</small></h3>
+        <p>상세페이지 제작 · 상품 등록/수정 · 배너 · 프로모션 · 월간 리포트</p>
+        <p class="shop-option-note">(물류·택배·CS·반품 미포함)</p>
+      </div>
+
+      <p class="pricing-note">※ 모든 금액은 부가세(VAT) 별도이며, 플랫폼 이용료 · PG 가입비는 고객 실비입니다. 월 관리 옵션은 범위 협의 후 진행합니다.</p>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. 하단 CTA — 무료 상담 문의(index.html#contact) · 의뢰서 작성(intake.html)
+       ===================================================================== -->
+  <section class="page-cta" aria-labelledby="pageCtaTitle">
+    <div class="container">
+      <div class="page-cta-box">
+        <div>
+          <h2 id="pageCtaTitle">어떤 플랫폼이 맞을지 고민되시나요?</h2>
+          <p>판매할 상품과 규모를 알려 주시면 맞는 쇼핑몰 형태를 정리해 드립니다. 상담은 무료입니다.</p>
+        </div>
+        <div class="page-cta-actions">
+          <a class="btn btn-primary" href="index.html#contact">쇼핑몰 세팅 문의하기</a>
+          <a class="btn btn-ghost" href="intake.html">의뢰서 작성하기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="logo" href="#top">
+          <img class="logo-mark" src="assets/ksstudio-mark.png" alt="" width="34" height="34">
+          <span>경성스튜디오<small>YOUTUBE STUDIO</small></span>
+        </a>
+        <p>유튜브 채널 개설부터 40초 쇼츠, 롱폼 영상, 중소기업·소상공인 채널 운영 대행까지 — 결과로 보여주는 원스톱 스튜디오.</p>
+      </div>
+
+      <div class="footer-contact">
+        <span><a href="mailto:khck14@gmail.com">khck14@gmail.com</a></span>
+        <span><a href="tel:+821033016920">010-3301-6920</a></span>
+        <span>경성스튜디오 · 운영: 경성테크 · 사업자등록번호 108-10-83624 · <a href="https://ksstudio.kr">ksstudio.kr</a> · <a href="intake.html">의뢰서 작성</a></span>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2027 경성스튜디오. All rights reserved.</span>
+      <span>유튜브 채널 개설·운영·제작 원스톱 스튜디오</span>
+    </div>
+  </div>
+</footer>
+
+
+
+<script>
+  /* ===================================================================
+     JavaScript: 공통 동작(모바일 메뉴 · 라이트박스) — index.html 과 동일
+     =================================================================== */
+
+  /* 1) 모바일 햄버거 메뉴 열고 닫기 -------------------------------- */
+  (function () {
+    var toggle = document.getElementById('navToggle');
+    var nav = document.getElementById('mainNav');
+
+    // 버튼을 누르면 메뉴에 'open' 클래스를 붙였다 뺐다 합니다.
+    toggle.addEventListener('click', function () {
+      var isOpen = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      toggle.setAttribute('aria-label', isOpen ? '메뉴 닫기' : '메뉴 열기');
+    });
+
+    // 메뉴 안의 링크를 누르면 메뉴를 닫습니다. (좁은 화면에서 섹션으로 이동한 뒤 메뉴가 남지 않게)
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', '메뉴 열기');
+      });
+    });
+
+    // 화면 폭이 넓어지면(데스크톱) 모바일 메뉴 상태를 초기화합니다.
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 760 && nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  })();
+
+  /* 2-B) 업종별 디자인 예시: 이미지를 누르면 라이트박스로 크게 보기 ------------------
+        · ESC 키 · 닫기 버튼 · 어두운 바깥 영역 클릭으로 닫힙니다. */
+  (function () {
+    var box = document.getElementById('tplLightbox');
+    var img = document.getElementById('tplLightboxImg');
+    var cap = document.getElementById('tplLightboxCap');
+    var closeBtn = document.getElementById('tplLightboxClose');
+    if (!box || !img || !cap || !closeBtn) return;
+
+    var lastFocus = null;
+
+    function open(src, title, alt) {
+      lastFocus = document.activeElement;
+      img.src = src;
+      img.alt = alt || title || '';
+      cap.textContent = title || '';
+      box.hidden = false;
+      document.body.classList.add('tpl-lightbox-open');
+      closeBtn.focus();
+    }
+
+    function close() {
+      if (box.hidden) return;
+      box.hidden = true;
+      document.body.classList.remove('tpl-lightbox-open');
+      img.removeAttribute('src');
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    }
+
+    document.querySelectorAll('.tpl-thumb').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var thumb = btn.querySelector('img');
+        open(btn.getAttribute('data-tpl-src'), btn.getAttribute('data-tpl-title'), thumb ? thumb.alt : '');
+      });
+    });
+
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', function (e) { if (e.target === box) close(); });
+    document.addEventListener('keydown', function (e) {
+      if ((e.key === 'Escape' || e.key === 'Esc') && !box.hidden) close();
+    });
+  })();
+</script>
+</body>
+</html>
