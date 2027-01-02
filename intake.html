@@ -641,11 +641,13 @@
     .pf-link svg { width: 15px; height: 15px; flex: none; }
 
     /* =================================================================
-       8. 요금제 — 1회성 '개설·세팅·교육' 패키지 + 월간 운영 3종
-          · 모든 금액 초기 파트너 한정 특판가 · VAT 별도
-          · 월간 3종(라이트·스탠다드·프리미엄) 모두 채널 개설·초기 세팅 무료 포함(추가비 0원)
+       8. 요금제 — 1회성 '교육' 패키지 + 월간 운영 3종 (정상가 → 특판가 · VAT 별도)
+          · 교육: 채널 개설 · 초기 세팅 + 플러스 교육 1회 + 쇼츠 1개 제작 (롱폼 미포함) — 정상가 39만 원 → 특판가 19만 원
+          · 라이트(쇼츠 집중형): 쇼츠 4개 / 월 · 롱폼 미포함 — 정상가 25만 원 → 특판가 월 9만 9천 원
+          · 스탠다드(추천): 쇼츠 8개 + 롱폼 1편 / 월 — 정상가 49만 원 → 특판가 월 19만 9천 원
+          · 프리미엄: 쇼츠 19개 + 롱폼 2편 / 월 — 정상가 89만 원 → 특판가 월 49만 9천 원
        ================================================================= */
-    /* ① 1회성 — 채널 개설 · 초기 세팅 · 콘텐츠 생성 및 등록 교육 */
+    /* ① 1회성 — 교육: 채널 개설 · 초기 세팅 + 플러스 교육 1회 + 쇼츠 1개 제작 */
     .edu-card {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 236px;
@@ -747,7 +749,7 @@
       color: #04121F;
     }
 
-    /* ② 월간 운영 3종 — 머리말 + 무료 포함 표시 */
+    /* ② 월간 운영 3종 — 머리말 + 적용 기준 표시 */
     .monthly-head {
       display: flex;
       flex-wrap: wrap;
@@ -2212,31 +2214,31 @@
               <p class="intake-sub" id="pkgLabel">희망 패키지<span class="req">*</span></p>
               <div class="choice-grid" role="radiogroup" aria-labelledby="pkgLabel">
                 <label class="choice-card">
-                  <input type="radio" name="희망 패키지" value="① 유튜브 채널 개설·초기 세팅·콘텐츠 생성 및 등록 교육 (1회 · 정가 39만 원 → 특판가 29만 원)" data-pkg="edu" required>
+                  <input type="radio" name="희망 패키지" value="① 교육 — 채널 개설 · 초기 세팅 + 플러스 교육 1회 + 쇼츠 1개 제작 (1회 · 정상가 39만 원 → 특판가 19만 원)" data-pkg="edu" required>
                   <span class="choice-body">
-                    <strong>① 채널 개설 · 초기 세팅 · 콘텐츠 생성 및 등록 교육</strong>
-                    <small>1회 · 특판가 29만 원 <em>정가 39만 원</em> · 샘플 쇼츠 1편 포함 · 게시물·투표·고정 댓글 활용법 안내</small>
+                    <strong>① 교육 — 채널 개설 · 초기 세팅 + 플러스 교육 1회 + 쇼츠 1개 제작</strong>
+                    <small>1회 · 특판가 19만 원 <em>정상가 39만 원</em> · 직접 운영하시는 분을 위한 1회 과정 · 쇼츠 1개(40초 세로형) · 롱폼 미포함 · VAT 별도</small>
                   </span>
                 </label>
                 <label class="choice-card">
-                  <input type="radio" name="희망 패키지" value="② 유튜브 채널 개설 및 운영 라이트 (월 · 정가 25만 원 → 특판가 15만 원)" data-pkg="light">
+                  <input type="radio" name="희망 패키지" value="② 라이트 — 쇼츠 4개 / 월 · 롱폼 미포함 (월 · 정상가 25만 원 → 특판가 월 9만 9천 원)" data-pkg="light">
                   <span class="choice-body">
-                    <strong>② 개설 및 운영 라이트</strong>
-                    <small>월 · 특판가 15만 원 <em>정가 25만 원</em> (하루 5,000원꼴) · 쇼츠 월 8편 (주 2회) · SEO 기본 · 업로드 대행 · 게시물·영어 자막·리포트 미포함</small>
+                    <strong>② 라이트 — 쇼츠 4개 / 월 · 롱폼 미포함<span class="tag-rec">쇼츠 집중형</span></strong>
+                    <small>월 · 특판가 월 9만 9천 원 <em>정상가 25만 원</em> · 쇼츠 4개 / 월 · 롱폼 미포함 · VAT 별도</small>
                   </span>
                 </label>
                 <label class="choice-card">
-                  <input type="radio" name="희망 패키지" value="③ 유튜브 채널 개설 및 운영 스탠다드 (월 · 정가 49만 원 → 특판가 29만 원 · 추천)" data-pkg="standard">
+                  <input type="radio" name="희망 패키지" value="③ 스탠다드 — 쇼츠 8개 + 롱폼 1편 / 월 (월 · 정상가 49만 원 → 특판가 월 19만 9천 원 · 추천)" data-pkg="standard">
                   <span class="choice-body">
-                    <strong>③ 개설 및 운영 스탠다드<span class="tag-rec">추천</span></strong>
-                    <small>월 · 특판가 29만 원 <em>정가 49만 원</em> · 쇼츠 월 16편 (주 4회) + 롱폼 1편 · 게시물 월 4회+활동 지원 · SEO·영어 자막·월간 리포트</small>
+                    <strong>③ 스탠다드 — 쇼츠 8개 + 롱폼 1편 / 월<span class="tag-rec">추천</span></strong>
+                    <small>월 · 특판가 월 19만 9천 원 <em>정상가 49만 원</em> · 쇼츠 8개 + 롱폼 1편 / 월 · VAT 별도</small>
                   </span>
                 </label>
                 <label class="choice-card">
-                  <input type="radio" name="희망 패키지" value="④ 유튜브 채널 개설 및 운영 프리미엄 (월 · 정가 89만 원 → 특판가 59만 원)" data-pkg="premium">
+                  <input type="radio" name="희망 패키지" value="④ 프리미엄 — 쇼츠 19개 + 롱폼 2편 / 월 (월 · 정상가 89만 원 → 특판가 월 49만 9천 원)" data-pkg="premium">
                   <span class="choice-body">
-                    <strong>④ 개설 및 운영 프리미엄</strong>
-                    <small>월 · 특판가 59만 원 <em>정가 89만 원</em> · 쇼츠 월 24~30편 (매일) + 롱폼 2편 · 게시물 월 8회+활동 지원 · SEO·영어 자막·월간 리포트</small>
+                    <strong>④ 프리미엄 — 쇼츠 19개 + 롱폼 2편 / 월</strong>
+                    <small>월 · 특판가 월 49만 9천 원 <em>정상가 89만 원</em> · 쇼츠 19개 + 롱폼 2편 / 월 · VAT 별도</small>
                   </span>
                 </label>
                 <label class="choice-card choice-card--wide">
@@ -2247,7 +2249,7 @@
                   </span>
                 </label>
               </div>
-              <p class="choice-note">모든 금액은 <strong>초기 파트너 한정 특판가</strong>(정가 대비 할인) 기준이며 부가세(VAT) 별도입니다. 월간 3종(라이트 · 스탠다드 · 프리미엄)은 <strong>채널 개설 · 초기 세팅이 무료 포함</strong>(추가비 0원)입니다. 스탠다드·프리미엄에는 검색 최적화(SEO 세팅 · 제목·설명란·해시태그·롱폼 타임스탬프) · 영어 자막(.srt) · 채널 월간 간단 리포트(조회수·구독자 변화 + 인기 영상 TOP3 + 다음 달 주제 제안 1장 요약) · 게시물 활동 지원(스탠다드 월 4회 · 프리미엄 월 8회, 교육 1회 활용법 안내)이 기본 포함됩니다. 라이트(쇼츠 집중형)는 SEO 기본만 포함되며 게시물·영어 자막(.srt)·월간 리포트는 포함되지 않습니다. 게시물 댓글·투표 활동 지원은 초안·고정 댓글 안내 중심으로, 24시간 실시간 대응은 포함되지 않습니다.</p>
+              <p class="choice-note">모든 금액은 <strong>정상가 → 특판가</strong> 적용 기준이며 부가세(VAT) 별도입니다. 쇼츠 1개는 40초 세로형 영상입니다. 롱폼 1편은 약 3~5분 가로형 요약·소개 영상입니다. 기본 포함 지원 — ① 검색 최적화(SEO): 제목·설명란·해시태그 ② 영어 자막(.srt): 외국인·해외 유입까지 대비 ③ 월간 간단 리포트: 한 달 성과를 한 장으로 정리 ④ 업종별 맞춤 템플릿: 표지·구성 초기 1종 확정. 업로드 전 사전 승인 후 발행하며, 채널·영상 소유권은 고객사에 있습니다. 다른 SNS(인스타그램·페북·쓰레드·틱톡 등)는 채널 개설 후 제작한 동영상 업로드(배포)만 지원하며, 개별 채널 관리(댓글·DM·계정 운영 등)는 지원하지 않습니다. 조회수·문의 건수는 보장하지 않으며, 제작 편수와 납기를 기준으로 진행합니다.</p>
             </div>
 
             <!-- ---------------------------------------------------------- 02 채널 개설 · 브랜딩 정보 -->
@@ -2456,7 +2458,7 @@
           <img class="logo-mark" src="assets/ksstudio-mark.png" alt="" width="34" height="34">
           <span>경성스튜디오<small>YOUTUBE STUDIO</small></span>
         </a>
-        <p>유튜브 채널 개설부터 40초 쇼츠, 롱폼 영상, 기업·브랜드 채널 운영 대행까지 — 결과로 보여주는 원스톱 스튜디오.</p>
+        <p>유튜브 채널 개설부터 40초 쇼츠, 롱폼 영상, 중소기업·소상공인 채널 운영 대행까지 — 결과로 보여주는 원스톱 스튜디오.</p>
       </div>
 
       <div class="footer-contact">
