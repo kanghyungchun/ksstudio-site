@@ -12,7 +12,8 @@
   · ★ 구글 계정 비밀번호는 절대 받지 않습니다 — 안내 문구를 폼 안에 굵게 표시했습니다.
   · ★ '채널 운영 시작 시 준비·안내 사항(필수/선택)' 카드를 폼 상단에 배치했습니다.
      - 필수 준비: Google 계정 · YouTube 브랜드 채널(관리자(편집자) 초대) · 최초 1회 휴대폰 본인인증
-     - 선택 준비: Meta(Instagram·Facebook·Threads) · TikTok · Linktree — 보유/연동 희망 시 별도 협의
+     - 선택 준비: Meta(Instagram·Facebook·Threads) · TikTok · Linktree — 유튜브 외 SNS에 제작한 쇼츠·롱폼 영상 등록(업로드) 지원용
+       · 각 플랫폼 개별 관리(댓글·DM 응대, 팔로워·계정 운영, SNS 전용 콘텐츠 제작 등)는 포함하지 않음 — 카드 하단 '운영 범위 안내' 박스에 명시
      - 함께 보내주실 자료 · 보안 원칙(모든 플랫폼 비밀번호는 직접 받지 않으며 언제든 권한 회수 가능)
   =====================================================================
 -->
@@ -1735,6 +1736,19 @@
     .prep-security strong { color: #9A3412; font-weight: 800; }
     .prep-security-ico { flex: none; font-size: 17px; line-height: 1.35; }
 
+    .prep-scope {
+      margin: 10px 0 0;
+      padding: 9px 11px;
+      border: 1px dashed #94A3B8;
+      border-radius: 10px;
+      background: #F8FAFC;
+      color: #475569;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .prep-scope strong { color: #0F172A; font-weight: 800; }
+    .prep-scope .prep-scope-label { color: #0369A1; font-weight: 800; }
+
     .intake-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px; }
     .intake-actions .btn { padding: 14px 28px; }
     .intake-actions .conv-btn { padding: 13px 18px; font-size: 14px; }
@@ -1886,6 +1900,15 @@
       }
       .prep-security strong { color: #111111 !important; }
       .prep-security-ico { font-size: 9pt !important; }
+      .prep-scope {
+        margin-top: 5px !important;
+        padding: 4px 6px !important;
+        border: 1px solid #999999 !important;
+        background: #FFFFFF !important;
+        color: #222222 !important;
+        font-size: 8pt !important;
+      }
+      .prep-scope strong, .prep-scope .prep-scope-label { color: #111111 !important; }
     }
 
   </style>
@@ -1971,7 +1994,7 @@
             <div class="prep-guide-head">
               <span class="prep-guide-kicker">BEFORE YOU START</span>
               <h3 id="prepGuideTitle">채널 운영 시작 시 준비·안내 사항</h3>
-              <p class="prep-guide-lead">아래 항목을 미리 준비해 주시면 채널 개설·초기 세팅이 한결 빨라집니다. <strong>필수</strong> 항목만 준비되면 바로 시작할 수 있고, <strong>선택</strong> 항목은 보유 중이거나 연동을 희망하실 때만 별도 협의합니다.</p>
+              <p class="prep-guide-lead">아래 항목을 미리 준비해 주시면 채널 개설·초기 세팅이 한결 빨라집니다. <strong>필수</strong> 항목만 준비되면 바로 시작할 수 있고, <strong>선택</strong> 항목은 유튜브 외 SNS에 제작한 쇼츠·롱폼 영상을 등록(업로드)할 때 필요한 계정 연동 안내입니다. 각 SNS 플랫폼의 개별 관리는 포함되지 않습니다.</p>
             </div>
 
             <div class="prep-grid">
@@ -1991,15 +2014,16 @@
               <div class="prep-box">
                 <div class="prep-box-head">
                   <span class="prep-box-ico" aria-hidden="true">＋</span>
-                  <h4>선택 준비</h4>
+                  <h4>선택 준비 (유튜브 외 SNS 영상 등록 지원)</h4>
                   <span class="intake-badge intake-badge-opt">선택</span>
-                  <span class="prep-box-sub">(보유 중이거나 연동 희망 시 · 별도 협의)</span>
+                  <span class="prep-box-sub">(제작한 쇼츠·롱폼 영상 등록 지원용 · 플랫폼 개별 관리 미포함)</span>
                 </div>
                 <ul class="prep-list">
-                  <li><strong>Instagram · Facebook · Threads</strong> <span>Meta 비즈니스 관리자 권한으로 초대</span></li>
-                  <li><strong>TikTok</strong> <span>비즈니스 계정 연동 또는 초기 세팅 시 1회 본인인증 협조</span></li>
-                  <li><strong>Linktree</strong> <span>기존 계정 확인 (없으실 경우 고객님 이메일로 신규 개설 안내)</span></li>
+                  <li><strong>Instagram · Facebook · Threads</strong> <span>Meta 비즈니스 관리자 권한으로 초대 — 제작한 쇼츠·롱폼 영상 등록(업로드) 지원</span></li>
+                  <li><strong>TikTok</strong> <span>비즈니스 계정 연동 또는 초기 세팅 시 1회 본인인증 협조 — 제작한 쇼츠·롱폼 영상 등록(업로드) 지원</span></li>
+                  <li><strong>Linktree</strong> <span>기존 계정 확인 (없으실 경우 고객님 이메일로 신규 개설 안내) — 프로필 링크 연결 지원</span></li>
                 </ul>
+                <p class="prep-scope"><span class="prep-scope-label">운영 범위 안내</span> · 유튜브 외 SNS(인스타그램·페이스북·쓰레드·틱톡·링크트리)는 제작된 <strong>쇼츠·롱폼 영상의 등록(업로드)만 지원</strong>하며, 각 플랫폼의 개별 관리(댓글·DM 응대, 팔로워·계정 운영, 별도 SNS 전용 콘텐츠 제작 등)는 포함되지 않습니다.</p>
               </div>
             </div>
 
