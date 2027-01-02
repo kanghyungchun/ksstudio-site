@@ -3,7 +3,7 @@
   =====================================================================
   경성스튜디오(운영: 경성테크) 공식 원페이지 홈페이지 — ksstudio.kr 배포용
   ---------------------------------------------------------------------
-  · 이 파일 하나만 있으면 브라우저에서 바로 열립니다. (외부 이미지·폰트 파일 없음)
+  · 이 파일과 assets/ 폴더의 이미지(로고 마크·운영 채널 대표 이미지)만 있으면 브라우저에서 바로 열립니다.
   · HTML(뼈대) + CSS(꾸미기, <style> 안) + JavaScript(동작, <script> 안)가
     한 파일에 모두 들어 있는 "원페이지(One-page)" 홈페이지입니다.
   · <!-- 이렇게 생긴 글은 "주석"이라 브라우저 화면에는 보이지 않습니다.
@@ -44,8 +44,10 @@
   <meta name="twitter:description" content="유튜브 채널 개설·초기 세팅·콘텐츠 등록 교육 29만 원, 쇼츠·롱폼 운영 월 19만 원부터 — 소상공인 맞춤 유튜브 운영 대행 경성스튜디오. 모든 금액 VAT 별도.">
   <meta name="twitter:image" content="https://i.ytimg.com/vi/STfA90738zk/maxresdefault.jpg">
 
-  <!-- 파비콘(탭 아이콘): 로고와 같은 모양을 SVG로 직접 넣어 외부 파일 없이 표시 -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230EA5E9'/%3E%3Crect x='12' y='16' width='40' height='30' rx='9' fill='%2304121F'/%3E%3Cpath d='M28 23v16l13-8-13-8z' fill='%2322D3EE'/%3E%3C/svg%3E">
+  <!-- 파비콘(탭 아이콘): 경성스튜디오 새 로고의 흰 둥근 사각형 + 빨간 재생 아이콘 -->
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/ksstudio-mark-64.png">
+  <link rel="icon" type="image/png" sizes="256x256" href="assets/ksstudio-mark.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/ksstudio-mark-180.png">
 
   <!-- 유튜브 썸네일·임베드 서버 미리 연결(첫 로딩 속도 개선) -->
   <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
@@ -167,17 +169,16 @@
       color: var(--text-on-dark);
       white-space: nowrap;
     }
+    /* 로고 마크: 경성스튜디오 새 로고 이미지(흰 둥근 사각형 + 빨간 재생 아이콘) */
     .logo-mark {
       width: 34px;
       height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
-      display: grid;
-      place-items: center;
+      border-radius: 8px;
+      display: block;
       flex: none;
-      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.45);
+      object-fit: contain;
+      box-shadow: 0 6px 16px rgba(2, 6, 23, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
     }
-    .logo-mark svg { width: 20px; height: 20px; }
     .logo small {
       display: block;
       font-size: 11px;
@@ -284,6 +285,12 @@
       border-radius: 50%;
       background: var(--accent-cyan);
       box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.2);
+    }
+    /* 히어로 배지 안의 작은 브랜드 마크 */
+    .eyebrow .eyebrow-mark {
+      width: 20px; height: 20px;
+      border-radius: 5px;
+      flex: none;
     }
     /* 히어로 한 줄 카피 */
     .hero h1 {
@@ -565,48 +572,19 @@
       transition: transform .2s ease, box-shadow .2s ease;
     }
     .pf-card:hover { transform: translateY(-6px); box-shadow: 0 26px 50px rgba(2, 6, 23, 0.55); }
-    /* 카드 위쪽 채널 대표 이미지(외부 사진 없이 CSS 그라데이션으로 표현) */
+    /* 카드 위쪽 채널 대표 배너 이미지 (assets/ch-*.jpg · 1200×675 · 16:9) */
     .pf-thumb {
       position: relative;
-      aspect-ratio: 16 / 10;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      color: #FFFFFF;
+      aspect-ratio: 16 / 9;
+      background: #0B1222;
       overflow: hidden;
     }
-    .pf-thumb::after {
-      /* 오른쪽 아래에 은은한 원 장식 */
-      content: "";
-      position: absolute;
-      width: 150px; height: 150px;
-      border-radius: 50%;
-      right: -50px; bottom: -60px;
-      background: rgba(255, 255, 255, 0.14);
+    .pf-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
-    .pf-thumb .pf-tag {
-      position: relative;
-      z-index: 1;
-      align-self: flex-start;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-    }
-    .pf-thumb .pf-name {
-      position: relative;
-      z-index: 1;
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.2;
-      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.35);
-    }
-    /* 채널별로 다른 네 가지 색 */
+    /* 대표 이미지를 불러오는 동안 잠깐 보이는 채널별 색 */
     .pf-thumb.t-top5   { background: linear-gradient(140deg, #0369A1 0%, #0EA5E9 55%, #22D3EE 100%); }
     .pf-thumb.t-wood   { background: linear-gradient(140deg, #92400E 0%, #D97706 52%, #FBBF24 100%); }
     .pf-thumb.t-cut    { background: linear-gradient(140deg, #4C1D95 0%, #7C3AED 55%, #C084FC 100%); }
@@ -1448,10 +1426,8 @@
   <div class="container header-inner">
     <!-- 로고(클릭하면 맨 위로) -->
     <a class="logo" href="#top" aria-label="경성스튜디오 맨 위로">
-      <span class="logo-mark" aria-hidden="true">
-        <!-- 작은 재생(▶) 아이콘을 직접 그린 SVG -->
-        <svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="#04121F"/><path d="M10 9.2v5.6l5-2.8-5-2.8z" fill="#22D3EE"/></svg>
-      </span>
+      <!-- 로고 마크: 경성스튜디오 새 로고 이미지(흰 둥근 사각형 + 빨간 재생 아이콘) -->
+      <img class="logo-mark" src="assets/ksstudio-mark.png" alt="" width="34" height="34">
       <span>경성스튜디오<small>YOUTUBE STUDIO</small></span>
     </a>
 
@@ -1484,7 +1460,7 @@
       <div class="hero-grid">
         <!-- 왼쪽: 글 -->
         <div class="hero-copy">
-          <p class="eyebrow"><span class="dot"></span>유튜브 채널 운영 대행 · 원스톱 스튜디오</p>
+          <p class="eyebrow"><img class="eyebrow-mark" src="assets/ksstudio-mark.png" alt="" width="20" height="20">유튜브 채널 운영 대행 · 원스톱 스튜디오</p>
 
           <!-- ↓↓↓ 히어로 한 줄 카피 (문구를 바꾸고 싶으면 이 h1 안을 고치세요) ↓↓↓ -->
           <h1 id="heroTitle">
@@ -1640,8 +1616,7 @@
         <!-- 포트폴리오 ① 국내 TOP5 -->
         <article class="card pf-card">
           <div class="pf-thumb t-top5">
-            <span class="pf-tag">쇼핑 리뷰 · TOP5</span>
-            <span class="pf-name">국내 TOP5</span>
+            <img src="assets/ch-top5.jpg" alt="국내 TOP5 유튜브 채널 대표 이미지 — 쇼핑 리뷰 · 랭킹 쇼츠 · 롱폼" width="1200" height="675" loading="lazy" decoding="async">
           </div>
           <div class="pf-body">
             <span class="handle">@ingitem_kr</span>
@@ -1656,8 +1631,7 @@
         <!-- 포트폴리오 ② 경성테크 -->
         <article class="card pf-card">
           <div class="pf-thumb t-wood">
-            <span class="pf-tag">브랜드 · 제품 소개</span>
-            <span class="pf-name">경성테크</span>
+            <img src="assets/ch-woodrail.jpg" alt="경성테크(우드레일) 유튜브 채널 대표 이미지 — 원목 장난감 기차" width="1200" height="675" loading="lazy" decoding="async">
           </div>
           <div class="pf-body">
             <span class="handle">@woodrail_kr</span>
@@ -1672,8 +1646,7 @@
         <!-- 포트폴리오 ③ 인생한컷 극장 -->
         <article class="card pf-card">
           <div class="pf-thumb t-cut">
-            <span class="pf-tag">AI 드라마 · 스토리</span>
-            <span class="pf-name">인생한컷 극장</span>
+            <img src="assets/ch-insaenghancut.jpg" alt="인생한컷 극장 유튜브 채널 대표 이미지 — AI 드라마 · 감성 스토리" width="1200" height="675" loading="lazy" decoding="async">
           </div>
           <div class="pf-body">
             <span class="handle">@insaenghancut_kr</span>
@@ -1688,8 +1661,7 @@
         <!-- 포트폴리오 ④ 올장르노래 -->
         <article class="card pf-card">
           <div class="pf-thumb t-song">
-            <span class="pf-tag">AI 음악 · 뮤직비디오</span>
-            <span class="pf-name">올장르노래</span>
+            <img src="assets/ch-insaenghangok.jpg" alt="올장르노래 유튜브 채널 대표 이미지 — AI 음원 · 뮤직비디오" width="1200" height="675" loading="lazy" decoding="async">
           </div>
           <div class="pf-body">
             <span class="handle">@insaenghangok_kr</span>
@@ -2150,9 +2122,7 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <a class="logo" href="#top">
-          <span class="logo-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="#04121F"/><path d="M10 9.2v5.6l5-2.8-5-2.8z" fill="#22D3EE"/></svg>
-          </span>
+          <img class="logo-mark" src="assets/ksstudio-mark.png" alt="" width="34" height="34">
           <span>경성스튜디오<small>YOUTUBE STUDIO</small></span>
         </a>
         <p>유튜브 채널 개설부터 40초 쇼츠, 롱폼 영상, 기업·브랜드 채널 운영 대행까지 — 결과로 보여주는 원스톱 스튜디오.</p>
