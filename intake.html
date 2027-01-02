@@ -10,6 +10,10 @@
       _captcha : false · _template : table
   · 버튼: 의뢰서 제출하기 / 내용 복사하기(카톡·문자용) / 인쇄·PDF 저장(window.print)
   · ★ 구글 계정 비밀번호는 절대 받지 않습니다 — 안내 문구를 폼 안에 굵게 표시했습니다.
+  · ★ '채널 운영 시작 시 준비·안내 사항(필수/선택)' 카드를 폼 상단에 배치했습니다.
+     - 필수 준비: Google 계정 · YouTube 브랜드 채널(관리자(편집자) 초대) · 최초 1회 휴대폰 본인인증
+     - 선택 준비: Meta(Instagram·Facebook·Threads) · TikTok · Linktree — 보유/연동 희망 시 별도 협의
+     - 함께 보내주실 자료 · 보안 원칙(모든 플랫폼 비밀번호는 직접 받지 않으며 언제든 권한 회수 가능)
   =====================================================================
 -->
 <html lang="ko">
@@ -1602,6 +1606,135 @@
     .warn-box strong { display: block; margin-bottom: 2px; font-size: 15.5px; font-weight: 800; color: #9A3412; }
     .warn-box span.warn-desc { display: block; font-size: 13px; line-height: 1.65; }
 
+    /* 채널 운영 시작 시 준비·안내 사항 (필수 / 선택) — 폼 상단 안내 카드 */
+    .prep-guide {
+      margin: 0 0 26px;
+      padding: 20px 20px 18px;
+      border: 1.5px solid #BAE6FD;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #F0F9FF 0%, #F8FAFC 100%);
+    }
+    .prep-guide-head { margin: 0 0 14px; }
+    .prep-guide-kicker {
+      display: inline-block;
+      margin: 0 0 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #E0F2FE;
+      color: #0369A1;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+    .prep-guide-head h3 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      color: #0F172A;
+    }
+    .prep-guide-lead { margin: 0; font-size: 13.5px; line-height: 1.65; color: #475569; }
+    .prep-guide-lead strong { color: #0369A1; font-weight: 800; }
+
+    .prep-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 12px; }
+    .prep-box {
+      min-width: 0;
+      padding: 14px 15px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #FFFFFF;
+    }
+    .prep-box--req { border-color: #7DD3FC; box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.08); }
+    .prep-box-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 10px; }
+    .prep-box-ico {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      flex: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      color: #04121F;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .prep-box:not(.prep-box--req) .prep-box-ico { background: #E2E8F0; color: #475569; }
+    .prep-box-head h4 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      font-weight: 800;
+      color: #0F172A;
+    }
+    .prep-box-sub { flex: 1 1 100%; margin-top: -2px; font-size: 11.5px; font-weight: 600; line-height: 1.5; color: #64748B; }
+    .prep-list { list-style: none; margin: 0; padding: 0 0 0 2px; display: flex; flex-direction: column; gap: 8px; }
+    .prep-list li {
+      position: relative;
+      padding: 0 0 0 15px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #475569;
+    }
+    .prep-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .prep-list li strong { color: #0F172A; font-weight: 800; }
+    .prep-list li span { display: block; color: #64748B; font-size: 12.5px; }
+    .prep-list li em { font-style: normal; font-weight: 700; color: #0369A1; }
+    .prep-list li a { color: #0369A1; font-weight: 700; overflow-wrap: anywhere; }
+    .prep-list li a:hover { text-decoration: underline; }
+
+    .prep-materials {
+      margin: 0 0 12px;
+      padding: 12px 15px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #FFFFFF;
+    }
+    .prep-materials h4 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #0F172A;
+    }
+    .prep-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0; padding: 0; }
+    .prep-chips li {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid #BAE6FD;
+      background: #F0F9FF;
+      color: #0369A1;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .prep-security {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 0;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #FDBA74;
+      background: #FFF7ED;
+      color: #7C2D12;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .prep-security strong { color: #9A3412; font-weight: 800; }
+    .prep-security-ico { flex: none; font-size: 17px; line-height: 1.35; }
+
     .intake-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px; }
     .intake-actions .btn { padding: 14px 28px; }
     .intake-actions .conv-btn { padding: 13px 18px; font-size: 14px; }
@@ -1619,6 +1752,10 @@
       .intake-title { font-size: 22px; }
       .choice-grid { grid-template-columns: 1fr; }
       .intake-actions .btn { flex: 1 1 100%; }
+      .prep-guide { padding: 16px 14px 14px; }
+      .prep-guide-head h3 { font-size: 17px; }
+      .prep-grid { grid-template-columns: 1fr; }
+      .prep-box-head h4 { font-size: 14.5px; }
     }
 
     @media print {
@@ -1695,6 +1832,60 @@
       }
       .warn-box strong { color: #111111 !important; font-size: 10pt !important; }
       .warn-box span.warn-desc { font-size: 9pt !important; color: #222222 !important; }
+      .prep-guide {
+        margin: 0 0 10px !important;
+        padding: 8px 10px !important;
+        border: 1px solid #111111 !important;
+        border-radius: 5px !important;
+        background: #FFFFFF !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .prep-guide-kicker { display: none !important; }
+      .prep-guide-head { margin-bottom: 5px !important; }
+      .prep-guide-head h3 { margin-bottom: 2px !important; font-size: 12pt !important; color: #111111 !important; }
+      .prep-guide-lead { font-size: 9pt !important; color: #333333 !important; }
+      .prep-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 5px !important; margin-bottom: 5px !important; }
+      .prep-box, .prep-materials {
+        padding: 5px 7px !important;
+        border: 1px solid #999999 !important;
+        border-radius: 4px !important;
+        box-shadow: none !important;
+      }
+      .prep-box-head { margin-bottom: 4px !important; gap: 4px 5px !important; }
+      .prep-box-ico {
+        width: 16px !important; height: 16px !important; border-radius: 4px !important;
+        background: #111111 !important; color: #FFFFFF !important; font-size: 8pt !important;
+      }
+      .prep-box:not(.prep-box--req) .prep-box-ico { background: #666666 !important; color: #FFFFFF !important; }
+      .prep-box-head h4, .prep-materials h4 { font-size: 9.5pt !important; color: #111111 !important; }
+      .prep-box-sub { flex: 1 1 100% !important; margin-top: 0 !important; font-size: 8pt !important; line-height: 1.4 !important; color: #333333 !important; }
+      .prep-list { gap: 2px !important; }
+      .prep-list li { padding-left: 10px !important; font-size: 8.5pt !important; line-height: 1.45 !important; color: #222222 !important; }
+      .prep-list li::before { top: 5px !important; width: 3px !important; height: 3px !important; background: #111111 !important; }
+      .prep-list li strong { color: #111111 !important; }
+      .prep-list li span { font-size: 8pt !important; color: #444444 !important; }
+      .prep-list li em { color: #111111 !important; }
+      .prep-list li a { color: #111111 !important; }
+      .prep-materials { margin-bottom: 5px !important; }
+      .prep-materials h4 { margin-bottom: 3px !important; }
+      .prep-chips { gap: 3px 5px !important; }
+      .prep-chips li {
+        padding: 2px 6px !important;
+        font-size: 8.5pt !important;
+        border: 1px solid #888888 !important;
+        background: #FFFFFF !important;
+        color: #111111 !important;
+      }
+      .prep-security {
+        padding: 5px 7px !important;
+        border: 1px solid #111111 !important;
+        background: #FFFFFF !important;
+        color: #111111 !important;
+        font-size: 8.5pt !important;
+      }
+      .prep-security strong { color: #111111 !important; }
+      .prep-security-ico { font-size: 9pt !important; }
     }
 
   </style>
@@ -1774,6 +1965,59 @@
 
           <h2 class="intake-title" id="intakeFormTitle">유튜브 채널 개설 의뢰서</h2>
           <p class="form-lead">* 표시는 꼭 적어 주셔야 하는 항목입니다. 적어 주신 내용은 <strong>khck14@gmail.com</strong>으로 바로 전달됩니다.</p>
+
+          <!-- 채널 운영 시작 시 준비·안내 사항 (필수 / 선택) -->
+          <section class="prep-guide" id="prepare" aria-labelledby="prepGuideTitle">
+            <div class="prep-guide-head">
+              <span class="prep-guide-kicker">BEFORE YOU START</span>
+              <h3 id="prepGuideTitle">채널 운영 시작 시 준비·안내 사항</h3>
+              <p class="prep-guide-lead">아래 항목을 미리 준비해 주시면 채널 개설·초기 세팅이 한결 빨라집니다. <strong>필수</strong> 항목만 준비되면 바로 시작할 수 있고, <strong>선택</strong> 항목은 보유 중이거나 연동을 희망하실 때만 별도 협의합니다.</p>
+            </div>
+
+            <div class="prep-grid">
+              <div class="prep-box prep-box--req">
+                <div class="prep-box-head">
+                  <span class="prep-box-ico" aria-hidden="true">✓</span>
+                  <h4>필수 준비 (유튜브)</h4>
+                  <span class="intake-badge intake-badge-req">필수</span>
+                </div>
+                <ul class="prep-list">
+                  <li><strong>Google 계정 준비</strong> <span>비밀번호는 전달하지 않으셔도 됩니다.</span></li>
+                  <li><strong>YouTube 브랜드 채널 생성</strong> 후 경성스튜디오 이메일(<a href="mailto:khck14@gmail.com">khck14@gmail.com</a>)을 <em>'관리자(편집자)'</em>로 초대</li>
+                  <li><strong>최초 1회 휴대폰 본인인증</strong> <span>썸네일·장시간 영상 활성화를 위해 필요하며, 고객님께서 직접 진행하시면 됩니다.</span></li>
+                </ul>
+              </div>
+
+              <div class="prep-box">
+                <div class="prep-box-head">
+                  <span class="prep-box-ico" aria-hidden="true">＋</span>
+                  <h4>선택 준비</h4>
+                  <span class="intake-badge intake-badge-opt">선택</span>
+                  <span class="prep-box-sub">(보유 중이거나 연동 희망 시 · 별도 협의)</span>
+                </div>
+                <ul class="prep-list">
+                  <li><strong>Instagram · Facebook · Threads</strong> <span>Meta 비즈니스 관리자 권한으로 초대</span></li>
+                  <li><strong>TikTok</strong> <span>비즈니스 계정 연동 또는 초기 세팅 시 1회 본인인증 협조</span></li>
+                  <li><strong>Linktree</strong> <span>기존 계정 확인 (없으실 경우 고객님 이메일로 신규 개설 안내)</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="prep-materials">
+              <h4>함께 보내주실 자료</h4>
+              <ul class="prep-chips">
+                <li>업체명</li>
+                <li>로고</li>
+                <li>대표 연락처 · 홈페이지</li>
+                <li>참고하고 싶은 채널 1~2곳</li>
+              </ul>
+            </div>
+
+            <p class="prep-security">
+              <span class="prep-security-ico" aria-hidden="true">🔒</span>
+              <span><strong>보안 원칙</strong> — 모든 플랫폼의 비밀번호는 직접 받지 않으며, 언제든 고객님이 권한을 회수하실 수 있습니다.</span>
+            </p>
+          </section>
 
           <form id="intakeForm" action="https://formsubmit.co/khck14@gmail.com" method="POST">
             <input type="hidden" name="_subject" value="[경성스튜디오] 유튜브 채널 개설 의뢰서 도착">
@@ -1889,7 +2133,7 @@
                 <span class="warn-ico" aria-hidden="true">🔒</span>
                 <div>
                   <strong>구글 계정 비밀번호는 절대 적지 마세요!</strong>
-                  <span class="warn-desc">채널은 고객님 명의의 Google 계정으로 개설하고, 경성스튜디오는 관리자·편집자 권한으로 초대받아 운영합니다. 비밀번호를 알려 주실 필요가 전혀 없습니다.</span>
+                  <span class="warn-desc">채널은 고객님 명의의 Google 계정으로 개설하고, 경성스튜디오는 '관리자(편집자)' 권한 초대로만 운영합니다. 위의 보안 원칙대로 비밀번호는 직접 받지 않습니다.</span>
                 </div>
               </div>
 
