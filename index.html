@@ -15,7 +15,7 @@
      · 첫 1회 문의 제출 시 khck14@gmail.com으로 오는 FormSubmit 확인 메일의
        'Activate Form' 버튼을 누르셔야 이후 문의가 바로 들어옵니다.
   2) 대표 제작 샘플(#samples) → 실제 공개된 유튜브 영상 4종 클릭형 라이트 임베드
-     · vkQuSTYHmLQ (40초 쇼츠 · 국내 TOP5) / STfA90738zk (롱폼 · 국내 TOP5) / LHXCqJ18iRs (AI 드라마) / pLtxTbyF3OU (AI 음원)
+     · vkQuSTYHmLQ (40초 쇼츠 · 국내 TOP5) / STfA90738zk (롱폼 · 국내 TOP5) / FHiF2ljfWNw (32초 쇼츠 · 비즈쇼츠 샘플) / xUkjuCVjMKc (32초 쇼츠 · 맛쇼츠 샘플)
   =====================================================================
 -->
 <html lang="ko">
@@ -592,8 +592,8 @@
     /* 대표 이미지를 불러오는 동안 잠깐 보이는 채널별 색 */
     .pf-thumb.t-top5   { background: linear-gradient(140deg, #0369A1 0%, #0EA5E9 55%, #22D3EE 100%); }
     .pf-thumb.t-wood   { background: linear-gradient(140deg, #92400E 0%, #D97706 52%, #FBBF24 100%); }
-    .pf-thumb.t-cut    { background: linear-gradient(140deg, #4C1D95 0%, #7C3AED 55%, #C084FC 100%); }
-    .pf-thumb.t-song   { background: linear-gradient(140deg, #831843 0%, #DB2777 55%, #FB7185 100%); }
+    .pf-thumb.t-biz    { background: linear-gradient(140deg, #0F2137 0%, #0B4A6F 55%, #0EA5E9 100%); }
+    .pf-thumb.t-mat    { background: linear-gradient(140deg, #2A1708 0%, #7C3A0A 55%, #F59E0B 100%); }
     .pf-body { padding: 20px 20px 22px; }
     .pf-body .handle {
       display: inline-block;
@@ -1158,12 +1158,12 @@
        10-B. 대표 제작 샘플 (바로 재생) — 클릭형 라이트 임베드 갤러리
           · 평소에는 썸네일 이미지 + 재생 버튼만 두어 가볍게 유지하고,
             재생 버튼을 누른 카드만 유튜브(nocookie) iframe으로 바뀌어 재생됩니다.
-          · 왼쪽 세로형 카드(40초 쇼츠, 9:16)가 두 줄을 차지하고,
-            오른쪽 2×2 칸에 16:9 샘플 3종 + 무료 상담 안내 카드가 놓입니다.
+          · 첫 줄에는 세로형(9:16) 쇼츠 카드 3장(국내 TOP5 · 비즈쇼츠 샘플 · 맛쇼츠 샘플)이
+            나란히 놓이고, 둘째 줄에는 16:9 롱폼 카드(두 칸)와 무료 상담 안내 카드(한 칸)가 놓입니다.
        ================================================================= */
     .samples-grid {
       display: grid;
-      grid-template-columns: 340px 1fr 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 22px;
       align-items: stretch;
     }
@@ -1179,8 +1179,11 @@
       transition: transform .2s ease, box-shadow .2s ease;
     }
     .sample-card:hover { transform: translateY(-4px); box-shadow: 0 24px 50px rgba(2, 6, 23, 0.5); }
-    /* 세로형(9:16) 쇼츠 카드는 왼쪽 칸에서 두 줄을 차지합니다. */
-    .sample-card--shorts { grid-column: 1; grid-row: 1 / span 2; }
+    /* 첫 줄: 세로형(9:16) 쇼츠 카드 3장이 나란히 놓입니다. */
+    .sample-card--shorts { min-width: 0; }
+    /* 둘째 줄: 16:9 롱폼 카드는 두 칸, 오른쪽 한 칸에 무료 상담 안내 카드 */
+    .sample-card--long { grid-column: 1 / span 2; grid-row: 2; }
+    .samples-grid > .sample-cta { grid-column: 3; grid-row: 2; }
     .sample-media {
       position: relative;
       width: 100%;
@@ -1192,8 +1195,8 @@
     /* 썸네일을 불러오지 못하는 환경(차단·오프라인)에서도 깨져 보이지 않는 그라데이션 폴백 */
     .sample-media.tone-blue   { background: linear-gradient(140deg, #0369A1 0%, #0EA5E9 55%, #22D3EE 100%); }
     .sample-media.tone-wood   { background: linear-gradient(140deg, #92400E 0%, #D97706 52%, #FBBF24 100%); }
-    .sample-media.tone-purple { background: linear-gradient(140deg, #4C1D95 0%, #7C3AED 55%, #C084FC 100%); }
-    .sample-media.tone-pink   { background: linear-gradient(140deg, #831843 0%, #DB2777 55%, #FB7185 100%); }
+    .sample-media.tone-biz    { background: linear-gradient(140deg, #0F2137 0%, #0B4A6F 55%, #0EA5E9 100%); }
+    .sample-media.tone-mat    { background: linear-gradient(140deg, #2A1708 0%, #7C3A0A 55%, #F59E0B 100%); }
     .sample-fallback {
       position: absolute;
       inset: 0;
@@ -1502,9 +1505,11 @@
       .edu-price-row { justify-content: flex-start; }
       .contact-grid { grid-template-columns: 1fr; gap: 36px; }
       .section { padding: 72px 0; }
-      /* 샘플: 2열 — 세로형 쇼츠 카드는 가운데 정렬로 한 줄을 다 쓰고, 아래에 16:9 샘플들이 놓입니다 */
-      .samples-grid { grid-template-columns: repeat(2, 1fr); }
-      .sample-card--shorts { grid-column: 1 / -1; grid-row: auto; justify-self: center; width: 100%; max-width: 320px; }
+      /* 샘플: 2열 — 1·2행에 세로형 쇼츠 3장 + 상담 카드, 3행에 16:9 롱폼(두 칸 전체)이 놓입니다 */
+      .samples-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sample-card--shorts { grid-column: auto; grid-row: auto; justify-self: center; width: 100%; max-width: 340px; }
+      .sample-card--long { grid-column: 1 / -1; grid-row: 3; }
+      .samples-grid > .sample-cta { grid-column: auto; grid-row: auto; }
     }
     @media (max-width: 760px) {
       .tpl-grid { grid-template-columns: 1fr; }
@@ -1544,7 +1549,9 @@
       .edu-card { padding: 20px 18px; }
       .edu-title { font-size: 19px; }
       .samples-grid { grid-template-columns: 1fr; }
-      .sample-card--shorts { max-width: 300px; }
+      .sample-card--shorts { max-width: 340px; }
+      .sample-card--long { grid-column: auto; grid-row: auto; }
+      .samples-grid > .sample-cta { grid-column: auto; grid-row: auto; }
     }
 
     @media (max-width: 520px) {
@@ -1772,8 +1779,8 @@
     <div class="container">
       <div class="section-head">
         <p class="section-tag">PORTFOLIO</p>
-        <h2 id="portfolioTitle">직접 운영하며 검증한 4개 채널</h2>
-        <p>쇼핑 리뷰, 브랜드, 스토리, 음악까지 — 서로 다른 분야의 채널을 지금도 직접 운영하고 있습니다.</p>
+        <h2 id="portfolioTitle">지금 직접 운영하는 4개 채널</h2>
+        <p>쇼핑 리뷰, 브랜드, 중소기업 홍보, 음식점 홍보까지 — 서로 다른 분야의 채널을 직접 운영하며 제작 사례를 쌓고 있습니다.</p>
       </div>
 
       <div class="cards-4">
@@ -1807,30 +1814,30 @@
           </div>
         </article>
 
-        <!-- 포트폴리오 ③ 인생한컷 극장 -->
+        <!-- 포트폴리오 ③ 비즈쇼츠 샘플 (중소기업 홍보) -->
         <article class="card pf-card">
-          <div class="pf-thumb t-cut">
-            <img src="assets/ch-insaenghancut.jpg" alt="인생한컷 극장 유튜브 채널 대표 이미지 — AI 드라마 · 감성 스토리" width="1200" height="675" loading="lazy" decoding="async">
+          <div class="pf-thumb t-biz">
+            <img src="assets/ch-bizshorts.jpg" alt="비즈쇼츠 샘플 유튜브 채널 대표 이미지 — 중소기업·소상공인 제품·서비스 홍보 쇼츠" width="1200" height="675" loading="lazy" decoding="async">
           </div>
           <div class="pf-body">
-            <span class="handle">@insaenghancut_kr</span>
-            <p>짧은 AI 드라마와 이야기 영상으로 감성과 여운을 전하는 스토리 채널.</p>
-            <a class="pf-link" href="https://www.youtube.com/@insaenghancut_kr" target="_blank" rel="noopener noreferrer">
+            <span class="handle">@bizshorts_ks</span>
+            <p>중소기업·소상공인의 제품과 서비스를 30초 세로형 쇼츠로 알리는 기업 홍보 채널.</p>
+            <a class="pf-link" href="https://www.youtube.com/@bizshorts_ks" target="_blank" rel="noopener noreferrer">
               유튜브 채널 보기
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
           </div>
         </article>
 
-        <!-- 포트폴리오 ④ 올장르노래 -->
+        <!-- 포트폴리오 ④ 맛쇼츠 샘플 (음식점 홍보) -->
         <article class="card pf-card">
-          <div class="pf-thumb t-song">
-            <img src="assets/ch-insaenghangok.jpg" alt="올장르노래 유튜브 채널 대표 이미지 — AI 음원 · 뮤직비디오" width="1200" height="675" loading="lazy" decoding="async">
+          <div class="pf-thumb t-mat">
+            <img src="assets/ch-matshorts.jpg" alt="맛쇼츠 샘플 유튜브 채널 대표 이미지 — 음식점·카페 메뉴·분위기 홍보 쇼츠" width="1200" height="675" loading="lazy" decoding="async">
           </div>
           <div class="pf-body">
-            <span class="handle">@insaenghangok_kr</span>
-            <p>AI로 만든 다양한 장르의 노래와 뮤직비디오를 선보이는 음악 채널.</p>
-            <a class="pf-link" href="https://www.youtube.com/@insaenghangok_kr" target="_blank" rel="noopener noreferrer">
+            <span class="handle">@matshorts_ks</span>
+            <p>음식점·카페의 시그니처 메뉴와 분위기를 30초 세로형 쇼츠로 소개하는 음식점 홍보 채널.</p>
+            <a class="pf-link" href="https://www.youtube.com/@matshorts_ks" target="_blank" rel="noopener noreferrer">
               유튜브 채널 보기
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
@@ -1847,8 +1854,8 @@
        · 영상 ID는 실제 공개된 영상만 사용합니다. 임의의 ID로 바꾸지 마세요.
          ① 40초 쇼츠  vkQuSTYHmLQ  (국내 TOP5 · 2027 새해 숨은 해돋이 명당 2위 오랑대공원 · 9:16)
          ② 롱폼       STfA90738zk  (국내 TOP5 · 외국인 한국음식 TOP5 총정리 · 16:9)
-         ③ AI 드라마  LHXCqJ18iRs  (인생한컷 극장 · 보이스피싱인 줄 알고 차단했는데… 진짜 엄마였습니다 · 16:9)
-         ④ AI 음원    pLtxTbyF3OU  (올장르노래 · 네 생각에 잠 못 들어 R&B·힙합 · 16:9)
+         ③ 32초 쇼츠  FHiF2ljfWNw  (비즈쇼츠 샘플 · 3초 만에 이해하는 우리 회사 핵심 서비스 · 9:16)
+         ④ 32초 쇼츠  xUkjuCVjMKc  (맛쇼츠 샘플 · 오늘 점심 여기! 시그니처 메뉴 30초 소개 · 9:16)
        ===================================================================== -->
   <section class="section section-soft" id="samples" aria-labelledby="samplesTitle">
     <div class="container">
@@ -1896,7 +1903,7 @@
         </article>
 
         <!-- ② 롱폼 (16:9) -->
-        <article class="sample-card">
+        <article class="sample-card sample-card--long">
           <div class="sample-media tone-blue">
             <div class="sample-fallback" aria-hidden="true">
               <strong>국내 TOP5</strong>
@@ -1931,72 +1938,74 @@
           </div>
         </article>
 
-        <!-- ③ AI 드라마 (16:9) -->
-        <article class="sample-card">
-          <div class="sample-media tone-purple">
+        <!-- ③ 32초 쇼츠 — 비즈쇼츠 샘플 (중소기업 홍보, 9:16) -->
+        <article class="sample-card sample-card--shorts">
+          <div class="sample-media tone-biz">
             <div class="sample-fallback" aria-hidden="true">
-              <strong>인생한컷 극장</strong>
-              <span>진짜 엄마였습니다</span>
+              <strong>비즈쇼츠 샘플</strong>
+              <span>3초 만에 이해하는 우리 회사 핵심 서비스</span>
             </div>
             <img class="sample-thumb"
-                 src="https://i.ytimg.com/vi/LHXCqJ18iRs/maxresdefault.jpg"
-                 alt="인생한컷 극장 AI 드라마 ‘보이스피싱인 줄 알고 차단했는데… 진짜 엄마였습니다’ 썸네일"
+                 src="assets/sample-bizshorts-poster.jpg"
+                 alt="비즈쇼츠 샘플 32초 쇼츠 ‘3초 만에 이해하는 우리 회사 핵심 서비스’ 표지"
+                 width="720" height="1280"
                  loading="lazy" decoding="async"
-                 onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://i.ytimg.com/vi/LHXCqJ18iRs/hqdefault.jpg';}else{this.parentNode.classList.add('thumb-failed');this.remove();}">
+                 onerror="this.parentNode.classList.add('thumb-failed');this.remove();">
             <button type="button" class="sample-play"
-                    data-video="LHXCqJ18iRs"
-                    data-title="인생한컷 극장 AI 드라마 — 보이스피싱인 줄 알고 차단했는데… 진짜 엄마였습니다"
-                    aria-label="인생한컷 극장 AI 드라마 ‘보이스피싱인 줄 알고 차단했는데… 진짜 엄마였습니다’ 바로 재생">
+                    data-video="FHiF2ljfWNw"
+                    data-title="비즈쇼츠 샘플 32초 쇼츠 — 3초 만에 이해하는 우리 회사 핵심 서비스 | 중소기업 홍보 쇼츠 샘플"
+                    aria-label="비즈쇼츠 샘플 32초 쇼츠 ‘3초 만에 이해하는 우리 회사 핵심 서비스’ 바로 재생">
               <span class="play-badge" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
               </span>
-              <span class="play-caption" aria-hidden="true">바로 재생 · AI 드라마</span>
+              <span class="play-caption" aria-hidden="true">바로 재생 · 32초 쇼츠</span>
             </button>
           </div>
           <div class="sample-body">
             <div class="sample-meta">
-              <span class="sample-type">16:9 AI 드라마</span>
-              <span class="sample-channel">인생한컷 극장</span>
+              <span class="sample-type">32초 쇼츠 · 9:16</span>
+              <span class="sample-channel">비즈쇼츠 샘플</span>
             </div>
-            <h3>보이스피싱인 줄 알고 차단했는데… 진짜 엄마였습니다</h3>
-            <p>‘밥은 먹었니?’라는 문자 한 통에서 시작되는 8분 AI 감동 드라마.</p>
-            <a class="sample-ytlink" href="https://www.youtube.com/watch?v=LHXCqJ18iRs" target="_blank" rel="noopener noreferrer">
+            <h3>3초 만에 이해하는 우리 회사 핵심 서비스</h3>
+            <p>중소기업·소상공인의 제품과 서비스를 3초 후킹 → 문제 공감 → 핵심 장점 3가지 → 상담 안내까지 32초 세로형 쇼츠로 정리한 기업 홍보 샘플.</p>
+            <a class="sample-ytlink" href="https://www.youtube.com/shorts/FHiF2ljfWNw" target="_blank" rel="noopener noreferrer">
               유튜브에서 보기
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
           </div>
         </article>
 
-        <!-- ④ AI 음원(노래) (16:9) -->
-        <article class="sample-card">
-          <div class="sample-media tone-pink">
+        <!-- ④ 32초 쇼츠 — 맛쇼츠 샘플 (음식점 홍보, 9:16) -->
+        <article class="sample-card sample-card--shorts">
+          <div class="sample-media tone-mat">
             <div class="sample-fallback" aria-hidden="true">
-              <strong>올장르노래</strong>
-              <span>네 생각에 잠 못 들어</span>
+              <strong>맛쇼츠 샘플</strong>
+              <span>오늘 점심 여기! 시그니처 메뉴 30초 소개</span>
             </div>
             <img class="sample-thumb"
-                 src="https://i.ytimg.com/vi/pLtxTbyF3OU/maxresdefault.jpg"
-                 alt="올장르노래 AI 음원 ‘네 생각에 잠 못 들어’ 썸네일"
+                 src="assets/sample-matshorts-poster.jpg"
+                 alt="맛쇼츠 샘플 32초 쇼츠 ‘오늘 점심 여기! 시그니처 메뉴 30초 소개’ 표지"
+                 width="720" height="1280"
                  loading="lazy" decoding="async"
-                 onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://i.ytimg.com/vi/pLtxTbyF3OU/hqdefault.jpg';}else{this.parentNode.classList.add('thumb-failed');this.remove();}">
+                 onerror="this.parentNode.classList.add('thumb-failed');this.remove();">
             <button type="button" class="sample-play"
-                    data-video="pLtxTbyF3OU"
-                    data-title="올장르노래 — 네 생각에 잠 못 들어 (R&amp;B·힙합)"
-                    aria-label="올장르노래 AI 음원 ‘네 생각에 잠 못 들어’ 바로 재생">
+                    data-video="xUkjuCVjMKc"
+                    data-title="맛쇼츠 샘플 32초 쇼츠 — 오늘 점심 여기! 시그니처 메뉴 30초 소개 | 음식점 홍보 쇼츠 샘플"
+                    aria-label="맛쇼츠 샘플 32초 쇼츠 ‘오늘 점심 여기! 시그니처 메뉴 30초 소개’ 바로 재생">
               <span class="play-badge" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
               </span>
-              <span class="play-caption" aria-hidden="true">바로 재생 · AI 음원</span>
+              <span class="play-caption" aria-hidden="true">바로 재생 · 32초 쇼츠</span>
             </button>
           </div>
           <div class="sample-body">
             <div class="sample-meta">
-              <span class="sample-type">16:9 AI 음원</span>
-              <span class="sample-channel">올장르노래</span>
+              <span class="sample-type">32초 쇼츠 · 9:16</span>
+              <span class="sample-channel">맛쇼츠 샘플</span>
             </div>
-            <h3>네 생각에 잠 못 들어</h3>
-            <p>R&amp;B·힙합 장르 — AI로 작사·작곡·보컬까지 만든 뮤직비디오.</p>
-            <a class="sample-ytlink" href="https://www.youtube.com/watch?v=pLtxTbyF3OU" target="_blank" rel="noopener noreferrer">
+            <h3>오늘 점심 여기! 시그니처 메뉴 30초 소개</h3>
+            <p>점심 메뉴 고민을 3초 후킹으로 잡고 시그니처 메뉴와 추천 포인트 3가지, 방문 안내까지 담은 32초 세로형 음식점 홍보 샘플.</p>
+            <a class="sample-ytlink" href="https://www.youtube.com/shorts/xUkjuCVjMKc" target="_blank" rel="noopener noreferrer">
               유튜브에서 보기
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
@@ -2007,7 +2016,7 @@
         <aside class="sample-cta" aria-label="무료 상담 안내">
           <span class="cta-kicker">FREE CONSULTING</span>
           <h3>이런 영상, 우리 채널 것도 만들어 드립니다</h3>
-          <p>40초 쇼츠 · 16:9 롱폼 · AI 드라마 · AI 음원까지 — 원하시는 형태로 제작합니다.</p>
+          <p>중소기업 홍보 · 음식점 홍보 · 제품 소개까지 — 30~40초 세로형 쇼츠와 16:9 롱폼, 원하시는 형태로 제작합니다.</p>
           <a class="cta-link" href="#contact">무료 상담 문의하기
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
